@@ -4,17 +4,33 @@
   "sections": [
     {
       "paper_ids": [
-        "2501.10885"
+        "2501.09459"
+      ],
+      "title": "application"
+    },
+    {
+      "paper_ids": [
+        "2501.09700"
+      ],
+      "title": "benchmark"
+    },
+    {
+      "paper_ids": [
+        "2501.10885",
+        "2501.16471"
       ],
       "title": "new_model"
     }
   ],
   "stats": {
-    "accepted": 1,
-    "candidates": 14,
-    "summarized": 1
+    "accepted": 5,
+    "candidates": 60,
+    "summarized": 4
   },
   "top_picks": [
-    "2501.10885"
+    "2501.10885",
+    "2501.09700",
+    "2501.16471",
+    "2501.09459"
   ]
 }

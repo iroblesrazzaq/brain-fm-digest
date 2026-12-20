@@ -142,8 +142,75 @@
         "eeg"
       ],
       "published_date": "2025-08-06",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2508.04240",
+        "categories": [
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": 128.0,
+          "datasets": [
+            "ChineseEEG-2"
+          ],
+          "eeg_hours": 32.4,
+          "subjects": 12.0
+        },
+        "detailed_summary": "The paper introduces ChineseEEG-2, a high-density EEG dataset designed to benchmark neural decoding and brain-LLM alignment using reading aloud (RA) and passive listening (PL) tasks. Unlike prior single-modality datasets, it provides paired brain-language data across three modalities (including silent reading from the original ChineseEEG) using a consistent Chinese corpus. The authors validate the dataset's quality through semantic similarity analysis of participant recalls and EEG source localization in language-relevant brain regions.",
+        "evaluation": {
+          "benchmarks": [
+            "Inter-Subject Correlation (ISC)",
+            "dSPM source localization"
+          ],
+          "headline_results": [
+            "Confirmed neural plausibility via activation in language-relevant ROIs",
+            "Validated task engagement using Whisper-large-v3 transcript similarity"
+          ],
+          "tasks": [
+            "Semantic alignment",
+            "Neural decoding"
+          ]
+        },
+        "key_points": [
+          "Benchmark for EEG foundation models: A multimodal Chinese dataset covering reading aloud and passive listening to support brain-LLM semantic alignment.",
+          "Provides 32.4 hours of 128-channel EEG data aligned with audio and token-level semantic embeddings from pre-trained language models.",
+          "Validated using Inter-Subject Correlation (ISC) and source localization to ensure neural plausibility in language-processing regions."
+        ],
+        "limitations": [
+          "Small subject pool (12 participants).",
+          "Limited linguistic variety, using only two specific literary texts.",
+          "Restricted to the Chinese language."
+        ],
+        "method": {
+          "architecture": null,
+          "finetuning": "Data collection of RA and PL tasks using a 128-channel HydroCel Geodesic Sensor Net; preprocessing includes 1-40 Hz bandpass filtering, ICA artifact rejection, and alignment with LLM semantic embeddings.",
+          "objective": null,
+          "pretraining": null
+        },
+        "notes": "{\"chars\": 49890, \"error\": null, \"pages\": 13, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8042;max_tokens=8000",
+        "one_liner": "A multimodal Chinese EEG dataset for semantic alignment across reading aloud and passive listening tasks.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2025-08-06",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "ChineseEEG-2: An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during Reading and Listening",
+        "unique_contribution": "Introduces the first large-scale, token-aligned Chinese EEG benchmark that enables joint semantic alignment across reading, speaking, and listening modalities.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "ChineseEEG-2: An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during Reading and Listening",
       "triage": {
         "confidence": 0.9,
@@ -1082,7 +1149,7 @@
   "stats": {
     "accepted": 10,
     "candidates": 92,
-    "summarized": 9
+    "summarized": 10
   },
   "top_picks": [
     "2509.00314",

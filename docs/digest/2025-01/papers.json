@@ -3,6 +3,200 @@
   "month": "2025-01",
   "papers": [
     {
+      "arxiv_id": "2501.09459v1",
+      "arxiv_id_base": "2501.09459",
+      "authors": [
+        "Tobias Fiedler",
+        "Leon Hermann",
+        "Florian Müller",
+        "Sarel Cohen",
+        "Peter Chin",
+        "Tobias Friedrich",
+        "Eilon Vaadia"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2501.09459v1",
+        "pdf": "https://arxiv.org/pdf/2501.09459v1"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2025-01-16",
+      "summary": {
+        "arxiv_id_base": "2501.09459",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "brain-to-text"
+          ],
+          "eeg_hours": null,
+          "subjects": 1.0
+        },
+        "detailed_summary": "The paper proposes a cross-modal transfer learning approach that replaces the audio feature extractor of a pre-trained Wav2Vec2 model with a Brain Feature Extractor (BFE) based on a bidirectional GRU. By fine-tuning the pre-trained transformer and language model head on neuronal spiking data, the authors demonstrate that audio-based speech patterns are transferable to brain activity. Using the brain-to-text dataset from a single patient, the method achieves a Character Error Rate (CER) of 18.54%, significantly outperforming models trained from scratch.",
+        "evaluation": {
+          "benchmarks": [
+            "brain-to-text dataset"
+          ],
+          "headline_results": [
+            "Full Fine-Tuning (FFT) achieved CER 18.54% and WER 30.97%.",
+            "Wav2Vec2Conformer achieved CER 15.72% and WER 26.67%."
+          ],
+          "tasks": [
+            "Brain-to-text decoding"
+          ]
+        },
+        "key_points": [
+          "New spikes foundation model application: Adapts the pre-trained Wav2Vec2 audio transformer to brain recordings by replacing the CNN feature extractor with a GRU-based Brain Feature Extractor.",
+          "Knowledge transfer from audio to brain data significantly improves decoding, with full fine-tuning achieving a CER of 18.54% compared to 39.01% when training from scratch.",
+          "Latent analysis shows that while brain and audio features differ in distribution, the pre-trained transformer can partially align them to produce sensible text outputs."
+        ],
+        "limitations": [
+          "Trained on data from only a single patient.",
+          "BFE (GRU) distribution differs significantly from the original CNN audio feature distribution.",
+          "Performance is still far from state-of-the-art brain-to-text decoding results.",
+          "Limited exploration of different BFE architectures beyond GRUs."
+        ],
+        "method": {
+          "architecture": "Bidirectional GRU (BFE) followed by a Wav2Vec2 Transformer and a CTC head.",
+          "finetuning": "Full fine-tuning of the transformer and head, or frozen transformer weights.",
+          "objective": "Connectionist Temporal Classification (CTC) loss.",
+          "pretraining": "Wav2Vec2 pre-trained on 960 hours of audio."
+        },
+        "notes": "{\"chars\": 23444, \"error\": null, \"pages\": 5, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7456",
+        "one_liner": "Transferring pre-trained audio speech recognition representations from Wav2Vec2 to decode spoken speech from neuronal spiking activity.",
+        "open_source": {
+          "code_url": "https://github.com/tfiedlerdev/Wav2Vec2ForBrain",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "application",
+        "published_date": "2025-01-16",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Teaching Wav2Vec2 the Language of the Brain",
+        "unique_contribution": "Demonstrates that pre-trained audio speech recognition representations (Wav2Vec2) can be successfully transferred to decode speech from neuronal spiking activity.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Teaching Wav2Vec2 the Language of the Brain",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "applies a pretrained audio foundation model (Wav2Vec2) to brain recordings",
+          "frames the work as knowledge transfer from a general speech FM to brain decoding",
+          "evaluates the transferability of FM representations to neural activity"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2501.09700v2",
+      "arxiv_id_base": "2501.09700",
+      "authors": [
+        "Ali Derakhshesh",
+        "Zahra Dehghanian",
+        "Reza Ebrahimpour",
+        "Hamid R. Rabiee"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2501.09700v2",
+        "pdf": "https://arxiv.org/pdf/2501.09700v2"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2025-01-16",
+      "summary": {
+        "arxiv_id_base": "2501.09700",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "unknown"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "evaluation": {
+          "benchmarks": [
+            "unknown"
+          ],
+          "headline_results": [
+            "unknown performance on subject identification"
+          ],
+          "tasks": [
+            "subject identification"
+          ]
+        },
+        "key_points": [
+          "Introduces a new dataset for cueless EEG imagined speech.",
+          "Establishes benchmarks for subject identification using imagined speech.",
+          "Addresses a critical gap in brain-computer interface research.",
+          "Provides a foundation for future research in this domain."
+        ],
+        "limitations": [
+          "Further research is needed to explore the generalizability of the findings.",
+          "The dataset might have specific characteristics that limit its applicability to all scenarios."
+        ],
+        "method": {
+          "architecture": null,
+          "finetuning": null,
+          "objective": null,
+          "pretraining": null
+        },
+        "notes": "{\"chars\": 47386, \"error\": null, \"pages\": 13, \"tool\": \"pypdf\"};input_mode=fulltext;prompt_tokens=12054",
+        "one_liner": "A new dataset and benchmark for cueless EEG imagined speech for subject identification.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2025-01-16",
+        "title": "Cueless EEG imagined speech for subject identification: dataset and benchmarks",
+        "unique_contribution": "This paper introduces a novel dataset and establishes benchmarks for cueless EEG imagined speech, focusing on subject identification, which is crucial for advancing brain-computer interface research.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Cueless EEG imagined speech for subject identification: dataset and benchmarks",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "introduces a new dataset and benchmarks for EEG imagined speech",
+          "explicitly evaluates time-series foundation models on the provided EEG data",
+          "frames the work as a benchmark for classification methods including FMs"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2501.10885v4",
       "arxiv_id_base": "2501.10885",
       "authors": [
@@ -21,6 +215,9 @@
         "abs": "http://arxiv.org/abs/2501.10885v4",
         "pdf": "https://arxiv.org/pdf/2501.10885v4"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-01-18",
       "summary": {
         "arxiv_id_base": "2501.10885",
@@ -108,20 +305,199 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly identifies the proposed CEReBrO as a 'new small EEG foundation model'",
-          "Pre-trained on a large-scale dataset of over 20,000 hours of publicly available scalp EEG recordings",
-          "Demonstrates broad transferability across multiple diverse tasks including emotion detection, seizure detection, anomaly classification, and gait prediction"
+          "Explicitly introduces CEReBrO as a 'new small EEG foundation model'",
+          "Pre-trained on over 20,000 hours of publicly available scalp EEG recordings",
+          "Evaluated across diverse downstream tasks including emotion detection, seizure detection, anomaly classification, and gait prediction"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2501.15322v2",
+      "arxiv_id_base": "2501.15322",
+      "authors": [
+        "Hubert Banville",
+        "Yohann Benchetrit",
+        "Stéphane d'Ascoli",
+        "Jérémy Rapin",
+        "Jean-Rémi King"
+      ],
+      "categories": [
+        "eess.IV",
+        "cs.AI",
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2501.15322v2",
+        "pdf": "https://arxiv.org/pdf/2501.15322v2"
+      },
+      "modalities": [
+        "eeg",
+        "meg",
+        "fmri"
+      ],
+      "published_date": "2025-01-25",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Scaling laws for decoding images from brain activity",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg",
+          "meg",
+          "fmri"
+        ],
+        "reasons": [
+          "Systematically evaluates scaling laws across a massive benchmark of 8 datasets and 2.3 million brain responses",
+          "Focuses on how decoding performance scales with the amount of training data, a core concern of foundation model research",
+          "Covers multiple non-invasive brain recording modalities as central data sources"
+        ]
+      }
+    },
+    {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
+      "arxiv_id": "2501.16471v1",
+      "arxiv_id_base": "2501.16471",
+      "authors": [
+        "Simon Dahan",
+        "Gabriel Bénédict",
+        "Logan Z. J. Williams",
+        "Yourong Guo",
+        "Daniel Rueckert",
+        "Robert Leech",
+        "Emma C. Robinson"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "eess.AS",
+        "eess.IV",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2501.16471v1",
+        "pdf": "https://arxiv.org/pdf/2501.16471v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2025-01-27",
+      "summary": {
+        "arxiv_id_base": "2501.16471",
+        "categories": [
+          "cs.LG",
+          "cs.AI",
+          "eess.AS",
+          "eess.IV",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 40962.0,
+          "datasets": [
+            "HCP 7T movie-watching dataset"
+          ],
+          "eeg_hours": 174.0,
+          "subjects": 174.0
+        },
+        "detailed_summary": "The paper proposes SIM, a framework that utilizes Surface Vision Transformers (SiT) to encode the topography of cortical networks as moving images on a spherical surface. It employs a two-stage approach: pre-training a video surface masked autoencoder (vsMAE) for fMRI reconstruction, followed by tri-modal CLIP alignment with audio and video embeddings. The model is validated on the HCP 7T movie-watching dataset, demonstrating the ability to decode movie clips from the brain activity of subjects not seen during training.",
+        "evaluation": {
+          "benchmarks": [
+            "HCP 7T movie-watching dataset"
+          ],
+          "headline_results": [
+            "Successful zero-shot retrieval of movie clips from unseen subjects",
+            "High top-K accuracy in cross-subject multimodal decoding"
+          ],
+          "tasks": [
+            "Movie clip retrieval",
+            "Zero-shot inter-subject decoding",
+            "Visual reconstruction"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: SIM uses Surface Vision Transformers and tri-modal CLIP alignment to decode audio-visual stimuli from cortical activity.",
+          "Employs a video surface masked autoencoder (vsMAE) for self-supervised pre-training on fMRI spatio-temporal dynamics.",
+          "Demonstrates zero-shot generalization to unseen participants and movie clips using the HCP 7T dataset."
+        ],
+        "limitations": [
+          "Reliance on high-resolution 7T fMRI data which may not be available in clinical settings.",
+          "Requires complex surface-based preprocessing including inflation to sphere and MSMAll alignment.",
+          "Visual reconstruction relies on external generative models like VDVAE and Versatile Diffusion.",
+          "Generalizability to cognitive tasks beyond movie-watching is not explored."
+        ],
+        "method": {
+          "architecture": "Surface Vision Transformer (SiT) based on DeiT-small",
+          "finetuning": "Tri-modal alignment with frozen wav2vec 2.0 (audio) and videoMAE (video) encoders",
+          "objective": "Tri-modal CLIP contrastive loss and masked autoencoding",
+          "pretraining": "Video surface masked autoencoder (vsMAE) for fMRI frame reconstruction"
+        },
+        "notes": "{\"chars\": 77020, \"error\": null, \"pages\": 27, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8185;max_tokens=8000",
+        "one_liner": "A surface-based fMRI foundation model using tri-modal CLIP alignment for zero-shot inter-subject decoding of audio-visual stimuli.",
+        "open_source": {
+          "code_url": "https://github.com/metrics-lab/sim",
+          "license": "unknown",
+          "weights_url": "https://github.com/metrics-lab/sim"
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-01-27",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction",
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "SIM: Surface-based fMRI Analysis for Inter-Subject Multimodal Decoding from Movie-Watching Experiments",
+        "unique_contribution": "Introduces a surface-based transformer framework with tri-modal contrastive alignment to enable zero-shot inter-subject fMRI decoding of audio-visual stimuli.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "SIM: Surface-based fMRI Analysis for Inter-Subject Multimodal Decoding from Movie-Watching Experiments",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Uses tri-modal self-supervised contrastive alignment of audio, video, and fMRI to build a generalisable model of cortical functional dynamics",
+          "Demonstrates zero-shot generalization to individuals and movies not seen during training",
+          "Provides pre-trained models intended for cross-subject decoding and simulation of brain function"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 1,
-    "candidates": 14,
-    "summarized": 1
+    "accepted": 5,
+    "candidates": 60,
+    "summarized": 4
   },
   "top_picks": [
-    "2501.10885"
+    "2501.10885",
+    "2501.09700",
+    "2501.16471",
+    "2501.09459"
   ]
 }

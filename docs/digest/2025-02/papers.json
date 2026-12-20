@@ -1,9 +1,9 @@
 {
-  "featured_paper_id": null,
+  "featured_paper_id": "2502.17464",
   "month": "2025-02",
   "papers": [
     {
-      "arxiv_id": "2502.01678v4",
+      "arxiv_id": "2502.01678v5",
       "arxiv_id_base": "2502.01678",
       "authors": [
         "Yihe Wang",
@@ -19,9 +19,12 @@
         "eess.SP"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2502.01678v4",
-        "pdf": "https://arxiv.org/pdf/2502.01678v4"
+        "abs": "http://arxiv.org/abs/2502.01678v5",
+        "pdf": "https://arxiv.org/pdf/2502.01678v5"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-02-02",
       "summary": {
         "arxiv_id_base": "2502.01678",
@@ -112,11 +115,54 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly proposes 'LEAD', described as a 'large-scale foundation model for EEG-based AD detection'.",
-          "Utilizes a pre-training strategy on a large-scale corpus comprising 13 different datasets.",
-          "Evaluates the model's transferability by fine-tuning on 5 downstream AD datasets.",
-          "Directly compares performance against existing state-of-the-art EEG foundation models."
+          "Explicitly proposes 'LEAD, the first foundation model for EEG-based AD detection'",
+          "Pre-trained on a large-scale curated corpus of 13 datasets (AD and non-AD neurological disorders)",
+          "Designed for broad transfer across diverse recording lengths, channel configurations, and sampling rates",
+          "Evaluated on 5 downstream datasets to demonstrate generalizability and performance against other EEG FMs"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2502.03198v3",
+      "arxiv_id_base": "2502.03198",
+      "authors": [
+        "Yimu Zhang",
+        "Dongqi Han",
+        "Yansen Wang",
+        "Zhenning Lv",
+        "Yu Gu",
+        "Dongsheng Li"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2502.03198v3",
+        "pdf": "https://arxiv.org/pdf/2502.03198v3"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2025-02-05",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "SimSort: A Data-Driven Framework for Spike Sorting by Large-Scale Electrophysiology Simulation",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Focuses on a pretraining framework (SimSort) for spike sorting using large-scale simulated data",
+          "Demonstrates zero-shot generalizability to real-world neural recordings across multiple benchmarks",
+          "Targets a reusable representation for a fundamental neural data processing task (spike sorting)",
+          "Uses invasive neural population recordings (spikes) as the central data modality"
         ]
       }
     },
@@ -138,6 +184,9 @@
         "abs": "http://arxiv.org/abs/2502.06438v2",
         "pdf": "https://arxiv.org/pdf/2502.06438v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-02-10",
       "summary": {
         "arxiv_id_base": "2502.06438",
@@ -226,11 +275,14 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly identifies as a 'Bidirectional Mamba Foundation Model' for EEG.",
-          "Utilizes a self-supervised framework trained on a large-scale dataset of over 21,000 hours of unlabeled EEG.",
-          "Demonstrates broad transferability by fine-tuning the pretrained model on multiple downstream tasks.",
-          "Explicitly aims to provide 'general-purpose EEG analytics'."
+          "Presents FEMBA, explicitly described as a 'Bidirectional Mamba Foundation Model' for EEG",
+          "Utilizes self-supervised pretraining on a large-scale dataset of over 21,000 hours of unlabeled EEG",
+          "Demonstrates broad transferability by fine-tuning on multiple downstream tasks",
+          "Focuses on scalable, general-purpose EEG analytics rather than a single task"
         ]
       }
     },
@@ -255,6 +307,9 @@
         "abs": "http://arxiv.org/abs/2502.17460v2",
         "pdf": "https://arxiv.org/pdf/2502.17460v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-02-10",
       "summary": {
         "arxiv_id_base": "2502.17460",
@@ -334,12 +389,15 @@
       "summary_failed_reason": null,
       "title": "Finetuning and Quantization of EEG-Based Foundational BioSignal Models on ECG and PPG Data for Blood Pressure Estimation",
       "triage": {
-        "confidence": 0.9,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly utilizes 'EEG-based foundation models' as the core architecture.",
-          "Investigates the transferability of representations learned from abundant EEG data to other biosignals (ECG/PPG).",
-          "Focuses on the adaptation and fine-tuning of an EEG-FM for a downstream task, fitting the ecosystem criteria."
+          "Uses EEG-based foundation models as a starting point for transfer learning",
+          "Investigates the transfer of representations learned from abundant EEG data to other biosignals",
+          "Focuses on fine-tuning and quantization of a pretrained brain-FM"
         ]
       }
     },
@@ -360,6 +418,9 @@
         "abs": "http://arxiv.org/abs/2502.17464v1",
         "pdf": "https://arxiv.org/pdf/2502.17464v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-02-11",
       "summary": {
         "arxiv_id_base": "2502.17464",
@@ -443,11 +504,13 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Title explicitly identifies the work as a 'Pretrained EEG Foundation Model'.",
-          "Abstract describes a transformer-based foundation model designed to generalize across diverse EEG datasets and downstream tasks.",
-          "Explicitly mentions using large-scale self-supervised learning to capture 'universal EEG representations'.",
-          "Focuses on efficient fine-tuning for multiple applications including cognitive state decoding and disease classification."
+          "Explicitly proposes a 'Large Cognition Model' as a transformer-based foundation model for EEG",
+          "Uses large-scale self-supervised learning to capture universal EEG representations",
+          "Designed to generalize across diverse EEG datasets and downstream tasks via fine-tuning"
         ]
       }
     },
@@ -469,6 +532,9 @@
         "abs": "http://arxiv.org/abs/2502.17481v3",
         "pdf": "https://arxiv.org/pdf/2502.17481v3"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-02-18",
       "summary": {
         "arxiv_id_base": "2502.17481",
@@ -554,16 +620,19 @@
       "triage": {
         "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly frames the work as a 'Foundational Model' for sleep analysis in the title and abstract.",
-          "Employs a hybrid self-supervised learning framework (masked prediction and contrastive learning) to learn reusable representations.",
-          "Evaluates the model across multiple downstream tasks (sleep-stage classification, apnea, and hypopnea detection), demonstrating broad transferability.",
-          "EEG is a core target modality as part of the multimodal PSG data analyzed by the foundation model."
+          "Explicitly aims to create a 'foundational model' for sleep analysis using a multimodal hybrid SSL framework",
+          "Uses EEG as a core modality among other PSG signals",
+          "Pretrained via masked prediction and contrastive learning for reusable representations",
+          "Evaluated across multiple diverse downstream tasks (sleep-stage classification, apnea, and hypopnea detection)"
         ]
       }
     },
     {
-      "arxiv_id": "2502.16060v4",
+      "arxiv_id": "2502.16060v5",
       "arxiv_id_base": "2502.16060",
       "authors": [
         "Jathurshan Pradeepkumar",
@@ -577,9 +646,12 @@
         "eess.SP"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2502.16060v4",
-        "pdf": "https://arxiv.org/pdf/2502.16060v4"
+        "abs": "http://arxiv.org/abs/2502.16060v5",
+        "pdf": "https://arxiv.org/pdf/2502.16060v5"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-02-22",
       "summary": {
         "arxiv_id_base": "2502.16060",
@@ -673,10 +745,61 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly addresses EEG tokenization as a challenge for foundation models.",
-          "Designed as a plug-and-play component to enhance existing EEG-FMs such as BIOT and LaBraM.",
-          "Evaluates performance gains in both single- and multi-dataset pretraining settings."
+          "Proposes a tokenization framework specifically designed to support and enhance brain foundation models",
+          "Demonstrates compatibility and performance boosts for existing EEG foundation models like BIOT and LaBraM",
+          "Evaluates generalization across diverse EEG benchmarks and different recording setups (ear-EEG)",
+          "Focuses on creating a reusable, device-agnostic representation for downstream tasks"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2502.17213v2",
+      "arxiv_id_base": "2502.17213",
+      "authors": [
+        "Jiahe Li",
+        "Xin Chen",
+        "Fanqi Shen",
+        "Junru Chen",
+        "Yuxin Liu",
+        "Daoze Zhang",
+        "Zhizhang Yuan",
+        "Fang Zhao",
+        "Meng Li",
+        "Yang Yang"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.AI",
+        "cs.LG",
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2502.17213v2",
+        "pdf": "https://arxiv.org/pdf/2502.17213v2"
+      },
+      "modalities": [
+        "eeg",
+        "ieeg"
+      ],
+      "published_date": "2025-02-24",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Deep Learning-Powered Electrical Brain Signals Analysis: Advancing Neurological Diagnostics",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg",
+          "ieeg"
+        ],
+        "reasons": [
+          "The paper is a systematic review of deep learning for EEG/iEEG diagnostics",
+          "It explicitly highlights the role of pre-trained multi-task models for scalable and generalizable solutions",
+          "It proposes a standardized benchmark to evaluate models across diverse datasets, fitting the FM ecosystem criteria"
         ]
       }
     },
@@ -696,6 +819,9 @@
         "abs": "http://arxiv.org/abs/2502.17873v2",
         "pdf": "https://arxiv.org/pdf/2502.17873v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-02-25",
       "summary": {
         "arxiv_id_base": "2502.17873",
@@ -772,10 +898,13 @@
       "triage": {
         "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "EEG is the primary modality.",
-          "Proposes EEGM2, a self-supervised pre-training framework for EEG representation learning.",
-          "Explicitly demonstrates strong generalization across subjects and tasks and transferability across domains."
+          "Proposes a self-supervised framework (EEGM2) for EEG representation learning using a scalable Mamba-2 architecture",
+          "Explicitly mentions a self-supervised pre-training objective to enhance generalization",
+          "Demonstrates strong generalization across subjects, tasks, and transferability across domains"
         ]
       }
     },
@@ -796,6 +925,9 @@
         "abs": "http://arxiv.org/abs/2502.21086v2",
         "pdf": "https://arxiv.org/pdf/2502.21086v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-02-28",
       "summary": {
         "arxiv_id_base": "2502.21086",
@@ -877,24 +1009,143 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly evaluates the utility of foundation models as feature extractors for EEG analysis.",
-          "Fits the ecosystem criteria for benchmark/evaluation of foundation models applied to EEG.",
-          "Tests the models across multiple diverse EEG tasks including age prediction and seizure detection."
+          "Evaluates general-purpose time series foundation models as feature extractors for EEG analysis",
+          "Compares foundation model performance against specialized EEG models across multiple tasks",
+          "Frames the work as an investigation into whether FMs can reduce reliance on task-specific datasets"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2503.00210v1",
+      "arxiv_id_base": "2503.00210",
+      "authors": [
+        "Wenrui Fan",
+        "L. M. Riza Rizky",
+        "Jiayang Zhang",
+        "Chen Chen",
+        "Haiping Lu",
+        "Kevin Teh",
+        "Dinesh Selvarajah",
+        "Shuo Zhou"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CV",
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2503.00210v1",
+        "pdf": "https://arxiv.org/pdf/2503.00210v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2025-02-28",
+      "summary": {
+        "arxiv_id_base": "2503.00210",
+        "categories": [
+          "cs.LG",
+          "cs.AI",
+          "cs.CV",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": 424.0,
+          "datasets": [
+            "In-house Neuropathic Pain Dataset",
+            "OpenNeuro Dataset"
+          ],
+          "eeg_hours": 6700.0,
+          "subjects": 117.0
+        },
+        "detailed_summary": "The paper proposes FMM_TC, a framework for predicting neuropathic pain drug response using resting-state fMRI. It addresses extreme data scarcity by treating time series and functional connectivity as complementary modalities and leveraging a frozen BrainLM foundation model for external knowledge transfer. Evaluation on an in-house and a public OpenNeuro dataset demonstrates superior representation ability and generalizability compared to unimodal baselines, with an interpretation study revealing dynamic modality prioritization.",
+        "evaluation": {
+          "benchmarks": [
+            "In-house dataset",
+            "OpenNeuro dataset"
+          ],
+          "headline_results": [
+            "MCC up to 69.64% for drug-agnostic prediction",
+            "MCC up to 86.02% for out-of-domain drug-specific prediction"
+          ],
+          "tasks": [
+            "Drug-agnostic response prediction",
+            "Drug-specific response prediction (within-domain and out-of-domain)"
+          ]
+        },
+        "key_points": [
+          "Application of fMRI foundation model: Uses BrainLM to transfer knowledge from 50k+ scans to small neuropathic pain datasets for drug response prediction.",
+          "Multimodal approach: Treats rs-fMRI time series and functional connectivity as distinct modalities, fusing them via concatenation to improve prediction stability.",
+          "Strong generalizability: Achieves up to 86.02% MCC in out-of-domain drug-specific response prediction, significantly outperforming unimodal baselines."
+        ],
+        "limitations": [
+          "Small sample size of pain-specific datasets (under 100 participants per dataset).",
+          "Reliance on a frozen foundation model which may not capture pain-specific nuances.",
+          "Simple concatenation for fusion might be suboptimal compared to complex attention mechanisms."
+        ],
+        "method": {
+          "architecture": "Frozen BrainLM (transformer) for time-series encoding and ResNet-18 for functional connectivity encoding, fused via concatenation.",
+          "finetuning": "FC encoder and classifier trained from scratch; TS encoder remains frozen.",
+          "objective": "Binary cross-entropy loss for drug response prediction.",
+          "pretraining": "BrainLM pretrained on UK Biobank (50k+ scans)."
+        },
+        "notes": "{\"chars\": 31863, \"error\": null, \"pages\": 11, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8237;max_tokens=8000",
+        "one_liner": "A multimodal framework combining rs-fMRI time series and functional connectivity, boosted by a pretrained foundation model, to predict neuropathic pain drug response.",
+        "open_source": {
+          "code_url": "https://github.com/Shef-AIRE/FMM_TC",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "application",
+        "published_date": "2025-02-28",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": []
+        },
+        "title": "Foundation-Model-Boosted Multimodal Learning for fMRI-based Neuropathic Pain Drug Response Prediction",
+        "unique_contribution": "Combines a frozen fMRI foundation model with a learnable functional connectivity encoder to enable robust drug response prediction despite extreme data scarcity.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Foundation-Model-Boosted Multimodal Learning for fMRI-based Neuropathic Pain Drug Response Prediction",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Uses an fMRI foundation model to provide external knowledge from extensive pain-agnostic datasets",
+          "Focuses on transfer and adaptability of a pretrained brain model to a specific clinical task (drug response prediction)",
+          "Central data source is resting-state fMRI"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 8,
-    "candidates": 20,
+    "accepted": 11,
+    "candidates": 86,
     "summarized": 9
   },
   "top_picks": [
     "2502.21086",
     "2502.17464",
+    "2502.17460",
     "2502.16060",
-    "2502.06438",
-    "2502.01678"
+    "2502.06438"
   ]
 }

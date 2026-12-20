@@ -3,6 +3,51 @@
   "month": "2025-04",
   "papers": [
     {
+      "arxiv_id": "2504.08201v4",
+      "arxiv_id_base": "2504.08201",
+      "authors": [
+        "Yizi Zhang",
+        "Yanchen Wang",
+        "Mehdi Azabou",
+        "Alexandre Andre",
+        "Zixuan Wang",
+        "Hanrui Lyu",
+        "The International Brain Laboratory",
+        "Eva Dyer",
+        "Liam Paninski",
+        "Cole Hurwitz"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2504.08201v4",
+        "pdf": "https://arxiv.org/pdf/2504.08201v4"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2025-04-11",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Neural Encoding and Decoding at Scale",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Pretrains a multimodal, multi-task model on a large-scale multi-animal dataset (83 animals)",
+          "Uses a multi-task-masking strategy for self-supervised pretraining",
+          "Demonstrates transferability by fine-tuning on new animals",
+          "Explicitly frames the approach as a step towards a foundation model of the brain"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2504.20069v2",
       "arxiv_id_base": "2504.20069",
       "authors": [
@@ -20,6 +65,9 @@
         "abs": "http://arxiv.org/abs/2504.20069v2",
         "pdf": "https://arxiv.org/pdf/2504.20069v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-04-24",
       "summary": {
         "arxiv_id_base": "2504.20069",
@@ -106,10 +154,13 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "The paper is a systematic and comprehensive review specifically focused on EEG Foundation Models (EEG-FMs).",
-          "It analyzes 14 early EEG-FMs, including their architectures and pretraining strategies.",
-          "It explicitly targets the EEG-FM ecosystem by identifying research gaps and future directions for general-purpose EEG encoders."
+          "The paper is a systematic review specifically focusing on EEG Foundation Models (EEG-FMs)",
+          "It analyzes pretraining strategies, architectures, and datasets for general-purpose self-supervised EEG encoders",
+          "It explicitly targets the ecosystem of brain FMs by identifying research gaps and future directions"
         ]
       }
     },
@@ -130,6 +181,9 @@
         "abs": "http://arxiv.org/abs/2504.19596v3",
         "pdf": "https://arxiv.org/pdf/2504.19596v3"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-04-28",
       "summary": {
         "arxiv_id_base": "2504.19596",
@@ -219,10 +273,13 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly proposes PhysioOmni as a foundation model for multimodal physiological signals including EEG.",
-          "Focuses on learning universal representations via masked signal pre-training for broad transfer.",
-          "Evaluates the model on multiple downstream EEG-related tasks such as motor prediction and mental workload detection."
+          "Proposes PhysioOmni, explicitly described as a foundation model for multimodal physiological signal analysis",
+          "Uses masked signal pre-training to learn universal representations that generalize across datasets",
+          "Includes EEG as a core pretraining modality alongside other physiological signals"
         ]
       }
     },
@@ -252,6 +309,9 @@
         "abs": "http://arxiv.org/abs/2504.21214v2",
         "pdf": "https://arxiv.org/pdf/2504.21214v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-04-29",
       "summary": {
         "arxiv_id_base": "2504.21214",
@@ -333,25 +393,27 @@
       "summary_failed_reason": null,
       "title": "Pretraining Large Brain Language Model for Active BCI: Silent Speech",
       "triage": {
-        "confidence": 0.9,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Proposes a 'Large Brain Language Model (LBLM)' specifically for EEG signals.",
-          "Employs a self-supervised pretraining paradigm (FSTP) to learn representations from unlabeled EEG data.",
-          "Explicitly frames the work within the context of pretraining large models to enhance EEG classification performance.",
-          "Demonstrates the utility of the pretrained model through finetuning on downstream classification tasks."
+          "Proposes Large Brain Language Model (LBLM) using a self-supervised pretraining paradigm (FSTP) on a large EEG dataset",
+          "Explicitly mentions pretraining to learn effective representations from unlabeled data for downstream finetuning",
+          "Evaluates the model on cross-session settings, indicating a goal of reusable representations across sessions"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 3,
-    "candidates": 10,
+    "accepted": 4,
+    "candidates": 52,
     "summarized": 3
   },
   "top_picks": [
+    "2504.21214",
     "2504.20069",
-    "2504.19596",
-    "2504.21214"
+    "2504.19596"
   ]
 }

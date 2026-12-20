@@ -3,25 +3,123 @@
   "month": "2024-10",
   "papers": [
     {
-      "architecture": {
-        "fact_sheet": {
-          "architectures": null,
-          "context_length": null,
-          "hidden_act": null,
-          "hidden_size": null,
-          "intermediate_size": null,
-          "model_type": null,
-          "num_attention_heads": null,
-          "num_key_value_heads": null,
-          "num_layers": null,
-          "num_params": 25287230,
-          "vocab_size": null
-        },
-        "graph_path": "data/arch/2410.19779.json",
-        "hf_repo": "braindecode/eegpt-pretrained",
-        "skip_reason": null,
-        "status": "ok"
+      "arxiv_id": "2410.09230v3",
+      "arxiv_id_base": "2410.09230",
+      "authors": [
+        "Omer Moussa",
+        "Dietrich Klakow",
+        "Mariya Toneva"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2410.09230v3",
+        "pdf": "https://arxiv.org/pdf/2410.09230v3"
       },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2024-10-11",
+      "summary": {
+        "arxiv_id_base": "2410.09230",
+        "categories": [
+          "cs.CL",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": 50000.0,
+          "datasets": [
+            "LeBel et al. (2024) fMRI dataset"
+          ],
+          "eeg_hours": 51.2,
+          "subjects": 8.0
+        },
+        "detailed_summary": "The paper proposes 'brain-tuning', a process where pretrained speech language models (Wav2vec2.0, HuBERT, Whisper) are fine-tuned using fMRI recordings of participants listening to natural stories. Unlike standard speech models that rely heavily on low-level acoustic features, brain-tuned models show significantly improved alignment with semantic language regions of the human brain and reduced reliance on non-semantic features. The authors demonstrate that this brain-induced bias translates to improved performance on downstream semantic tasks, such as phonetic sentence type and phoneme prediction, across different model architectures.",
+        "evaluation": {
+          "benchmarks": [
+            "Normalized brain alignment",
+            "Downstream semantic tasks"
+          ],
+          "headline_results": [
+            "Improved alignment with semantic brain regions",
+            "Reduced reliance on non-semantic acoustic features",
+            "Increased accuracy on semantic-heavy downstream tasks"
+          ],
+          "tasks": [
+            "Brain alignment",
+            "Low-level feature impact analysis",
+            "ASR",
+            "Phonetic sentence type prediction",
+            "Phoneme prediction",
+            "Word identity prediction",
+            "Emotion recognition"
+          ]
+        },
+        "key_points": [
+          "New fMRI-tuned speech model method: Uses fMRI recordings of natural stories to induce brain-relevant semantic bias into pretrained speech language models.",
+          "Improved semantic alignment: Brain-tuning increases alignment with semantic brain regions while reducing the impact of low-level acoustic features.",
+          "Downstream gains: The method leads to consistent performance improvements on semantic-heavy downstream tasks across multiple model families."
+        ],
+        "limitations": [
+          "Small number of participants (8 subjects).",
+          "Limited number of stories used for tuning (24 training stories).",
+          "Reliance on a single fMRI dataset.",
+          "Fine-tuning performed separately for each participant."
+        ],
+        "method": {
+          "architecture": "Pretrained transformer-based speech models (Wav2vec2.0, HuBERT, Whisper encoder) with an added pooling layer and linear projection head.",
+          "finetuning": "Fine-tuning of transformer layers and projection head using fMRI data.",
+          "objective": "L2 reconstruction loss to predict fMRI voxel responses.",
+          "pretraining": "Masked reconstruction (Wav2vec2.0, HuBERT) or weak supervision (Whisper)."
+        },
+        "notes": "{\"chars\": 78757, \"error\": null, \"pages\": 27, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7982",
+        "one_liner": "Introduces 'brain-tuning', a method to improve the semantic understanding of speech language models by fine-tuning them to reconstruct fMRI responses.",
+        "open_source": {
+          "code_url": "unknown",
+          "license": "unknown",
+          "weights_url": "unknown"
+        },
+        "paper_type": "method",
+        "published_date": "2024-10-11",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Improving Semantic Understanding in Speech Language Models via Brain-tuning",
+        "unique_contribution": "Demonstrates that fine-tuning speech language models to align with human fMRI signals improves their general semantic understanding and downstream task performance.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Improving Semantic Understanding in Speech Language Models via Brain-tuning",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Uses fMRI recordings to fine-tune pretrained speech language models",
+          "Frames 'brain-tuning' as a method to improve general semantic understanding and downstream task performance",
+          "Evaluates the resulting models on new brain recordings to demonstrate improved alignment"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2410.19779v2",
       "arxiv_id_base": "2410.19779",
       "authors": [
@@ -41,6 +139,9 @@
         "abs": "http://arxiv.org/abs/2410.19779v2",
         "pdf": "https://arxiv.org/pdf/2410.19779v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2024-10-14",
       "summary": {
         "arxiv_id_base": "2410.19779",
@@ -123,16 +224,19 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly introduces EEGPT as a 'generalist EEG foundation model' designed for broad transfer.",
-          "Utilizes large-scale autoregressive pre-training on 37.5M samples to create reusable representations.",
-          "Demonstrates generalizability by evaluating across 5 distinct tasks and 12 benchmarks.",
-          "Explores scaling laws with a model size up to 1.1B parameters, characteristic of foundation model research."
+          "Introduces EEGPT, explicitly described as a generalist EEG foundation model",
+          "Uses large-scale autoregressive pre-training on 37.5M samples across diverse datasets",
+          "Demonstrates broad transferability across various signal acquisition devices, subjects, and 5 distinct tasks",
+          "Explores scaling laws with a model size up to 1.1B parameters"
         ]
       }
     },
     {
-      "arxiv_id": "2410.19842v1",
+      "arxiv_id": "2410.19842v2",
       "arxiv_id_base": "2410.19842",
       "authors": [
         "Thea Brüsch",
@@ -144,9 +248,12 @@
         "cs.LG"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2410.19842v1",
-        "pdf": "https://arxiv.org/pdf/2410.19842v1"
+        "abs": "http://arxiv.org/abs/2410.19842v2",
+        "pdf": "https://arxiv.org/pdf/2410.19842v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2024-10-21",
       "summary": {
         "arxiv_id_base": "2410.19842",
@@ -230,25 +337,65 @@
         "used_fulltext": true
       },
       "summary_failed_reason": null,
-      "title": "Contrastive random lead coding for channel-agnostic self-supervision of biosignals",
+      "title": "A comprehensive evaluation of pretraining strategies for channel-agnostic contrastive self-supervision of biosignals",
       "triage": {
-        "confidence": 0.85,
+        "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Proposes a channel-agnostic self-supervised pre-training method (CRLC) specifically to improve the utility of large SSL models across different biosignal configurations.",
-          "Focuses on creating reusable representations for EEG and ECG that can be fine-tuned for various downstream tasks.",
-          "Directly addresses a core challenge for EEG foundation models: the variability of input channels across different datasets."
+          "Focuses on channel-agnostic self-supervision to enable the use of large models across datasets with varying channel configurations",
+          "Explicitly pre-trains and evaluates models on EEG data for downstream tasks",
+          "Proposes a general pretraining strategy (CRLC) to improve generalization and reuse across different biosignal setups"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2410.23515v1",
+      "arxiv_id_base": "2410.23515",
+      "authors": [
+        "Yutong Gao",
+        "Vince D. Calhoun",
+        "Robyn L. Miller"
+      ],
+      "categories": [
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2410.23515v1",
+        "pdf": "https://arxiv.org/pdf/2410.23515v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2024-10-30",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Generative forecasting of brain activity enhances Alzheimer's classification and interpretation",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Uses BrainLM, which is a known foundation model for brain activity",
+          "Applies a pretrained Transformer-based model (BrainLM) to rs-fMRI data",
+          "Evaluates the utility of the FM for downstream Alzheimer's classification and interpretation"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 2,
-    "candidates": 17,
-    "summarized": 2
+    "accepted": 4,
+    "candidates": 94,
+    "summarized": 3
   },
   "top_picks": [
     "2410.19779",
-    "2410.19842"
+    "2410.19842",
+    "2410.09230"
   ]
 }

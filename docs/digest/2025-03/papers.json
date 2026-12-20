@@ -3,6 +3,43 @@
   "month": "2025-03",
   "papers": [
     {
+      "arxiv_id": "2503.00580v2",
+      "arxiv_id_base": "2503.00580",
+      "authors": [
+        "Xinliang Zhou",
+        "Chenyu Liu",
+        "Zhisheng Chen",
+        "Kun Wang",
+        "Yi Ding",
+        "Ziyu Jia",
+        "Qingsong Wen"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2503.00580v2",
+        "pdf": "https://arxiv.org/pdf/2503.00580v2"
+      },
+      "modalities": [],
+      "published_date": "2025-03-01",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Brain Foundation Models: A Survey on Advancements in Neural Signal Processing and Brain Discovery",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [],
+        "reasons": [
+          "The paper is a survey explicitly focused on Brain Foundation Models (BFMs)",
+          "It discusses large-scale pre-training for generalization across multiple scenarios, tasks, and modalities",
+          "It provides a framework for constructing and utilizing BFMs for neural signal processing"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2503.10362v1",
       "arxiv_id_base": "2503.10362",
       "authors": [
@@ -20,6 +57,9 @@
         "abs": "http://arxiv.org/abs/2503.10362v1",
         "pdf": "https://arxiv.org/pdf/2503.10362v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-03-13",
       "summary": {
         "arxiv_id_base": "2503.10362",
@@ -110,21 +150,254 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly identifies BioSerenity-E1 as a 'self-supervised foundation model for clinical EEG applications'.",
-          "Describes a pretraining framework using VQ-VAE and masked token prediction to learn generalizable EEG representations.",
-          "Demonstrates utility across multiple distinct clinical tasks including seizure detection and pathology differentiation.",
-          "Highlights performance gains in low-data regimes, supporting the claim of a reusable foundation model."
+          "Explicitly describes BioSerenity-E1 as a 'self-supervised foundation model for clinical EEG applications'",
+          "Uses a two-phase pretraining framework (VQ-VAE and masked token prediction) on large volumes of unlabeled data to learn generalizable representations",
+          "Demonstrates transferability across multiple diagnostic tasks including seizure detection and pathology differentiation",
+          "Shows effectiveness in low-data regimes, a key characteristic of foundation model utility"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2503.16531v2",
+      "arxiv_id_base": "2503.16531",
+      "authors": [
+        "Tidiane Camaret Ndir",
+        "Robin Tibor Schirrmeister",
+        "Tonio Ball"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.LG",
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2503.16531v2",
+        "pdf": "https://arxiv.org/pdf/2503.16531v2"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2025-03-18",
+      "summary": {
+        "arxiv_id_base": "2503.16531",
+        "categories": [
+          "cs.CL",
+          "cs.LG",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": 21.0,
+          "datasets": [
+            "TUH Abnormal (TUAB)"
+          ],
+          "eeg_hours": 92.83,
+          "subjects": 14000.0
+        },
+        "detailed_summary": "The paper proposes EEG-CLIP, a dual-encoder architecture consisting of a Deep4 CNN for EEG and a pretrained BERT model for clinical text, aligned via a contrastive loss in a shared embedding space. Unlike traditional task-specific EEG models, this approach leverages unstructured medical reports to learn task-agnostic representations. Evaluation on the TUH Abnormal dataset across pathology, age, gender, and medication tasks demonstrates strong zero-shot capabilities and superior performance in low-data regimes compared to standard transfer learning.",
+        "evaluation": {
+          "benchmarks": [
+            "TUH Abnormal (TUAB)"
+          ],
+          "headline_results": [
+            "Pathology zero-shot balanced accuracy: 0.755",
+            "Age zero-shot balanced accuracy: 0.642",
+            "Few-shot performance exceeds task-specific models in extreme low-data regimes"
+          ],
+          "tasks": [
+            "Pathology classification",
+            "Age classification",
+            "Gender classification",
+            "Medication classification"
+          ]
+        },
+        "key_points": [
+          "EEG-CLIP aligns EEG time series with clinical text reports using a contrastive learning objective to create a foundation model.",
+          "Demonstrates strong zero-shot classification for pathology (0.755 balanced accuracy) and age (0.642) using only text prompts.",
+          "Outperforms task-specific models in extreme low-data regimes (few-shot) and exceeds alternative task transfer baselines."
+        ],
+        "limitations": [
+          "Performance on gender and medication tasks is more modest compared to pathology and age.",
+          "The EEG encoder (Deep4) is a relatively simple CNN compared to modern transformer-based backbones.",
+          "The dataset used (TUAB) is a subset of the larger TUH corpus, potentially limiting representation diversity.",
+          "Zero-shot performance for some tasks is only slightly above chance."
+        ],
+        "method": {
+          "architecture": "Dual-encoder: Deep4 CNN for EEG and pretrained BERT for text, with MLP projection heads to a shared 64-dimensional space.",
+          "finetuning": "Linear probing (MLP) or zero-shot prompting for downstream classification tasks.",
+          "objective": "Contrastive loss to align matching EEG-text pairs.",
+          "pretraining": "Contrastive alignment of EEG segments with their corresponding clinical reports."
+        },
+        "notes": "{\"chars\": 45007, \"error\": null, \"pages\": 22, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8056;max_tokens=8000",
+        "one_liner": "A contrastive learning framework that aligns EEG time series with clinical text reports to learn generalizable representations for zero-shot and few-shot decoding.",
+        "open_source": {
+          "code_url": "https://github.com/tidiane-camaret/EEGClip",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-03-18",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "EEG-CLIP : Learning EEG representations from natural language descriptions",
+        "unique_contribution": "Introduces a multimodal contrastive learning framework to align EEG signals with natural language clinical descriptions for general-purpose representation learning.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "EEG-CLIP : Learning EEG representations from natural language descriptions",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Develops a contrastive learning framework (EEG-CLIP) to align EEG time series with natural language descriptions",
+          "Aims to learn general, task-agnostic EEG representations for versatile decoding",
+          "Evaluates performance in zero-shot and few-shot settings, indicating a reusable foundation-model approach"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2503.23394v2",
+      "arxiv_id_base": "2503.23394",
+      "authors": [
+        "Sangyoon Bae",
+        "Junbeom Kwon",
+        "Shinjae Yoo",
+        "Jiook Cha"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2503.23394v2",
+        "pdf": "https://arxiv.org/pdf/2503.23394v2"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2025-03-30",
+      "summary": {
+        "arxiv_id_base": "2503.23394",
+        "categories": [
+          "q-bio.NC",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": 400.0,
+          "datasets": [
+            "UK Biobank",
+            "ABCD",
+            "ABIDE"
+          ],
+          "eeg_hours": null,
+          "subjects": 49673.0
+        },
+        "detailed_summary": "The paper proposes Multi-Band Brain Net (MBBN), a framework that explicitly models frequency-specific spatiotemporal brain dynamics by decomposing fMRI BOLD signals into ultra-low, low, and high frequency bands based on scale-free principles. Unlike broadband models, MBBN utilizes multi-band self-attention and a novel communicability-inspired pretraining objective to capture nonlinear, time-varying network interactions. The model was pretrained on 41,283 UK Biobank subjects and fine-tuned on ABCD and ABIDE datasets, achieving state-of-the-art performance in predicting ADHD, ASD, and cognitive intelligence scores.",
+        "evaluation": {
+          "benchmarks": [
+            "UK Biobank",
+            "ABCD",
+            "ABIDE"
+          ],
+          "headline_results": [
+            "State-of-the-art performance in psychiatric outcomes",
+            "ASD classification AUROC gain up to 52.5% over worst baseline"
+          ],
+          "tasks": [
+            "Sex classification",
+            "Fluid Intelligence prediction",
+            "Depression prediction",
+            "ADHD classification",
+            "ASD classification"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: MBBN decomposes BOLD signals into biologically-grounded frequency bands to model scale-free spatiotemporal dynamics.",
+          "Employs a novel communicability-based pretraining loss that masks highly influential nodes, significantly improving clinical classification.",
+          "Identifies frequency-specific biomarkers, such as high-frequency disruptions in ADHD and ultra-low-frequency disruptions in ASD."
+        ],
+        "limitations": [
+          "Performance gains in regression tasks were less pronounced than in classification tasks.",
+          "Reliance on predefined atlases (HCP-MMP1, Schaefer 400) for ROI extraction.",
+          "Preprocessing involves dataset-specific bandpass filters which may introduce bias."
+        ],
+        "method": {
+          "architecture": "Transformer-based with separate temporal (BERT-like) and spatial (multi-head attention) modules for three frequency bands.",
+          "finetuning": "Fine-tuned on ABCD and ABIDE datasets for psychiatric and cognitive classification/regression tasks.",
+          "objective": "Communicability-inspired pretraining loss that masks highly influential nodes to reconstruct communication patterns.",
+          "pretraining": "Pretrained on 41,283 UK Biobank subjects using masked node reconstruction."
+        },
+        "notes": "{\"chars\": 143845, \"error\": null, \"pages\": 71, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8168;max_tokens=8000",
+        "one_liner": "A transformer-based fMRI foundation model that decomposes brain signals into frequency bands to capture scale-free spatiotemporal dynamics for psychiatric and cognitive prediction.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-03-30",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "Spatiotemporal Learning of Brain Dynamics from fMRI Using Frequency-Specific Multi-Band Attention for Cognitive and Psychiatric Applications",
+        "unique_contribution": "Introduces a frequency-resolved transformer architecture for fMRI that integrates scale-free decomposition with a communicability-based pretraining strategy to identify disorder-specific neural signatures.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Spatiotemporal Learning of Brain Dynamics from fMRI Using Frequency-Specific Multi-Band Attention for Cognitive and Psychiatric Applications",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Trained on a massive scale of 49,673 individuals across three large-scale cohorts (UK Biobank, ABCD, ABIDE)",
+          "Uses a transformer-based framework (MBBN) to learn general spatiotemporal brain dynamics",
+          "Demonstrates broad transferability across multiple diverse psychiatric and cognitive outcomes (depression, ADHD, ASD, intelligence)"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 1,
-    "candidates": 6,
-    "summarized": 1
+    "accepted": 4,
+    "candidates": 70,
+    "summarized": 3
   },
   "top_picks": [
-    "2503.10362"
+    "2503.10362",
+    "2503.23394",
+    "2503.16531"
   ]
 }

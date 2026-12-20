@@ -3,108 +3,267 @@
   "month": "2024-11",
   "papers": [
     {
-      "arxiv_id": "2411.00718v1",
-      "arxiv_id_base": "2411.00718",
+      "arxiv_id": "2411.10458v1",
+      "arxiv_id_base": "2411.10458",
       "authors": [
-        "Saurav R. Pandey",
-        "Aaqib Saeed",
-        "Harlin Lee"
+        "Georgios Mentzelopoulos",
+        "Evangelos Chatzipantazis",
+        "Ashwin G. Ramayya",
+        "Michelle J. Hedlund",
+        "Vivek P. Buch",
+        "Kostas Daniilidis",
+        "Konrad P. Kording",
+        "Flavia Vitale"
       ],
       "categories": [
-        "cs.LG"
+        "eess.SP",
+        "cs.LG",
+        "q-bio.NC"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2411.00718v1",
-        "pdf": "https://arxiv.org/pdf/2411.00718v1"
+        "abs": "http://arxiv.org/abs/2411.10458v1",
+        "pdf": "https://arxiv.org/pdf/2411.10458v1"
       },
+      "modalities": [
+        "ieeg"
+      ],
       "published_date": "2024-11-01",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Neural decoding from stereotactic EEG: accounting for electrode variability across subjects",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "ieeg"
+        ],
+        "reasons": [
+          "Uses sEEG recordings as the primary data source",
+          "Introduces a scalable framework for multi-subject data integration and pretraining",
+          "Demonstrates that learned representations can be transferred in a few-shot manner to new subjects",
+          "Focuses on creating a reusable representation for cross-subject generalization"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2411.07121v3",
+      "arxiv_id_base": "2411.07121",
+      "authors": [
+        "Yanchen Wang",
+        "Adam Turnbull",
+        "Tiange Xiang",
+        "Yunlong Xu",
+        "Sa Zhou",
+        "Adnan Masoud",
+        "Shekoofeh Azizi",
+        "Feng Vankee Lin",
+        "Ehsan Adeli"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2411.07121v3",
+        "pdf": "https://arxiv.org/pdf/2411.07121v3"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2024-11-11",
       "summary": {
-        "arxiv_id_base": "2411.00718",
+        "arxiv_id_base": "2411.07121",
         "categories": [
-          "cs.LG"
+          "cs.CV"
         ],
         "data_scale": {
-          "channels": 16.0,
+          "channels": null,
           "datasets": [
-            "NCH Sleep DataBank"
+            "BOLD5000"
           ],
           "eeg_hours": null,
-          "subjects": 2379.0
+          "subjects": 4.0
         },
-        "detailed_summary": "PedSleepMAE proposes a transformer-based masked autoencoder trained on multimodal pediatric polysomnography (PSG) data, including EEG, EOG, EMG, and respiratory signals. Unlike previous supervised models, it uses self-supervised masked reconstruction to learn general-purpose embeddings that are flexible to missing channels. The model's utility is demonstrated through linear probing for sleep scoring and apnea detection, as well as its ability to impute missing channels and identify biomarkers for Prader-Willi Syndrome.",
+        "detailed_summary": "The paper proposes WAVE, a framework that integrates transformer-based fMRI encoders and image generative models fine-tuned via Image-fMRI contrastive learning. Unlike traditional methods that focus on the visual cortex, WAVE analyzes whole-brain activation maps to decode complex visual experiences and semantic meanings. Using the BOLD5000 dataset, the authors demonstrate a 43% improvement in predictive semantic accuracy and show that the default mode network plays a key role in stimulus decoding.",
         "evaluation": {
           "benchmarks": [
-            "NCH Sleep DataBank"
+            "BOLD5000"
           ],
           "headline_results": [
-            "Sleep scoring: 69.2% accuracy, 71.3% F1, 0.899 AUC",
-            "Statistically significant separation of PWS patients in embedding space",
-            "Lower MSE/DTW for channel imputation compared to mean imputation baseline"
+            "43% improvement in predictive semantic accuracy compared to SOTA",
+            "Successful zero-shot imagination decoding (p < 0.05)"
           ],
           "tasks": [
-            "5-stage sleep scoring",
-            "Binary detection of apnea, hypopnea, EEG arousal, and oxygen desaturation",
-            "Cluster analysis for Prader-Willi Syndrome",
-            "Missing channel imputation"
+            "Visual semantic decoding",
+            "Zero-shot imagination decoding"
           ]
         },
         "key_points": [
-          "New EEG foundation model: A multimodal masked autoencoder (MAE) trained on pediatric PSG data to provide a general-purpose representation for sleep health.",
-          "Demonstrates versatility across multiple tasks, including 5-stage sleep scoring (71.3% F1) and the detection of apnea and oxygen desaturation via linear probing.",
-          "Capable of generative tasks such as missing channel imputation and the retrieval of representative sleep segments using embedding space arithmetic."
+          "New fMRI foundation model framework: WAVE leverages pre-trained fMRI and image encoders to decode visual experience across the entire cerebral cortex.",
+          "Method novelty: Employs Image-fMRI contrastive learning to transfer robust priors, enabling the decoding of high-level semantics beyond the primary visual cortex.",
+          "Evidence: Achieved a 43% increase in semantic accuracy on BOLD5000 and successfully performed zero-shot imagination decoding."
         ],
         "limitations": [
-          "High inter-patient variability hinders the formation of distinct clusters in 2D UMAP space across different subjects.",
-          "Generated synthetic signals are described as noisy.",
-          "The effect size for Prader-Willi Syndrome biomarker detection is small, despite being statistically significant.",
-          "Evaluation of downstream tasks primarily relied on linear probing rather than full fine-tuning."
+          "Reliance on public datasets like BOLD5000 which may have limited subject diversity.",
+          "High computational cost for the diffusion-based decoding phase.",
+          "Difficulty in determining the optimal number of clusters for semantic analysis.",
+          "Potential overfitting risks when scaling to whole-brain data."
         ],
         "method": {
-          "architecture": "Transformer-based Masked Autoencoder (MAE) using Vision Transformer (ViT) blocks (3 layers, 4 heads) for both encoder and decoder.",
-          "finetuning": "Downstream tasks are evaluated using linear probing (frozen encoder) or the decoder for signal generation and imputation.",
-          "objective": "Self-supervised masked reconstruction (50% masking ratio, patch size 8) of multimodal PSG signals.",
-          "pretraining": "Pre-trained on 2,379 pediatric PSG records using a masked reconstruction objective."
+          "architecture": "Transformer-based fMRI encoders and image generative models (diffusion-based decoding).",
+          "finetuning": "Fine-tuned via contrastive learning to align fMRI representations with image semantics.",
+          "objective": "Image-fMRI contrastive learning.",
+          "pretraining": "Pre-trained on large-scale public fMRI and image datasets."
         },
-        "notes": "{\"chars\": 37660, \"error\": null, \"pages\": null, \"tool\": \"cached\"};input_mode=fulltext;prompt_tokens=10915",
-        "one_liner": "A multimodal masked autoencoder for pediatric sleep signals capable of sleep scoring, event detection, and signal imputation.",
+        "notes": "{\"chars\": 86493, \"error\": null, \"pages\": 39, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8336;max_tokens=8000",
+        "one_liner": "WAVE is a framework that utilizes pre-trained fMRI and image foundation models to decode visual semantics from whole-brain activity.",
         "open_source": {
-          "code_url": "https://github.com/sauravpandey123/PedSleepMAE",
+          "code_url": null,
           "license": null,
           "weights_url": null
         },
         "paper_type": "new_model",
-        "published_date": "2024-11-01",
+        "published_date": "2024-11-11",
         "tags": {
           "backbone": [
-            "transformer"
+            "transformer",
+            "diffusion"
           ],
           "objective": [
-            "masked-reconstruction"
+            "contrastive"
           ],
           "paper_type": [
             "new-model"
           ],
-          "tokenization": [
-            "time-patch"
-          ],
+          "tokenization": [],
           "topology": [
-            "channel-flexible"
+            "topology-agnostic"
           ]
         },
-        "title": "PedSleepMAE: Generative Model for Multimodal Pediatric Sleep Signals",
-        "unique_contribution": "The first general-purpose generative model specifically designed for multimodal pediatric sleep signals, leveraging a masked autoencoder to learn representations for diverse clinical tasks.",
+        "title": "Decoding Visual Experience and Mapping Semantics through Whole-Brain Analysis Using fMRI Foundation Models",
+        "unique_contribution": "Extends visual decoding from the visual cortex to the whole brain by leveraging foundation model priors and contrastive learning to capture high-level semantic meaning.",
         "used_fulltext": true
       },
       "summary_failed_reason": null,
-      "title": "PedSleepMAE: Generative Model for Multimodal Pediatric Sleep Signals",
+      "title": "Decoding Visual Experience and Mapping Semantics through Whole-Brain Analysis Using fMRI Foundation Models",
       "triage": {
         "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
         "reasons": [
-          "EEG is a central modality within the multimodal pediatric sleep signals used.",
-          "Uses a masked autoencoder (MAE) to create a 'general-purpose generative model'.",
-          "Produces embeddings used for multiple diverse downstream tasks, including sleep scoring and genetic disorder analysis.",
-          "Explicitly claims to be the first general-purpose model for these signals, aligning with foundation model goals."
+          "Utilizes transformer-based large-scale fMRI encoders pre-trained on large public datasets",
+          "Focuses on fine-tuning these pre-trained encoders via contrastive learning for whole-brain decoding",
+          "Evaluates the model's ability to decode visual experience across the entire cerebral cortex using a public dataset"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2411.08343v1",
+      "arxiv_id_base": "2411.08343",
+      "authors": [
+        "Christopher Wang",
+        "Adam Uri Yaari",
+        "Aaditya K Singh",
+        "Vighnesh Subramaniam",
+        "Dana Rosenfarb",
+        "Jan DeWitt",
+        "Pranav Misra",
+        "Joseph R. Madsen",
+        "Scellig Stone",
+        "Gabriel Kreiman",
+        "Boris Katz",
+        "Ignacio Cases",
+        "Andrei Barbu"
+      ],
+      "categories": [
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2411.08343v1",
+        "pdf": "https://arxiv.org/pdf/2411.08343v1"
+      },
+      "modalities": [
+        "ieeg"
+      ],
+      "published_date": "2024-11-13",
+      "summary": {
+        "arxiv_id_base": "2411.08343",
+        "categories": [
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 1688.0,
+          "datasets": [
+            "Brain Treebank"
+          ],
+          "eeg_hours": 43.5,
+          "subjects": 10.0
+        },
+        "detailed_summary": "The authors introduce the Brain Treebank, a dataset containing 43.5 hours of intracranial recordings from 10 subjects watching Hollywood movies. Unlike previous small-scale studies, this resource provides high-resolution neural data aligned with manually corrected Universal Dependencies (UD) parses, part-of-speech tags, and multimodal features. The utility of the dataset is demonstrated through an analysis of language-sensitive electrodes and the temporal dynamics of word processing in the brain.",
+        "evaluation": {
+          "benchmarks": [
+            "Universal Dependencies (UD) linguistic alignment"
+          ],
+          "headline_results": [
+            "Demonstrated neural responsiveness to word onsets",
+            "Differential activation patterns for nouns versus verbs"
+          ],
+          "tasks": [
+            "Electrode sensitivity analysis",
+            "Temporal dynamics of word processing"
+          ]
+        },
+        "key_points": [
+          "Benchmark for iEEG foundation models: A large-scale dataset of 43.5 hours of intracranial recordings from 10 subjects watching movies.",
+          "Integrates high-resolution neural data with manually corrected Universal Dependencies (UD) linguistic parses and multimodal annotations.",
+          "Demonstrates neural responsiveness to word onsets and differential activation patterns for nouns versus verbs."
+        ],
+        "limitations": [
+          "Small number of subjects (10) compared to non-invasive datasets.",
+          "Electrode placement was driven by clinical needs (epilepsy surgery), not experimental design.",
+          "Limited to a specific age range (4-19 years)."
+        ],
+        "method": {
+          "architecture": null,
+          "finetuning": null,
+          "objective": "Data curation and annotation: sEEG recordings aligned with movie audio/video; manual correction of transcripts and UD parses; extraction of 16 automated multimodal features.",
+          "pretraining": null
+        },
+        "notes": "{\"chars\": 85583, \"error\": null, \"pages\": 35, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8026;max_tokens=8000",
+        "one_liner": "A large-scale iEEG dataset of neural responses to naturalistic movie stimuli, aligned with detailed linguistic Universal Dependency annotations.",
+        "open_source": {
+          "code_url": "https://BrainTreebank.dev/",
+          "license": "CC BY 4.0",
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2024-11-13",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Brain Treebank: Large-scale intracranial recordings from naturalistic language stimuli",
+        "unique_contribution": "The largest dataset of intracranial recordings featuring grounded naturalistic language aligned with a Universal Dependencies treebank.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Brain Treebank: Large-scale intracranial recordings from naturalistic language stimuli",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "ieeg"
+        ],
+        "reasons": [
+          "Presents a large-scale pretraining corpus of intracranial recordings explicitly designed for neural representation learning",
+          "Fits the 'pretraining corpora, data curation' category for brain FMs",
+          "Focuses on providing a bridge between linguistic concepts and neural representations at scale"
         ]
       }
     },
@@ -125,6 +284,11 @@
         "abs": "http://arxiv.org/abs/2411.09723v1",
         "pdf": "https://arxiv.org/pdf/2411.09723v1"
       },
+      "modalities": [
+        "eeg",
+        "meg",
+        "fmri"
+      ],
       "published_date": "2024-11-14",
       "summary": {
         "arxiv_id_base": "2411.09723",
@@ -205,12 +369,17 @@
       "summary_failed_reason": null,
       "title": "Towards Neural Foundation Models for Vision: Aligning EEG, MEG, and fMRI Representations for Decoding, Encoding, and Modality Conversion",
       "triage": {
-        "confidence": 0.95,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg",
+          "meg",
+          "fmri"
+        ],
         "reasons": [
           "Explicitly aims to create a 'foundational model' for aligning neural data",
-          "EEG is a core target modality alongside MEG and fMRI",
-          "Focuses on creating aligned representations for broad tasks including decoding, encoding, and modality conversion"
+          "Uses multiple brain-recording modalities (EEG, MEG, fMRI) as core data sources",
+          "Focuses on creating a reusable representation for decoding, encoding, and modality conversion"
         ]
       }
     },
@@ -231,6 +400,9 @@
         "abs": "http://arxiv.org/abs/2411.16155v2",
         "pdf": "https://arxiv.org/pdf/2411.16155v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2024-11-25",
       "summary": {
         "arxiv_id_base": "2411.16155",
@@ -315,10 +487,130 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly targets 'EEG Foundation Models' in the title.",
-          "Proposes a parameter-efficient fine-tuning (PEFT) approach specifically for pre-trained EEG backbone models.",
-          "Focuses on the EEG-FM ecosystem by improving the adaptation of the BENDR foundation model to downstream tasks."
+          "Focuses on parameter-efficient fine-tuning (PEFT) of a pre-trained EEG foundation model",
+          "Specifically targets the BENDR model, which is a known EEG foundation model",
+          "Proposes a GraphAdapter to adapt a temporal backbone for downstream EEG tasks"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2412.07783v3",
+      "arxiv_id_base": "2412.07783",
+      "authors": [
+        "Patrick Styll",
+        "Dowon Kim",
+        "Jiook Cha"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.CV",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2412.07783v3",
+        "pdf": "https://arxiv.org/pdf/2412.07783v3"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2024-11-25",
+      "summary": {
+        "arxiv_id_base": "2412.07783",
+        "categories": [
+          "q-bio.NC",
+          "cs.CV",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "dHCP",
+            "UK Biobank",
+            "HCP",
+            "ABCD"
+          ],
+          "eeg_hours": 154.75,
+          "subjects": 619.0
+        },
+        "detailed_summary": "The paper proposes using the SwiFT (Swin 4D fMRI Transformer) architecture to predict Bayley-III cognitive, motor, and language scores from neonatal fMRI data. To overcome the scarcity of neonatal data, the model is pretrained via contrastive self-supervised learning on large adult and adolescent datasets (UKB, HCP, ABCD) and utilizes Group ICA for dimensionality reduction. Results on the dHCP dataset demonstrate that SwiFT significantly outperforms ROI-based baselines, particularly in multi-label prediction tasks.",
+        "evaluation": {
+          "benchmarks": [
+            "BrainNetCNN",
+            "VanillaTF",
+            "BNT",
+            "XGBoost"
+          ],
+          "headline_results": [
+            "Improved balanced accuracy by 5-7% over baselines",
+            "Reduced adjusted MAE by approximately 11% for cognitive and language scores"
+          ],
+          "tasks": [
+            "Cognitive outcome prediction",
+            "Language outcome prediction",
+            "Motor outcome prediction"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model application: Uses a 4D Swin Transformer (SwiFT) to predict neonatal Bayley-III scores for cognitive, language, and motor development.",
+          "Method novelty: Employs contrastive pretraining on large-scale adult fMRI datasets (UKB, HCP, ABCD) and Group ICA to handle limited neonatal data.",
+          "Evidence: Outperforms baselines like BrainNetCNN and BNT, with multi-label prediction showing the strongest gains in balanced accuracy and MAE."
+        ],
+        "limitations": [
+          "Limited transferability of adult fMRI features to neonatal brain structures",
+          "Small sample size of the dHCP dataset compared to adult cohorts"
+        ],
+        "method": {
+          "architecture": "Swin 4D Transformer with shifted window multi-head self-attention and patch merging.",
+          "finetuning": "Supervised finetuning on dHCP neonatal fMRI data, using both raw volumes and Group ICA features.",
+          "objective": "Supervised regression and binary classification of Bayley-III scores.",
+          "pretraining": "Contrastive self-supervised learning on UKB, HCP, and ABCD datasets."
+        },
+        "notes": "{\"chars\": 43049, \"error\": null, \"pages\": 16, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8090;max_tokens=8000",
+        "one_liner": "A 4D Swin Transformer model (SwiFT) pretrained on adult fMRI data to predict neonatal neurodevelopmental outcomes.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "application",
+        "published_date": "2024-11-25",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Swin fMRI Transformer Predicts Early Neurodevelopmental Outcomes from Neonatal fMRI",
+        "unique_contribution": "Application of a 4D Swin Transformer pretrained on adult fMRI data to predict neonatal neurodevelopmental outcomes using the dHCP dataset.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Swin fMRI Transformer Predicts Early Neurodevelopmental Outcomes from Neonatal fMRI",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Uses fMRI as the primary brain-recording modality",
+          "Pretrains the SwiFT model on large adult fMRI datasets to transfer knowledge to neonatal data",
+          "Frames the model as a reusable representation to address limited data challenges in a specific target population"
         ]
       }
     },
@@ -341,6 +633,9 @@
         "abs": "http://arxiv.org/abs/2411.19230v2",
         "pdf": "https://arxiv.org/pdf/2411.19230v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2024-11-28",
       "summary": {
         "arxiv_id_base": "2411.19230",
@@ -428,131 +723,27 @@
       "triage": {
         "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Proposes a unified self-supervised pre-training paradigm combining graph contrastive learning and masked autoencoders for EEG.",
-          "Focuses on creating reusable representations to bridge the gap between high- and low-density EEG data.",
-          "Validates the pre-trained model across multiple classification tasks, demonstrating transferability."
-        ]
-      }
-    },
-    {
-      "arxiv_id": "2411.19507v3",
-      "arxiv_id_base": "2411.19507",
-      "authors": [
-        "Limin Wang",
-        "Toyotaro Suzumura",
-        "Hiroki Kanezashi"
-      ],
-      "categories": [
-        "cs.LG",
-        "eess.SP"
-      ],
-      "links": {
-        "abs": "http://arxiv.org/abs/2411.19507v3",
-        "pdf": "https://arxiv.org/pdf/2411.19507v3"
-      },
-      "published_date": "2024-11-29",
-      "summary": {
-        "arxiv_id_base": "2411.19507",
-        "categories": [
-          "cs.LG",
-          "eess.SP"
-        ],
-        "data_scale": {
-          "channels": 19.0,
-          "datasets": [
-            "datasets"
-          ],
-          "eeg_hours": null,
-          "subjects": 10000.0
-        },
-        "detailed_summary": "GEFM addresses a key limitation in existing EEG foundation models by incorporating inter-channel relationships alongside temporal dynamics. The model combines Graph Neural Networks (GNNs) with a masked autoencoder architecture, treating EEG channels as graph nodes with edge weights based on geodesic distances. Through extensive experiments across three downstream tasks using three GNN architectures (GCN, GAT, GraphSAGE) and two sequence length adjustment strategies, GEFM demonstrated consistent improvements over baseline methods, particularly when using GCN with edge weights and a linear layer for sequence adjustment.",
-        "evaluation": {
-          "benchmarks": [
-            "Accuracy",
-            "AUROC"
-          ],
-          "headline_results": [
-            "31.4% improvement on MMI task",
-            "Consistent improvements across all three downstream tasks"
-          ],
-          "tasks": [
-            "MMI",
-            "P300",
-            "ERN"
-          ]
-        },
-        "key_points": [
-          "New EEG foundation model: GEFM integrates Graph Neural Networks with masked autoencoder to capture both temporal dynamics and inter-channel relationships in EEG signals.",
-          "Method novelty: Uses geodesic-distance-based edge weights between EEG channels and employs GCN architecture with linear layer sequence adjustment for optimal performance.",
-          "Strong empirical evidence: Outperformed baseline BENDR model across all three downstream tasks (MMI, P300, ERN) with up to 31.4% improvement on MMI task."
-        ],
-        "limitations": [
-          "Limited to 19 EEG channels from 10/20 system",
-          "Only tested on three specific downstream tasks",
-          "Sequence length adjustment may introduce information loss",
-          "GNN architectures without edge weight support showed poor performance",
-          "Limited comparison with other recent EEG foundation models like MAEEG and Neuro-GPT"
-        ],
-        "method": {
-          "architecture": "Graph Neural Networks with masked autoencoder",
-          "finetuning": "fine-tuned for downstream tasks",
-          "objective": "masked reconstruction",
-          "pretraining": "masked autoencoder pre-training with geodesic-distance-based edge weights"
-        },
-        "notes": "{\"chars\": 38542, \"error\": null, \"pages\": 7, \"tool\": \"pypdf\"};input_mode=fulltext;prompt_tokens=11048",
-        "one_liner": "Graph-Enhanced EEG Foundation Model (GEFM) integrates Graph Neural Networks with a masked autoencoder to capture both temporal dynamics and inter-channel relationships in EEG signals.",
-        "open_source": {
-          "code_url": null,
-          "license": null,
-          "weights_url": null
-        },
-        "paper_type": "new_model",
-        "published_date": "2024-11-29",
-        "tags": {
-          "backbone": [
-            "transformer"
-          ],
-          "objective": [
-            "masked-reconstruction"
-          ],
-          "paper_type": [
-            "new-model"
-          ],
-          "tokenization": [
-            "time-patch"
-          ],
-          "topology": [
-            "fixed-montage"
-          ]
-        },
-        "title": "GEFM: Graph-Enhanced EEG Foundation Model",
-        "unique_contribution": "First foundation model for EEG that integrates Graph Neural Networks to capture inter-channel relationships alongside temporal dynamics, demonstrating superior performance across multiple downstream tasks.",
-        "used_fulltext": true
-      },
-      "summary_failed_reason": null,
-      "title": "GEFM: Graph-Enhanced EEG Foundation Model",
-      "triage": {
-        "confidence": 1.0,
-        "decision": "accept",
-        "reasons": [
-          "Title explicitly identifies the work as an 'EEG Foundation Model'.",
-          "Abstract describes a pre-training approach using masked autoencoders on unlabeled data for broad transfer.",
-          "Model is evaluated across multiple downstream tasks to demonstrate its utility as a foundation model."
+          "Proposes a unified graph self-supervised pre-training paradigm integrating contrastive and masked autoencoder pre-training",
+          "Focuses on utilizing extensive unlabeled data to create a model that can be distilled/transferred to limited labeled data scenarios",
+          "Explicitly targets EEG recordings as the primary data source"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 5,
-    "candidates": 16,
-    "summarized": 5
+    "accepted": 7,
+    "candidates": 57,
+    "summarized": 6
   },
   "top_picks": [
-    "2411.19507",
     "2411.16155",
     "2411.09723",
+    "2412.07783",
     "2411.19230",
-    "2411.00718"
+    "2411.08343"
   ]
 }

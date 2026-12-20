@@ -252,8 +252,82 @@
         "spikes"
       ],
       "published_date": "2025-06-05",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2506.05320",
+        "categories": [
+          "q-bio.NC",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 26032.0,
+          "datasets": [
+            "NHP reaching datasets",
+            "Human imagined handwriting",
+            "Human attempted speech"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper introduces POSSM, a hybrid architecture designed for neural decoding of spiking population recordings. It utilizes a cross-attention encoder (PerceiverIO-style) to tokenize variable-length spike trains into a fixed-size latent representation, which is then processed by a recurrent state-space model (SSM) backbone such as S4D or Mamba. This approach enables causal, low-latency inference while maintaining the capacity to generalize across subjects and tasks. The authors demonstrate that pretraining on large-scale non-human primate (NHP) motor data significantly improves the decoding of human handwriting, showcasing effective cross-species transfer.",
+        "evaluation": {
+          "benchmarks": [
+            "Comparison against Transformer-based decoders"
+          ],
+          "headline_results": [
+            "Comparable accuracy to Transformers with 9x faster GPU inference",
+            "Successful cross-species transfer from NHP to human data"
+          ],
+          "tasks": [
+            "NHP reaching (centre-out, random target, maze)",
+            "Human imagined handwriting",
+            "Human attempted speech"
+          ]
+        },
+        "key_points": [
+          "Combines POYO-style spike tokenization with a recurrent SSM backbone for real-time, causal neural decoding.",
+          "Demonstrates cross-species transfer where pretraining on NHP datasets improves human handwriting decoding.",
+          "Achieves decoding accuracy comparable to Transformers while being up to 9x faster on GPU."
+        ],
+        "limitations": [
+          "Evaluations were conducted offline despite the model being designed for real-time use.",
+          "Unit Identification (UI) adaptation performs worse than full finetuning.",
+          "Performance is heavily dependent on the availability of large-scale pretraining data."
+        ],
+        "method": {
+          "architecture": "Hybrid architecture featuring a PerceiverIO-style cross-attention encoder for spike tokenization (Unit Embedding + RoPE) followed by an SSM backbone (S4D, Mamba, or GRU) and a cross-attention readout.",
+          "finetuning": "Adapted via Unit Identification (UI), which updates only unit embeddings, or full finetuning (FT).",
+          "objective": "Supervised neural decoding of kinematics and intent.",
+          "pretraining": "Multi-dataset pretraining on 148 NHP sessions containing over 670 million spikes."
+        },
+        "notes": "{\"chars\": 104219, \"error\": null, \"pages\": 28, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8198;max_tokens=8000",
+        "one_liner": "A hybrid neural decoder combining cross-attention spike tokenization with a state-space model backbone for efficient, real-time, and generalizable decoding.",
+        "open_source": {
+          "code_url": "https://possm-brain.github.io",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-06-05",
+        "tags": {
+          "backbone": [
+            "mamba-ssm"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Generalizable, real-time neural decoding with hybrid state-space models",
+        "unique_contribution": "Introduces a hybrid attention-SSM architecture for neural decoding that enables cross-species transfer from monkey motor-cortical recordings to human handwriting tasks.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Generalizable, real-time neural decoding with hybrid state-space models",
       "triage": {
         "confidence": 1.0,
@@ -535,8 +609,97 @@
         "fmri"
       ],
       "published_date": "2025-06-11",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2506.11167",
+        "categories": [
+          "cs.CV",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 1000000.0,
+          "datasets": [
+            "UK Biobank",
+            "ABCD",
+            "HCP"
+          ],
+          "eeg_hours": null,
+          "subjects": 50000.0
+        },
+        "detailed_summary": "The paper proposes NeuroSTORM, a foundation model that learns generalizable representations directly from 4D fMRI volumes, avoiding the information loss associated with ROI-based atlases. It introduces a Shifted-Window Mamba (SWM) backbone for computational efficiency and a Spatiotemporal Redundancy Dropout (STRD) module to prevent trivial reconstructions during self-supervised pre-training. Evaluation across five downstream tasks, including disease diagnosis and phenotype prediction, shows that NeuroSTORM consistently outperforms existing ROI- and volume-based methods, demonstrating high label efficiency and strong transferability across diverse neuroimaging datasets.",
+        "evaluation": {
+          "benchmarks": [
+            "HCP-YA",
+            "HCP-A",
+            "HCP-D",
+            "UKB",
+            "ABCD",
+            "TCP",
+            "MND",
+            "COBRE",
+            "ADHD200",
+            "UCLA",
+            "HCPEP"
+          ],
+          "headline_results": [
+            "Outperforms ROI-based models (BrainGNN, Brain-JEPA) and volume-based models (SwiFT, TFF) across all five tasks.",
+            "Demonstrates superior performance in low-data regimes via prompt tuning."
+          ],
+          "tasks": [
+            "Demographic prediction",
+            "Phenotype prediction",
+            "Disease diagnosis",
+            "Re-identification",
+            "State classification"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: NeuroSTORM is pre-trained on 28.65 million frames from >50,000 subjects to provide a standardized, transferable framework for neuroimaging analysis.",
+          "Method novelty: Employs a Shifted-Window Mamba (SWM) backbone and a Spatiotemporal Redundancy Dropout (STRD) module to overcome the computational bottlenecks and redundancy of 4D fMRI data.",
+          "Evidence: Outperforms state-of-the-art ROI- and volume-based models across five tasks, including clinical disease diagnosis and demographic prediction, with high label efficiency."
+        ],
+        "limitations": [
+          "High computational demand for processing raw 4D fMRI volumes despite the SWM backbone.",
+          "Performance varies across different clinical phenotypes, with some showing lower correlation.",
+          "Reliance on MNI152 space alignment during preprocessing.",
+          "Potential sensitivity to acquisition protocol variations across the diverse pre-training corpus."
+        ],
+        "method": {
+          "architecture": "Shifted-Window Mamba (SWM)",
+          "finetuning": "Task-specific Prompt Tuning (TPT)",
+          "objective": "Masked Autoencoder (MAE) with Spatiotemporal Redundancy Dropout (STRD)",
+          "pretraining": "Self-supervised pre-training on 4D fMRI volumes"
+        },
+        "notes": "{\"chars\": 72361, \"error\": null, \"pages\": 21, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8126;max_tokens=8000",
+        "one_liner": "NeuroSTORM is a general-purpose fMRI foundation model pre-trained on over 50,000 subjects to enable transferable analysis across diverse clinical and demographic tasks.",
+        "open_source": {
+          "code_url": "https://github.com/CUHK-AIM-Group/NeuroSTORM",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-06-11",
+        "tags": {
+          "backbone": [
+            "mamba-ssm"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Towards a general-purpose foundation model for fMRI analysis",
+        "unique_contribution": "Introduces a scalable fMRI foundation model using a Shifted-Window Mamba backbone and a spatiotemporal redundancy dropout mechanism to learn from raw 4D volumes.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Towards a general-purpose foundation model for fMRI analysis",
       "triage": {
         "confidence": 1.0,
@@ -575,7 +738,7 @@
       ],
       "published_date": "2025-06-12",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "PhysioWave: A Multi-Scale Wavelet-Transformer for Physiological Signal Representation",
       "triage": {
         "confidence": 0.9,
@@ -1080,8 +1243,85 @@
         "spikes"
       ],
       "published_date": "2025-06-17",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2506.14957",
+        "categories": [
+          "q-bio.NC",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "zebrafish",
+            "mice",
+            "C. elegans"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper introduces POCO (POpulation-COnditioned forecaster), a unified model designed for forecasting spontaneous, brain-wide neural activity. POCO integrates a lightweight univariate MLP forecaster with a population-level encoder (adapted from POYO) using Feature-wise Linear Modulation (FiLM) to condition the local prediction on the global population state. Evaluated on five calcium imaging datasets from zebrafish, mice, and C. elegans, POCO achieves state-of-the-art accuracy at cellular resolution. The authors demonstrate that the model benefits significantly from multi-session training and can recover biologically meaningful brain region clustering through learned unit embeddings without explicit labels.",
+        "evaluation": {
+          "benchmarks": [
+            "MLP",
+            "NLinear",
+            "TexFilter"
+          ],
+          "headline_results": [
+            "Achieved state-of-the-art cellular-resolution forecasting accuracy across five datasets.",
+            "Recovered anatomical brain region clustering using learned unit embeddings."
+          ],
+          "tasks": [
+            "Neural activity forecasting",
+            "Brain region clustering recovery"
+          ]
+        },
+        "key_points": [
+          "New spiking foundation model: POCO forecasts cellular-resolution neural dynamics by conditioning a univariate MLP on population-level states via FiLM.",
+          "Demonstrates state-of-the-art forecasting accuracy across five calcium imaging datasets from zebrafish, mice, and C. elegans.",
+          "Shows that multi-session pre-training improves generalizability and allows the model to recover biologically meaningful brain region clustering without labels."
+        ],
+        "limitations": [
+          "Does not consistently benefit from multi-species training.",
+          "Prediction error increases as the forecasting horizon extends.",
+          "Performance plateaus beyond a certain context length (C > 12)."
+        ],
+        "method": {
+          "architecture": "Combines a univariate MLP forecaster with a POYO-based population encoder using FiLM conditioning.",
+          "finetuning": "Not explicitly detailed as a separate stage, but evaluated on cross-session and cross-animal tasks.",
+          "objective": "Mean Squared Error (MSE) for forecasting future neural activity states.",
+          "pretraining": "Trained on multi-session calcium imaging data to learn population-level representations."
+        },
+        "notes": "{\"chars\": 100163, \"error\": null, \"pages\": 39, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8176;max_tokens=8000",
+        "one_liner": "A scalable neural forecasting model that conditions a univariate forecaster on population-level dynamics to predict cellular-resolution activity across sessions and species.",
+        "open_source": {
+          "code_url": "https://github.com/yuvenduan/POCO",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-06-17",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "autoregressive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "POCO: Scalable Neural Forecasting through Population Conditioning",
+        "unique_contribution": "Introduces a population-conditioned architecture that combines local univariate forecasting with global population encoding to enable scalable, cross-session neural activity prediction.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "POCO: Scalable Neural Forecasting through Population Conditioning",
       "triage": {
         "confidence": 1.0,
@@ -1197,6 +1437,115 @@
           "The paper is a systematic survey and roadmap specifically focused on brain foundation models",
           "It explicitly discusses the development of brain-specific FMs and their adaptation to downstream tasks",
           "It covers the use of self-supervised learning to create generalizable representations for brain signals"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2506.16056v1",
+      "arxiv_id_base": "2506.16056",
+      "authors": [
+        "Puchun Liu",
+        "C. L. Philip Chen",
+        "Yubin He",
+        "Tong Zhang"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2506.16056v1",
+        "pdf": "https://arxiv.org/pdf/2506.16056v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2025-06-19",
+      "summary": {
+        "arxiv_id_base": "2506.16056",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Temple University EEG corpus",
+            "CHB-MIT"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "CRIA proposes a generalizable EEG representation learning framework that integrates temporal, spectral, and spatial views through an asymmetric cross-attention mechanism, treating the spectral view as dominant. It addresses data heterogeneity using variable-length and variable-channel coding and employs a novel view-wise masking pre-training strategy combined with information bottleneck-based attention masking. The model's effectiveness is demonstrated on the Temple University EEG corpus and CHB-MIT dataset for event classification and anomaly detection.",
+        "evaluation": {
+          "benchmarks": [
+            "Temple University EEG corpus",
+            "CHB-MIT"
+          ],
+          "headline_results": [
+            "Balanced accuracy of 57.02% for multi-class event classification",
+            "Balanced accuracy of 80.03% for anomaly detection"
+          ],
+          "tasks": [
+            "multi-class event classification",
+            "anomaly detection"
+          ]
+        },
+        "key_points": [
+          "Utilizes cross-view interaction among temporal, spectral, and spatial perspectives to learn generalizable EEG representations.",
+          "Employs instance-adaptive variable-length/channel coding and a view-wise masking pre-training scheme to handle dataset heterogeneity.",
+          "Achieves 57.02% balanced accuracy for multi-class event classification and 80.03% for anomaly detection on TUH and CHB-MIT datasets."
+        ],
+        "limitations": [
+          "Evaluation is limited to two specific EEG datasets (TUH and CHB-MIT).",
+          "The effectiveness of the asymmetric view interaction on other EEG paradigms is not extensively explored."
+        ],
+        "method": {
+          "architecture": "Transformer-based architecture using a cross-attention mechanism for asymmetric three-view fusion (spectral view as dominant).",
+          "finetuning": "Downstream fine-tuning for multi-class event classification and anomaly detection.",
+          "objective": "View-wise masking pre-training and attention matrix masking based on the information bottleneck principle.",
+          "pretraining": "Self-supervised pre-training using view-wise masking and instance-adaptive coding."
+        },
+        "notes": "{\"chars\": 68705, \"error\": null, \"pages\": 34, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8085;max_tokens=8000",
+        "one_liner": "A pre-training framework for EEG that uses asymmetric cross-view interaction and instance-adaptive coding to improve generalization across heterogeneous datasets.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-06-19",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "CRIA: A Cross-View Interaction and Instance-Adapted Pre-training Framework for Generalizable EEG Representations",
+        "unique_contribution": "Introduces an asymmetric three-view interaction pre-training strategy that treats the spectral view as the dominant modality to capture complementary EEG features.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "CRIA: A Cross-View Interaction and Instance-Adapted Pre-training Framework for Generalizable EEG Representations",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Proposes a generalizable pretraining framework for EEG representation learning",
+          "Utilizes a unified representation across different datasets (Temple University EEG and CHB-MIT)",
+          "Focuses on learning generalizable representations via cross-view interaction and masking pre-training"
         ]
       }
     },
@@ -2028,9 +2377,9 @@
     }
   ],
   "stats": {
-    "accepted": 21,
+    "accepted": 22,
     "candidates": 102,
-    "summarized": 15
+    "summarized": 19
   },
   "top_picks": [
     "2507.14141",

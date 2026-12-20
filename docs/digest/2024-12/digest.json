@@ -1,7 +1,13 @@
 {
-  "featured_paper": null,
+  "featured_paper": "2412.07236",
   "month": "2024-12",
   "sections": [
+    {
+      "paper_ids": [
+        "2501.00504"
+      ],
+      "title": "benchmark"
+    },
     {
       "paper_ids": [
         "2412.07236",
@@ -12,13 +18,14 @@
     }
   ],
   "stats": {
-    "accepted": 3,
-    "candidates": 18,
-    "summarized": 3
+    "accepted": 6,
+    "candidates": 66,
+    "summarized": 4
   },
   "top_picks": [
+    "2412.09758",
     "2412.07236",
-    "2412.11695",
-    "2412.09758"
+    "2501.00504",
+    "2412.11695"
   ]
 }

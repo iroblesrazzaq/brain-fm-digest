@@ -4,6 +4,7 @@
   "sections": [
     {
       "paper_ids": [
+        "2508.04240",
         "2508.17742",
         "2508.18571"
       ],
@@ -35,7 +36,7 @@
   "stats": {
     "accepted": 10,
     "candidates": 92,
-    "summarized": 9
+    "summarized": 10
   },
   "top_picks": [
     "2509.00314",

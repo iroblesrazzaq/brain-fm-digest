@@ -17,13 +17,13 @@
     }
   ],
   "stats": {
-    "accepted": 3,
-    "candidates": 10,
+    "accepted": 4,
+    "candidates": 52,
     "summarized": 3
   },
   "top_picks": [
+    "2504.21214",
     "2504.20069",
-    "2504.19596",
-    "2504.21214"
+    "2504.19596"
   ]
 }

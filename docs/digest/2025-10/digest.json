@@ -11,6 +11,12 @@
     },
     {
       "paper_ids": [
+        "2510.21520"
+      ],
+      "title": "method"
+    },
+    {
+      "paper_ids": [
         "2510.05177",
         "2510.08059",
         "2510.09095",
@@ -41,7 +47,7 @@
   "stats": {
     "accepted": 22,
     "candidates": 132,
-    "summarized": 20
+    "summarized": 21
   },
   "top_picks": [
     "2510.27522",

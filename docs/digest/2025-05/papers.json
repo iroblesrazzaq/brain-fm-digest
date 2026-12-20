@@ -3,6 +3,114 @@
   "month": "2025-05",
   "papers": [
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
+      "arxiv_id": "2505.01571v6",
+      "arxiv_id_base": "2505.01571",
+      "authors": [
+        "Stefanos Gkikas",
+        "Raul Fernandez Rojas",
+        "Manolis Tsiknakis"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2505.01571v6",
+        "pdf": "https://arxiv.org/pdf/2505.01571v6"
+      },
+      "modalities": [
+        "fnirs"
+      ],
+      "published_date": "2025-05-02",
+      "summary": {
+        "arxiv_id_base": "2505.01571",
+        "categories": [
+          "cs.CV"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "BioVid",
+            "AI4Pain",
+            "14 multi-task datasets"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes PainFormer, a foundation model designed as a general-purpose embedding extractor for pain assessment across diverse modalities, including fNIRS and video. It is trained using multi-task learning on 14 datasets totaling 10.9 million samples, feeding into a transformer-based Embedding-Mixer for final classification. The model achieves state-of-the-art performance on the BioVid and AI4Pain datasets, outperforming 75 existing methodologies in both unimodal and multimodal configurations.",
+        "evaluation": {
+          "benchmarks": [
+            "BioVid",
+            "AI4Pain"
+          ],
+          "headline_results": [
+            "Outperformed 75 existing methodologies in both unimodal and multimodal settings"
+          ],
+          "tasks": [
+            "Automatic pain assessment"
+          ]
+        },
+        "key_points": [
+          "New fNIRS and vision foundation model: PainFormer extracts high-quality embeddings from RGB, thermal, depth, ECG, EMG, GSR, and fNIRS data for pain assessment.",
+          "Multi-task pretraining: Trained on 14 datasets with 10.9 million samples to enable general-purpose feature extraction.",
+          "SOTA performance: Outperforms 75 baseline methods on the BioVid and AI4Pain benchmarks in both unimodal and multimodal settings."
+        ],
+        "limitations": [
+          "Reliance on synthetic thermal data for training",
+          "Evaluation limited to BioVid and AI4Pain datasets"
+        ],
+        "method": {
+          "architecture": "Foundation model embedding extractor followed by a transformer-based Embedding-Mixer",
+          "finetuning": "Embedding-Mixer used for final pain assessment classification",
+          "objective": "Multi-task learning for general-purpose embedding extraction",
+          "pretraining": "Trained on 14 tasks/datasets with 10.9 million samples"
+        },
+        "notes": "{\"chars\": 111235, \"error\": null, \"pages\": 18, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8120;max_tokens=8000",
+        "one_liner": "A vision foundation model trained via multi-task learning to extract high-quality embeddings from behavioral and physiological modalities for automatic pain assessment.",
+        "open_source": {
+          "code_url": "https://github.com/GkikasStefanos/PainFormer",
+          "license": "unknown",
+          "weights_url": "https://github.com/GkikasStefanos/PainFormer"
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-05-02",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "PainFormer: a Vision Foundation Model for Automatic Pain Assessment",
+        "unique_contribution": "Introduces a multi-task vision foundation model that serves as a universal embedding extractor for diverse behavioral and physiological modalities to automate pain assessment.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "PainFormer: a Vision Foundation Model for Automatic Pain Assessment",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fnirs"
+        ],
+        "reasons": [
+          "Introduces PainFormer, a vision foundation model trained on 14 tasks/datasets for general-purpose pain assessment",
+          "Explicitly includes fNIRS as one of the physiological modalities used for embedding extraction",
+          "Frames the model as a reusable embedding extractor for diverse input modalities"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2505.06291v1",
       "arxiv_id_base": "2505.06291",
       "authors": [
@@ -22,6 +130,9 @@
         "abs": "http://arxiv.org/abs/2505.06291v1",
         "pdf": "https://arxiv.org/pdf/2505.06291v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-05-07",
       "summary": {
         "arxiv_id_base": "2505.06291",
@@ -108,10 +219,13 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly proposes the 'Adaptive Large Foundation model for EEG signal representation (ALFEE)'.",
-          "Utilizes a large-scale pretraining phase (25,000 hours) followed by fine-tuning for broad transfer.",
-          "Demonstrates performance across six different downstream EEG tasks, fitting the foundation model paradigm."
+          "Proposes a 'Large Foundation model for EEG signal representation' (ALFEE)",
+          "Uses large-scale pretraining (25,000 hours) with self-supervised objectives like mask reconstruction and forecasting",
+          "Demonstrates broad transferability across six downstream EEG tasks via fine-tuning"
         ]
       }
     },
@@ -144,6 +258,9 @@
         "abs": "http://arxiv.org/abs/2505.21507v1",
         "pdf": "https://arxiv.org/pdf/2505.21507v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-05-13",
       "summary": {
         "arxiv_id_base": "2505.21507",
@@ -227,34 +344,17 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "EEG is the central modality of the study.",
-          "Explicitly evaluates and finetunes a specific EEG foundation model (BioSerenity-E1).",
-          "Fits the ecosystem criteria by comparing a foundation model against standard deep learning models for clinical EEG classification.",
-          "Discusses the utility of leveraging pre-trained models for robust and efficient EEG interpretation."
+          "Evaluates the performance of a specific brain foundation model (BioSerenity-E1) on EEG classification",
+          "Focuses on the adaptation/fine-tuning of a foundation model compared to task-specific deep learning models",
+          "Explicitly discusses the utility of leveraging pre-trained models for broader applicability and efficiency in EEG interpretation"
         ]
       }
     },
     {
-      "architecture": {
-        "fact_sheet": {
-          "architectures": null,
-          "context_length": null,
-          "hidden_act": null,
-          "hidden_size": 512,
-          "intermediate_size": null,
-          "model_type": null,
-          "num_attention_heads": 16,
-          "num_key_value_heads": null,
-          "num_layers": 12,
-          "num_params": null,
-          "vocab_size": null
-        },
-        "graph_path": "data/arch/2505.18185.json",
-        "hf_repo": "OpenTSLab/BrainOmni",
-        "skip_reason": null,
-        "status": "ok"
-      },
       "arxiv_id": "2505.18185v3",
       "arxiv_id_base": "2505.18185",
       "authors": [
@@ -276,6 +376,10 @@
         "abs": "http://arxiv.org/abs/2505.18185v3",
         "pdf": "https://arxiv.org/pdf/2505.18185v3"
       },
+      "modalities": [
+        "eeg",
+        "meg"
+      ],
       "published_date": "2025-05-18",
       "summary": {
         "arxiv_id_base": "2505.18185",
@@ -358,10 +462,130 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg",
+          "meg"
+        ],
         "reasons": [
-          "Explicitly proposes 'BrainOmni', a brain foundation model for unified EEG and MEG signals.",
-          "Utilizes large-scale self-supervised pretraining on 1,997 hours of EEG and 656 hours of MEG data.",
-          "Focuses on creating reusable representations that generalize across heterogeneous devices and various downstream tasks."
+          "Proposes BrainOmni, explicitly described as a brain foundation model generalizing across EEG and MEG",
+          "Uses self-supervised pretraining on a large-scale curated corpus of 1,997 hours of EEG and 656 hours of MEG data",
+          "Demonstrates broad transferability across downstream tasks and generalization to unseen devices"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2505.15813v2",
+      "arxiv_id_base": "2505.15813",
+      "authors": [
+        "Muquan Yu",
+        "Mu Nan",
+        "Hossein Adeli",
+        "Jacob S. Prince",
+        "John A. Pyles",
+        "Leila Wehbe",
+        "Margaret M. Henderson",
+        "Michael J. Tarr",
+        "Andrew F. Luo"
+      ],
+      "categories": [
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2505.15813v2",
+        "pdf": "https://arxiv.org/pdf/2505.15813v2"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2025-05-21",
+      "summary": {
+        "arxiv_id_base": "2505.15813",
+        "categories": [
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Natural Scenes Dataset (NSD)",
+            "BOLD5000"
+          ],
+          "eeg_hours": null,
+          "subjects": 12.0
+        },
+        "detailed_summary": "BraInCoRL proposes a meta-learning approach to voxelwise encoding by treating each voxel's response function as a distinct task. It utilizes a transformer architecture to generate the weights of a linear encoder based on a few-shot support set of image-response pairs, effectively learning an inductive bias across multiple subjects. The model was evaluated on the Natural Scenes Dataset (NSD) and BOLD5000, demonstrating superior data efficiency over ridge regression and the ability to generalize to novel subjects and different scanning parameters.",
+        "evaluation": {
+          "benchmarks": [
+            "Natural Scenes Dataset (NSD)",
+            "BOLD5000"
+          ],
+          "headline_results": [
+            "Outperforms ridge regression in low-data regimes",
+            "Approaches fully trained model performance as context size increases",
+            "Successfully generalizes to BOLD5000 dataset without further training"
+          ],
+          "tasks": [
+            "Voxelwise response prediction",
+            "Cross-subject generalization",
+            "Cross-dataset generalization"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: BraInCoRL uses a transformer to meta-learn an inductive bias across subjects for in-context prediction of voxel responses.",
+          "Method novelty: Instead of per-subject fine-tuning, the model generates encoder weights conditioned on a variable number of stimulus-response pairs.",
+          "Evidence: Outperforms ridge regression in low-data regimes and generalizes to the BOLD5000 dataset with different acquisition parameters."
+        ],
+        "limitations": [
+          "Relies on a frozen pretrained image feature extractor",
+          "Performance is still dependent on the availability of some in-context ground-truth data",
+          "Focused primarily on the higher visual cortex rather than whole-brain dynamics"
+        ],
+        "method": {
+          "architecture": "Transformer-based hypernetwork generating weights for a linear voxelwise encoder",
+          "finetuning": "Supervised fine-tuning on real fMRI data from the Natural Scenes Dataset",
+          "objective": "Mean Squared Error (MSE) for voxel response prediction",
+          "pretraining": "Three-stage process: synthetic voxel pretraining, context extension, and supervised fine-tuning on real fMRI data"
+        },
+        "notes": "{\"chars\": 102139, \"error\": null, \"pages\": 51, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8196;max_tokens=8000",
+        "one_liner": "A transformer-based framework that uses in-context learning to predict subject-specific fMRI voxel responses from a few examples without requiring fine-tuning.",
+        "open_source": {
+          "code_url": "https://github.com/leomqyu/BraInCoRL",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-05-21",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Meta-Learning an In-Context Transformer Model of Human Higher Visual Cortex",
+        "unique_contribution": "Introduces in-context learning to fMRI encoding, enabling the generation of subject-specific voxelwise models from few-shot examples without parameter updates.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Meta-Learning an In-Context Transformer Model of Human Higher Visual Cortex",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Uses a transformer architecture designed for in-context learning across multiple subjects and datasets",
+          "Explicitly optimizes for generalizability to novel subjects and stimuli without additional finetuning",
+          "Demonstrates transfer to an entirely new fMRI dataset with different acquisition parameters",
+          "Learns an inductive bias over multiple subjects to generate reusable voxelwise models"
         ]
       }
     },
@@ -385,6 +609,9 @@
         "abs": "http://arxiv.org/abs/2505.16724v2",
         "pdf": "https://arxiv.org/pdf/2505.16724v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-05-22",
       "summary": {
         "arxiv_id_base": "2505.16724",
@@ -475,10 +702,13 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly identifies the proposed model, LaBraM++, as a 'Large Brainwave Foundation Model (LBM)",
-          "Focuses on large-scale pre-training to improve generalizability across diverse BCI tasks",
-          "Compares performance against other open-source LBMs"
+          "The paper explicitly introduces 'LaBraM++', an enhanced Large Brainwave Foundation Model (LBM)",
+          "The model is pre-trained on Electroencephalogram (EEG) data",
+          "The abstract claims the model improves generalizability across diverse BCI tasks and outperforms other open-source LBMs"
         ]
       }
     },
@@ -500,6 +730,9 @@
         "abs": "http://arxiv.org/abs/2505.23042v1",
         "pdf": "https://arxiv.org/pdf/2505.23042v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-05-29",
       "summary": {
         "arxiv_id_base": "2505.23042",
@@ -579,10 +812,13 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly focuses on fine-tuning LaBraM, which is identified as a state-of-the-art foundation EEG model.",
-          "Evaluates the efficacy and applicability of Large EEG Models (LEMs) on real-world stress data.",
-          "Fits the ecosystem criteria for adaptation and evaluation of existing EEG foundation models."
+          "Evaluates the efficacy of LaBraM, which is explicitly described as a state-of-the-art foundation EEG model",
+          "Focuses on the fine-tuning and adaptation of a brain foundation model for a specific real-world application",
+          "Uses scalp EEG recordings as the primary data source"
         ]
       }
     },
@@ -604,6 +840,9 @@
         "abs": "http://arxiv.org/abs/2505.23107v1",
         "pdf": "https://arxiv.org/pdf/2505.23107v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-05-29",
       "summary": {
         "arxiv_id_base": "2505.23107",
@@ -685,26 +924,303 @@
       "summary_failed_reason": null,
       "title": "EAD: An EEG Adapter for Automated Classification",
       "triage": {
-        "confidence": 0.95,
+        "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly leverages a 'recent EEG foundational model' to learn robust representations.",
-          "Proposes an 'EEG Adapter (EAD)' which falls under the EEG-FM ecosystem (adaptation/fine-tuning).",
-          "Demonstrates generalization capabilities through zero-shot EEG classification."
+          "explicitly leverages a recent EEG foundational model",
+          "proposes an adapter framework for learning robust representations from EEG data",
+          "demonstrates generalization via zero-shot classification on EEG-ImageNet"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2506.12055v1",
+      "arxiv_id_base": "2506.12055",
+      "authors": [
+        "Di Wu",
+        "Linghao Bu",
+        "Yifei Jia",
+        "Lu Cao",
+        "Siyuan Li",
+        "Siyu Chen",
+        "Yueqian Zhou",
+        "Sheng Fan",
+        "Wenjie Ren",
+        "Dengchang Wu",
+        "Kang Wang",
+        "Yue Zhang",
+        "Yuehui Ma",
+        "Jie Yang",
+        "Mohamad Sawan"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2506.12055v1",
+        "pdf": "https://arxiv.org/pdf/2506.12055v1"
+      },
+      "modalities": [
+        "ieeg"
+      ],
+      "published_date": "2025-05-30",
+      "summary": {
+        "arxiv_id_base": "2506.12055",
+        "categories": [
+          "q-bio.NC",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "sEEG Mandarin syllable articulation dataset"
+          ],
+          "eeg_hours": null,
+          "subjects": 11.0
+        },
+        "detailed_summary": "MIBRAIN proposes a two-stage framework for iEEG decoding that constructs a whole-brain functional network by aggregating recordings from multiple individuals. It employs learnable region prototype tokens to impute missing data for brain regions without electrode coverage and uses a masked autoencoding objective for self-supervised pre-training. The model was validated on Mandarin syllable articulation across 11 subjects, demonstrating that multi-subject integration significantly improves decoding accuracy for both audible and silent speech compared to single-subject models and existing baselines.",
+        "evaluation": {
+          "benchmarks": [
+            "Brant",
+            "BrainBERT",
+            "Single-subject MIBRAIN"
+          ],
+          "headline_results": [
+            "Multi-subject MIBRAIN outperformed single-subject models and baselines in both audible and silent speech decoding.",
+            "Decoding accuracy improved as the number of participants in the training set increased."
+          ],
+          "tasks": [
+            "Mandarin syllable articulation decoding (audible and silent)"
+          ]
+        },
+        "key_points": [
+          "New iEEG foundation model: MIBRAIN integrates intracranial recordings across multiple individuals to build a generalized functional brain network for neural decoding.",
+          "Method novelty: Uses learnable region prototype tokens to handle varying electrode placements and a masked autoencoding strategy for self-supervised representation learning.",
+          "Strong evidence: Demonstrated superior accuracy in decoding Mandarin phonemes (audible and silent) across 11 subjects, with performance scaling as more subject data is integrated."
+        ],
+        "limitations": [
+          "Performance varies by individual due to dialectal differences among participants.",
+          "Initial performance dip observed when adding a small number of subjects due to inter-subject heterogeneity.",
+          "Validation was limited to a specific phoneme articulation task."
+        ],
+        "method": {
+          "architecture": "Neural embedding layers, region prototype tokens, temporal CNN, region attention encoder, and MLP prediction heads.",
+          "finetuning": "Supervised training on phoneme initial labels for specific neural decoding tasks.",
+          "objective": "Masked autoencoding for self-supervised pre-training followed by supervised fine-tuning for decoding.",
+          "pretraining": "Masked reconstruction of regional tokens to learn general brain functional network representations."
+        },
+        "notes": "{\"chars\": 81778, \"error\": null, \"pages\": 45, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8096;max_tokens=8000",
+        "one_liner": "A multi-individual iEEG decoding framework that uses region-based prototypes and self-supervised learning to enable generalized neural decoding across subjects.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-05-30",
+        "tags": {
+          "backbone": [],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Towards Unified Neural Decoding with Brain Functional Network Modeling",
+        "unique_contribution": "Introduces a region-aggregated network that leverages learnable prototypes and masked autoencoding to overcome electrode implantation heterogeneity for cross-subject iEEG decoding.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Towards Unified Neural Decoding with Brain Functional Network Modeling",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "ieeg"
+        ],
+        "reasons": [
+          "Uses sEEG recordings across multiple individuals to build a generalized functional brain network model",
+          "Employs self-supervised learning to derive generalized neural prototypes for inter-individual decoding",
+          "Demonstrates effective generalization to unseen subjects, indicating a reusable representation",
+          "Focuses on overcoming individual heterogeneities via multi-subject data integration"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2506.02044v3",
+      "arxiv_id_base": "2506.02044",
+      "authors": [
+        "Xinxu Wei",
+        "Kanhao Zhao",
+        "Yong Jiao",
+        "Lifang He",
+        "Yu Zhang"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2506.02044v3",
+        "pdf": "https://arxiv.org/pdf/2506.02044v3"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2025-05-31",
+      "summary": {
+        "arxiv_id_base": "2506.02044",
+        "categories": [
+          "q-bio.NC",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "ABIDE",
+            "HBN"
+          ],
+          "eeg_hours": null,
+          "subjects": 25000.0
+        },
+        "detailed_summary": "The paper proposes BrainGFM, a unified framework that utilizes a Graph Transformer to learn representations from fMRI-derived brain graphs. It is novel for pre-training on a diverse mixture of 8 different brain parcellations to increase data scale and capture complementary features, while employing both graph and language prompts for downstream adaptation. Evidence is provided through its ability to generalize to unseen disorders in few-shot and zero-shot settings, with interpretability analysis on ASD and MDD datasets.",
+        "evaluation": {
+          "benchmarks": [
+            "ABIDE",
+            "HBN"
+          ],
+          "headline_results": [
+            "Demonstrated superior generalization in few-shot and zero-shot settings compared to traditional supervised models",
+            "Provided interpretable ROI-level attention attribution maps for ASD and MDD"
+          ],
+          "tasks": [
+            "Neurological and psychiatric disorder classification",
+            "Zero-shot transfer to unseen disorders"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: BrainGFM uses a Graph Transformer backbone pre-trained on 400,000 graph samples across 27 datasets and 8 different brain atlases.",
+          "Novel adaptation strategy: Combines meta-learned graph prompts for few-shot learning and BioClinicalBERT-based language prompts for zero-shot transfer to unseen disorders.",
+          "Robust pre-training: Employs a hybrid objective combining graph contrastive learning and graph masked autoencoders to capture both global and local brain topological features."
+        ],
+        "limitations": [
+          "Reliance on binarized Pearson correlation for graph construction may lose nuanced connectivity information.",
+          "Zero-shot performance depends heavily on the quality of textual descriptions and the BioClinicalBERT embeddings.",
+          "Computational cost of generating graphs for 8 different atlases per subject during pre-processing.",
+          "The study focuses on static functional connectivity graphs, potentially ignoring temporal dynamics of fMRI."
+        ],
+        "method": {
+          "architecture": "Graph Transformer with Random Walk Structural Encoding (RWSE)",
+          "finetuning": "Few-shot adaptation via meta-learned graph prompts and zero-shot adaptation via BioClinicalBERT language prompts",
+          "objective": "Hybrid Graph Contrastive Learning (GCL) and Graph Masked Autoencoders (GMAE)",
+          "pretraining": "Pre-trained on 400,000 graphs derived from 8 different brain parcellations across 27 datasets"
+        },
+        "notes": "{\"chars\": 111849, \"error\": null, \"pages\": 30, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8113;max_tokens=8000",
+        "one_liner": "A graph-based fMRI foundation model pre-trained across multiple brain atlases and disorders using contrastive and masked autoencoder objectives.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-05-31",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive",
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "A Brain Graph Foundation Model: Pre-Training and Prompt-Tuning across Broad Atlases and Disorders",
+        "unique_contribution": "Introduces a graph-based fMRI foundation model that leverages multi-atlas pre-training and a dual graph/language prompting mechanism for flexible transfer across neurological disorders.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "A Brain Graph Foundation Model: Pre-Training and Prompt-Tuning across Broad Atlases and Disorders",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Proposes a brain graph foundation model (BrainGFM) using large-scale fMRI-based pre-training",
+          "Pre-trained on a diverse corpus of 27 datasets, 60,000 fMRI scans, and 25,000 subjects",
+          "Designed for broad transfer across heterogeneous atlases, disorders, and task settings via prompt-tuning"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2506.00730v1",
+      "arxiv_id_base": "2506.00730",
+      "authors": [
+        "William G Coon",
+        "Diego Luna",
+        "Akshita Panagrahi",
+        "Matthew Reid",
+        "Mattson Ogg"
+      ],
+      "categories": [
+        "q-bio.QM",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2506.00730v1",
+        "pdf": "https://arxiv.org/pdf/2506.00730v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2025-05-31",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "Getting More from Less: Transfer Learning Improves Sleep Stage Decoding Accuracy in Peripheral Wearable Devices",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "pretrained a transformer-based neural network on a large, publicly available EEG dataset",
+          "model is used as a reusable representation to improve decoding on a different data source (peripheral signals)",
+          "frames the approach as transfer learning from a pretrained EEG model to a target task"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 6,
-    "candidates": 17,
-    "summarized": 6
+    "accepted": 11,
+    "candidates": 89,
+    "summarized": 10
   },
   "top_picks": [
+    "2506.02044",
     "2505.23042",
     "2505.21507",
     "2505.18185",
-    "2505.16724",
-    "2505.06291"
+    "2505.16724"
   ]
 }

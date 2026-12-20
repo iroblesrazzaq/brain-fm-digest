@@ -439,11 +439,11 @@
       },
       "month": "2025-10",
       "month_label": "October 2025",
-      "month_rev": "29f57d28e925bac9",
+      "month_rev": "72c254ffd9b76ec6",
       "stats": {
         "accepted": 22,
         "candidates": 132,
-        "summarized": 20
+        "summarized": 21
       }
     },
     {
@@ -499,21 +499,29 @@
       },
       "month": "2025-08",
       "month_label": "August 2025",
-      "month_rev": "2468c68d9b6d35d4",
+      "month_rev": "526622ef8ba8f245",
       "stats": {
         "accepted": 10,
         "candidates": 92,
-        "summarized": 9
+        "summarized": 10
       }
     },
     {
       "empty_state": "has_papers",
-      "featured": null,
+      "featured": {
+        "abs_url": "http://arxiv.org/abs/2507.11783v3",
+        "arxiv_id_base": "2507.11783",
+        "modalities": [
+          "eeg"
+        ],
+        "one_liner": "Critical review of ten early EEG foundation models, identifying key trends, research gaps, and future directions.",
+        "title": "EEG Foundation Models: A Critical Review of Current Progress and Future Directions"
+      },
       "href": "digest/2025-07/index.html",
       "json_path": "digest/2025-07/papers.json",
       "modality_counts": {
-        "eeg": 5,
-        "fmri": 1,
+        "eeg": 6,
+        "fmri": 2,
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
@@ -521,11 +529,11 @@
       },
       "month": "2025-07",
       "month_label": "July 2025",
-      "month_rev": "b7735d2ba600f13c",
+      "month_rev": "f3c3bbf5f3f0459f",
       "stats": {
-        "accepted": 6,
+        "accepted": 8,
         "candidates": 98,
-        "summarized": 4
+        "summarized": 7
       }
     },
     {
@@ -542,7 +550,7 @@
       "href": "digest/2025-06/index.html",
       "json_path": "digest/2025-06/papers.json",
       "modality_counts": {
-        "eeg": 12,
+        "eeg": 13,
         "fmri": 4,
         "fnirs": 1,
         "ieeg": 2,
@@ -551,11 +559,11 @@
       },
       "month": "2025-06",
       "month_label": "June 2025",
-      "month_rev": "53ef038412516aaf",
+      "month_rev": "2023dd44fccd75aa",
       "stats": {
-        "accepted": 21,
+        "accepted": 22,
         "candidates": 102,
-        "summarized": 15
+        "summarized": 19
       }
     },
     {
@@ -564,7 +572,8 @@
         "abs_url": "http://arxiv.org/abs/2505.18185v3",
         "arxiv_id_base": "2505.18185",
         "modalities": [
-          "eeg"
+          "eeg",
+          "meg"
         ],
         "one_liner": "BrainOmni is the first foundation model to jointly pretrain on EEG and MEG signals, enabling unified brain signal representation learning.",
         "title": "BrainOmni: A Brain Foundation Model for Unified EEG and MEG Signals"
@@ -572,20 +581,20 @@
       "href": "digest/2025-05/index.html",
       "json_path": "digest/2025-05/papers.json",
       "modality_counts": {
-        "eeg": 6,
-        "fmri": 0,
-        "fnirs": 0,
-        "ieeg": 0,
-        "meg": 0,
+        "eeg": 7,
+        "fmri": 2,
+        "fnirs": 1,
+        "ieeg": 1,
+        "meg": 1,
         "spikes": 0
       },
       "month": "2025-05",
       "month_label": "May 2025",
-      "month_rev": "757f63a4c9eb55ac",
+      "month_rev": "48740fab98040964",
       "stats": {
-        "accepted": 6,
-        "candidates": 17,
-        "summarized": 6
+        "accepted": 11,
+        "candidates": 89,
+        "summarized": 10
       }
     },
     {
@@ -607,14 +616,14 @@
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
-        "spikes": 0
+        "spikes": 1
       },
       "month": "2025-04",
       "month_label": "April 2025",
-      "month_rev": "6b7fa0209f5cae2a",
+      "month_rev": "2a6927b68432a200",
       "stats": {
-        "accepted": 3,
-        "candidates": 10,
+        "accepted": 4,
+        "candidates": 52,
         "summarized": 3
       }
     },
@@ -632,8 +641,8 @@
       "href": "digest/2025-03/index.html",
       "json_path": "digest/2025-03/papers.json",
       "modality_counts": {
-        "eeg": 1,
-        "fmri": 0,
+        "eeg": 2,
+        "fmri": 1,
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
@@ -641,32 +650,40 @@
       },
       "month": "2025-03",
       "month_label": "March 2025",
-      "month_rev": "0ffca79ed44a0bed",
+      "month_rev": "44182389da0b458e",
       "stats": {
-        "accepted": 1,
-        "candidates": 6,
-        "summarized": 1
+        "accepted": 4,
+        "candidates": 70,
+        "summarized": 3
       }
     },
     {
       "empty_state": "has_papers",
-      "featured": null,
+      "featured": {
+        "abs_url": "http://arxiv.org/abs/2502.17464v1",
+        "arxiv_id_base": "2502.17464",
+        "modalities": [
+          "eeg"
+        ],
+        "one_liner": "A transformer-based EEG foundation model utilizing learnable channel mapping and a dual contrastive-reconstruction objective for cross-dataset generalization.",
+        "title": "Large Cognition Model: Towards Pretrained EEG Foundation Model"
+      },
       "href": "digest/2025-02/index.html",
       "json_path": "digest/2025-02/papers.json",
       "modality_counts": {
-        "eeg": 8,
-        "fmri": 0,
+        "eeg": 9,
+        "fmri": 1,
         "fnirs": 0,
-        "ieeg": 0,
+        "ieeg": 1,
         "meg": 0,
-        "spikes": 0
+        "spikes": 1
       },
       "month": "2025-02",
       "month_label": "February 2025",
-      "month_rev": "5513177483799eda",
+      "month_rev": "8d95d143870ef136",
       "stats": {
-        "accepted": 8,
-        "candidates": 20,
+        "accepted": 11,
+        "candidates": 86,
         "summarized": 9
       }
     },
@@ -684,42 +701,50 @@
       "href": "digest/2025-01/index.html",
       "json_path": "digest/2025-01/papers.json",
       "modality_counts": {
-        "eeg": 1,
-        "fmri": 0,
+        "eeg": 3,
+        "fmri": 2,
         "fnirs": 0,
         "ieeg": 0,
-        "meg": 0,
-        "spikes": 0
+        "meg": 1,
+        "spikes": 1
       },
       "month": "2025-01",
       "month_label": "January 2025",
-      "month_rev": "aba488ba05d9ad46",
+      "month_rev": "cc75d7da1160e3ce",
       "stats": {
-        "accepted": 1,
-        "candidates": 14,
-        "summarized": 1
+        "accepted": 5,
+        "candidates": 60,
+        "summarized": 4
       }
     },
     {
       "empty_state": "has_papers",
-      "featured": null,
+      "featured": {
+        "abs_url": "http://arxiv.org/abs/2412.07236v6",
+        "arxiv_id_base": "2412.07236",
+        "modalities": [
+          "eeg"
+        ],
+        "one_liner": "CBraMod is a novel EEG foundation model that uses criss-cross transformer architecture and asymmetric positional encoding to achieve state-of-the-art performance across 10 downstream BCI tasks.",
+        "title": "CBraMod: A Criss-Cross Brain Foundation Model for EEG Decoding"
+      },
       "href": "digest/2024-12/index.html",
       "json_path": "digest/2024-12/papers.json",
       "modality_counts": {
-        "eeg": 3,
-        "fmri": 0,
+        "eeg": 4,
+        "fmri": 1,
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
-        "spikes": 0
+        "spikes": 1
       },
       "month": "2024-12",
       "month_label": "December 2024",
-      "month_rev": "b6bacb0e1bb04b4c",
+      "month_rev": "ada92dbe8c8444c6",
       "stats": {
-        "accepted": 3,
-        "candidates": 18,
-        "summarized": 3
+        "accepted": 6,
+        "candidates": 66,
+        "summarized": 4
       }
     },
     {
@@ -736,20 +761,20 @@
       "href": "digest/2024-11/index.html",
       "json_path": "digest/2024-11/papers.json",
       "modality_counts": {
-        "eeg": 5,
-        "fmri": 0,
+        "eeg": 3,
+        "fmri": 3,
         "fnirs": 0,
-        "ieeg": 0,
-        "meg": 0,
+        "ieeg": 2,
+        "meg": 1,
         "spikes": 0
       },
       "month": "2024-11",
       "month_label": "November 2024",
-      "month_rev": "f97ec7407f6d26ca",
+      "month_rev": "bc53140e779967c6",
       "stats": {
-        "accepted": 5,
-        "candidates": 16,
-        "summarized": 5
+        "accepted": 7,
+        "candidates": 57,
+        "summarized": 6
       }
     },
     {
@@ -767,7 +792,7 @@
       "json_path": "digest/2024-10/papers.json",
       "modality_counts": {
         "eeg": 2,
-        "fmri": 0,
+        "fmri": 2,
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
@@ -775,11 +800,11 @@
       },
       "month": "2024-10",
       "month_label": "October 2024",
-      "month_rev": "37a697c22d8a1707",
+      "month_rev": "d97c599d72a5d203",
       "stats": {
-        "accepted": 2,
-        "candidates": 17,
-        "summarized": 2
+        "accepted": 4,
+        "candidates": 94,
+        "summarized": 3
       }
     },
     {

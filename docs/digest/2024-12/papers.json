@@ -1,5 +1,5 @@
 {
-  "featured_paper_id": null,
+  "featured_paper_id": "2412.07236",
   "month": "2024-12",
   "papers": [
     {
@@ -25,6 +25,9 @@
         "abs": "http://arxiv.org/abs/2412.07236v6",
         "pdf": "https://arxiv.org/pdf/2412.07236v6"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2024-12-10",
       "summary": {
         "arxiv_id_base": "2412.07236",
@@ -128,10 +131,60 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly proposes a novel EEG foundation model called CBraMod",
+          "Proposes a novel foundation model (CBraMod) specifically for EEG decoding",
           "Pre-trained on a very large corpus of EEG using patch-based masked reconstruction",
-          "Evaluated for generalizability across 10 downstream BCI tasks and 12 public datasets"
+          "Evaluated on 10 downstream BCI tasks across 12 public datasets to demonstrate generalizability"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2412.07264v2",
+      "arxiv_id_base": "2412.07264",
+      "authors": [
+        "Salvatore Calcagno",
+        "Isaak Kavasidis",
+        "Simone Palazzo",
+        "Marco Brondi",
+        "Luca Sità",
+        "Giacomo Turri",
+        "Daniela Giordano",
+        "Vladimir R. Kostic",
+        "Tommaso Fellin",
+        "Massimiliano Pontil",
+        "Concetto Spampinato"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.CV",
+        "eess.IV",
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2412.07264v2",
+        "pdf": "https://arxiv.org/pdf/2412.07264v2"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2024-12-10",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "QuantFormer: Learning to Quantize for Neural Activity Forecasting in Mouse Visual Cortex",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Uses two-photon calcium imaging data, which falls under the 'spikes' modality",
+          "Trained on the large-scale Allen dataset with unsupervised quantization",
+          "Explicitly claims to pave the way for a foundational model in neural signal prediction",
+          "Demonstrates generalization across various stimuli and individuals"
         ]
       }
     },
@@ -152,6 +205,9 @@
         "abs": "http://arxiv.org/abs/2412.09758v2",
         "pdf": "https://arxiv.org/pdf/2412.09758v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2024-12-12",
       "summary": {
         "arxiv_id_base": "2412.09758",
@@ -232,12 +288,15 @@
       "summary_failed_reason": null,
       "title": "Toward Foundation Model for Multivariate Wearable Sensing of Physiological Signals",
       "triage": {
-        "confidence": 0.9,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly proposes 'NormWear', a foundation model for wearable sensing data.",
-          "EEG is explicitly listed as one of the core modalities used for pretraining.",
-          "Demonstrates broad transferability across 11 datasets and 18 applications using zero-shot, partial-shot, and full-shot settings."
+          "Proposes NormWear, a multi-modal foundation model for wearable sensing data",
+          "Pretrained on a diverse set of physiological signals including EEG",
+          "Demonstrates generalizability across 11 datasets and 18 applications using zero-shot and few-shot settings"
         ]
       }
     },
@@ -255,6 +314,9 @@
         "abs": "http://arxiv.org/abs/2412.11695v2",
         "pdf": "https://arxiv.org/pdf/2412.11695v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2024-12-16",
       "summary": {
         "arxiv_id_base": "2412.11695",
@@ -351,22 +413,165 @@
       "triage": {
         "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Proposes a pretrained convolution-transformer hybrid model using masked auto-encoding for bio-signal transfer learning.",
-          "Explicitly describes pre-training on large EEG datasets to create representations for broad transfer to various downstream bio-signal tasks.",
-          "Focuses on self-supervised pre-training and multimodal transfer, aligning with the definition of a foundation model for bio-signals."
+          "Proposes a convolution-transformer hybrid model with masked auto-encoding for bio-signal transfer learning",
+          "Explicitly mentions pre-training on large EEG datasets for reuse across different downstream bio-signal datasets",
+          "Evaluates multimodal pre-training and its impact on fine-tuning performance across various data regimes"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2412.17478v1",
+      "arxiv_id_base": "2412.17478",
+      "authors": [
+        "Sunil Kumar Kopparapu"
+      ],
+      "categories": [
+        "eess.SP",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2412.17478v1",
+        "pdf": "https://arxiv.org/pdf/2412.17478v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2024-12-23",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Signal Transformation for Effective Multi-Channel Signal Processing",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "proposes a transformation to enable the use of pre-trained single-channel models for multi-channel EEG processing",
+          "frames the work as a way to leverage existing pre-trained models (FMs) for brain data",
+          "uses EEG as the primary recording modality"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2501.00504v2",
+      "arxiv_id_base": "2501.00504",
+      "authors": [
+        "Alessandro T. Gifford",
+        "Domenic Bersch",
+        "Marie St-Laurent",
+        "Basile Pinsard",
+        "Julie Boyle",
+        "Lune Bellec",
+        "Aude Oliva",
+        "Gemma Roig",
+        "Radoslaw M. Cichy"
+      ],
+      "categories": [
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2501.00504v2",
+        "pdf": "https://arxiv.org/pdf/2501.00504v2"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2024-12-31",
+      "summary": {
+        "arxiv_id_base": "2501.00504",
+        "categories": [
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 1000.0,
+          "datasets": [
+            "CNeuroMod"
+          ],
+          "eeg_hours": 320.0,
+          "subjects": 4.0
+        },
+        "detailed_summary": "The paper introduces the 2025 Algonauts Project challenge, which tasks researchers with creating brain encoding models that predict fMRI responses to multimodal naturalistic movies. Unlike previous challenges, this edition emphasizes multimodal stimuli (visual, audio, and text) and evaluates models on their ability to generalize to out-of-distribution (OOD) movie data. The challenge utilizes the CNeuroMod dataset, providing an unprecedented scale of nearly 80 hours of fMRI recordings per subject across four individuals.",
+        "evaluation": {
+          "benchmarks": [
+            "Codabench public leaderboard"
+          ],
+          "headline_results": [
+            "Selection based on OOD performance on unseen movie stimuli"
+          ],
+          "tasks": [
+            "Brain encoding",
+            "Out-of-distribution generalization"
+          ]
+        },
+        "key_points": [
+          "Benchmark for fMRI foundation models: A challenge to predict brain responses to multimodal movies using the CNeuroMod dataset.",
+          "Focuses on OOD generalization: Winning models are selected based on their performance on out-of-distribution movie stimuli rather than in-distribution data.",
+          "Large-scale multimodal data: Provides nearly 80 hours of fMRI recordings per subject across 1,000 brain parcels, incorporating visual, audio, and linguistic inputs."
+        ],
+        "limitations": [
+          "Small subject pool consisting of only 4 individuals.",
+          "Restricted to fMRI modality.",
+          "Reliance on a specific 1,000-parcel brain template.",
+          "Selection based solely on OOD performance may ignore other model strengths."
+        ],
+        "method": {
+          "architecture": "Challenge framework for brain encoding models taking multimodal stimuli as input to predict fMRI time series.",
+          "finetuning": "Not specified",
+          "objective": "Predict fMRI responses to multimodal movie stimuli.",
+          "pretraining": "Not specified"
+        },
+        "notes": "{\"chars\": 38260, \"error\": null, \"pages\": 8, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8084;max_tokens=8000",
+        "one_liner": "A challenge to develop multimodal brain encoding models that predict fMRI responses to movies and generalize to out-of-distribution stimuli.",
+        "open_source": {
+          "code_url": "https://algonautsproject.com",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2024-12-31",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "The Algonauts Project 2025 Challenge: How the Human Brain Makes Sense of Multimodal Movies",
+        "unique_contribution": "Introduces a large-scale fMRI benchmark for multimodal brain encoding with a specific focus on out-of-distribution generalization.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "The Algonauts Project 2025 Challenge: How the Human Brain Makes Sense of Multimodal Movies",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "The paper introduces a challenge focused on brain encoding models that generalize beyond their training distribution.",
+          "The models are trained on the largest available dataset of fMRI responses to movie watching.",
+          "The challenge falls under the 'benchmarks/evaluations of brain FMs' category by promoting models that generalize across distributions."
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 3,
-    "candidates": 18,
-    "summarized": 3
+    "accepted": 6,
+    "candidates": 66,
+    "summarized": 4
   },
   "top_picks": [
+    "2412.09758",
     "2412.07236",
-    "2412.11695",
-    "2412.09758"
+    "2501.00504",
+    "2412.11695"
   ]
 }

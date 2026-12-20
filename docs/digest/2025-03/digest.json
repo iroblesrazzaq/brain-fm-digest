@@ -4,17 +4,21 @@
   "sections": [
     {
       "paper_ids": [
-        "2503.10362"
+        "2503.10362",
+        "2503.16531",
+        "2503.23394"
       ],
       "title": "new_model"
     }
   ],
   "stats": {
-    "accepted": 1,
-    "candidates": 6,
-    "summarized": 1
+    "accepted": 4,
+    "candidates": 70,
+    "summarized": 3
   },
   "top_picks": [
-    "2503.10362"
+    "2503.10362",
+    "2503.23394",
+    "2503.16531"
   ]
 }
