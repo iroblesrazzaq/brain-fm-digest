@@ -1,8 +1,15 @@
 {
-  "featured_paper_id": null,
+  "featured_paper_id": "2409.12454",
   "month": "2024-09",
   "papers": [
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
       "arxiv_id": "2409.07480v4",
       "arxiv_id_base": "2409.07480",
       "authors": [
@@ -18,6 +25,9 @@
         "abs": "http://arxiv.org/abs/2409.07480v4",
         "pdf": "https://arxiv.org/pdf/2409.07480v4"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2024-09-02",
       "summary": {
         "arxiv_id_base": "2409.07480",
@@ -111,12 +121,15 @@
       "summary_failed_reason": null,
       "title": "EEG-Language Pretraining for Highly Label-Efficient Clinical Phenotyping",
       "triage": {
-        "confidence": 0.95,
+        "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Proposes EEG-language models (ELMs) specifically for representation learning",
-          "Utilizes pretraining on a large-scale dataset of 15,000 EEGs and clinical reports",
-          "Demonstrates foundation-model capabilities including zero-shot classification and cross-modal retrieval"
+          "Pioneers EEG-language models (ELMs) trained on a large-scale dataset of 15,000 EEGs and clinical reports",
+          "Enables zero-shot classification and retrieval, indicating a reusable representation beyond task-specific training",
+          "Uses multimodal alignment for representation learning across clinical phenotyping tasks"
         ]
       }
     },
@@ -141,6 +154,10 @@
         "abs": "http://arxiv.org/abs/2409.12454v1",
         "pdf": "https://arxiv.org/pdf/2409.12454v1"
       },
+      "modalities": [
+        "eeg",
+        "ieeg"
+      ],
       "published_date": "2024-09-19",
       "summary": {
         "arxiv_id_base": "2409.12454",
@@ -231,10 +248,14 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg",
+          "ieeg"
+        ],
         "reasons": [
-          "Explicitly proposes 'FoME', a Foundation Model for EEG.",
-          "Pre-trained on a large-scale 1.7TB dataset of scalp and intracranial EEG recordings.",
-          "Demonstrates broad transferability via evaluation across four different downstream tasks."
+          "Explicitly proposes a foundation model (FoME) for EEG",
+          "Pre-trained on a massive 1.7TB dataset of scalp and intracranial EEG recordings",
+          "Evaluated across multiple downstream tasks to demonstrate versatility and state-of-the-art performance"
         ]
       }
     },
@@ -260,6 +281,9 @@
         "abs": "http://arxiv.org/abs/2410.08224v1",
         "pdf": "https://arxiv.org/pdf/2410.08224v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2024-09-26",
       "summary": {
         "arxiv_id_base": "2410.08224",
@@ -336,12 +360,15 @@
       "summary_failed_reason": null,
       "title": "A Survey of Spatio-Temporal EEG data Analysis: from Models to Applications",
       "triage": {
-        "confidence": 0.95,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "EEG is the primary modality of the survey",
-          "Explicitly covers foundation models and LLM-based approaches for EEG analysis",
-          "Fits the inclusion criteria for systematic reviews/surveys of EEG-FMs"
+          "The paper is a survey that explicitly covers foundation models and LLM-based approaches for EEG data analysis.",
+          "It discusses self-supervised learning methods for robust representation of brain signals as a basis for downstream applications.",
+          "Surveys and roadmaps about brain FMs are explicitly listed as acceptable ecosystem papers."
         ]
       }
     },
@@ -366,6 +393,10 @@
         "abs": "http://arxiv.org/abs/2409.19130v1",
         "pdf": "https://arxiv.org/pdf/2409.19130v1"
       },
+      "modalities": [
+        "fmri",
+        "eeg"
+      ],
       "published_date": "2024-09-27",
       "summary": {
         "arxiv_id_base": "2409.19130",
@@ -454,24 +485,27 @@
       "triage": {
         "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "fmri",
+          "eeg"
+        ],
         "reasons": [
-          "Proposes a Multi-modal Cross-domain Self-supervised Pre-training Model (MCSP) with EEG as a core modality.",
-          "Utilizes a large-scale pre-training dataset to develop a pretrained model.",
-          "Explicitly demonstrates generalizability across multiple classification tasks, aligning with foundation model goals."
+          "Proposes a Multi-modal Cross-domain Self-supervised Pre-training Model (MCSP) for fMRI and EEG",
+          "Explicitly mentions constructing a large-scale pre-training dataset to harness multimodal neuroimaging data",
+          "Demonstrates generalizability across multiple classification tasks after pretraining"
         ]
       }
     }
   ],
   "stats": {
     "accepted": 4,
-    "candidates": 14,
-    "summarized": 6
+    "candidates": 72,
+    "summarized": 4
   },
   "top_picks": [
-    "2409.12454",
     "2410.08224",
-    "2409.07480",
-    "2410.07190",
-    "2409.19130"
+    "2409.12454",
+    "2409.19130",
+    "2409.07480"
   ]
 }

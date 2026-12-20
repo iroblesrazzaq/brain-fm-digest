@@ -8,22 +8,15 @@
         "2405.18765"
       ],
       "title": "new_model"
-    },
-    {
-      "paper_ids": [
-        "2405.19345"
-      ],
-      "title": "survey"
     }
   ],
   "stats": {
-    "accepted": 3,
-    "candidates": 7,
-    "summarized": 3
+    "accepted": 5,
+    "candidates": 73,
+    "summarized": 2
   },
   "top_picks": [
     "2405.18765",
-    "2405.19373",
-    "2405.19345"
+    "2405.19373"
   ]
 }

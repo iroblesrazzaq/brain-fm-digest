@@ -3,124 +3,291 @@
   "month": "2024-07",
   "papers": [
     {
-      "arxiv_id": "2407.07595v1",
-      "arxiv_id_base": "2407.07595",
+      "arxiv_id": "2407.01884v1",
+      "arxiv_id_base": "2407.01884",
       "authors": [
-        "Motoshige Sato",
-        "Kenichi Tomeoka",
-        "Ilya Horiguchi",
-        "Kai Arulkumaran",
-        "Ryota Kanai",
-        "Shuntaro Sasai"
+        "Xu Zheng",
+        "Ling Wang",
+        "Kanghao Chen",
+        "Yuanhuiyi Lyu",
+        "Jiazhou Zhou",
+        "Lin Wang"
       ],
       "categories": [
-        "q-bio.NC",
-        "cs.HC",
-        "cs.SD",
-        "eess.AS"
+        "cs.CV",
+        "cs.HC"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2407.07595v1",
-        "pdf": "https://arxiv.org/pdf/2407.07595v1"
+        "abs": "http://arxiv.org/abs/2407.01884v1",
+        "pdf": "https://arxiv.org/pdf/2407.01884v1"
       },
-      "published_date": "2024-07-10",
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2024-07-02",
       "summary": {
-        "arxiv_id_base": "2407.07595",
+        "arxiv_id_base": "2407.01884",
         "categories": [
-          "q-bio.NC",
-          "cs.HC",
-          "cs.SD",
-          "eess.AS"
+          "cs.CV",
+          "cs.HC"
         ],
         "data_scale": {
-          "channels": 128.0,
+          "channels": 64.0,
           "datasets": [
-            "Single-subject EEG speech dataset"
+            "EIT-1M"
           ],
-          "eeg_hours": 175.0,
-          "subjects": 1.0
+          "eeg_hours": null,
+          "subjects": 5.0
         },
-        "detailed_summary": "The paper proposes a framework for non-invasive speech decoding using a CLIP-based contrastive learning objective to align EEG representations with pre-trained audio embeddings. Unlike prior work limited to small vocabularies or short recordings, this study utilizes 175 hours of EEG data from one participant to achieve 48.5% top-1 accuracy in a 512-phrase classification task. The authors provide evidence of a scaling effect where performance drops drastically when data is reduced to typical levels (~10 hours), and they validate that the model relies on neural signals rather than EMG artifacts.",
+        "detailed_summary": "The paper proposes EIT-1M, a novel large-scale dataset containing over 1 million EEG epochs paired with 60K natural images and corresponding category-specific texts. Unlike prior EEG datasets that rely on single-modal stimuli, EIT-1M records brain activity while participants view alternating sequences of visual and textual stimuli to capture how the brain integrates multi-modal information. The dataset's utility is demonstrated through EEG-based object recognition and EEG-to-visual generation tasks.",
         "evaluation": {
           "benchmarks": [
-            "512-phrase open-vocabulary classification"
+            "CIFAR-10 based categories"
           ],
           "headline_results": [
-            "48.5% top-1 accuracy for 512-phrase classification",
-            "76.0% top-10 accuracy",
-            "4.68 dB Mel-Cepstral Distortion (MCD) for reconstruction"
+            "Successful decoding of visual and textual categories from EEG",
+            "Feasibility of reconstructing visual stimuli from EEG signals"
           ],
           "tasks": [
-            "Zero-shot speech segment classification",
-            "Speech reconstruction"
+            "EEG recognition",
+            "EEG-to-visual generation"
           ]
         },
         "key_points": [
-          "Method for EEG speech decoding: Uses a CLIP-based alignment between a Conformer-based EEG encoder and pre-trained audio encoders such as wav2vec2.0.",
-          "Evidence of scaling laws: Shows a dramatic increase in zero-shot classification accuracy as training data scales from 10 to 175 hours.",
-          "Robustness to artifacts: Employs adaptive filtering and EMG-mixing data augmentation to ensure decoding is driven by neural activity rather than muscle movements."
+          "Benchmark for EEG foundation models: EIT-1M provides over 1 million paired EEG-image-text epochs to facilitate multi-modal brain-AI research.",
+          "Novel multi-modal approach: Captures neural responses to alternating visual and textual stimuli, enabling the study of how the brain integrates different sensory inputs.",
+          "Validated on recognition and generation: Demonstrates effectiveness in decoding EEG signals for category recognition and reconstructing visual stimuli."
         ],
         "limitations": [
-          "Data collected from only a single participant, leaving cross-subject transferability unproven.",
-          "Study used healthy individuals performing overt speech, not patients with speech impairments.",
-          "Reconstructed speech waveforms lack the clarity needed for practical neuroprostheses.",
-          "Data was collected in a static seated position, limiting applicability to dynamic real-world movement."
+          "Small number of participants (only 5 subjects).",
+          "Low-resolution visual stimuli (32x32 pixels) may not represent complex real-world imagery.",
+          "Limited number of semantic categories (10 categories from CIFAR-10)."
         ],
         "method": {
-          "architecture": "EEG encoder combining HTNet and Conformer; pre-trained audio encoders (wav2vec2.0, Whisper, Encodec); 1D U-Net diffusion vocoder for reconstruction.",
-          "finetuning": "Zero-shot classification and speech reconstruction using a diffusion-based vocoder.",
-          "objective": "CLIP contrastive loss to align EEG and audio latent representations.",
-          "pretraining": "Contrastive alignment of EEG and audio embeddings on 175 hours of data."
+          "architecture": "Not specified (Dataset paper)",
+          "finetuning": "EEG-based recognition and generation",
+          "objective": "Multi-modal EEG-Image-Text alignment",
+          "pretraining": "Not specified"
         },
-        "notes": "{\"chars\": 46626, \"error\": null, \"pages\": 15, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=13186",
-        "one_liner": "Investigates the scaling law of EEG-based open-vocabulary speech decoding using a large-scale 175-hour dataset from a single subject.",
+        "notes": "{\"chars\": 41042, \"error\": null, \"pages\": 11, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8213;max_tokens=8000",
+        "one_liner": "EIT-1M is a large-scale multi-modal dataset featuring over one million EEG-image-text pairs to study brain activity during simultaneous visual and textual processing.",
         "open_source": {
           "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2024-07-02",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "EIT-1M: One Million EEG-Image-Text Pairs for Human Visual-textual Recognition and More",
+        "unique_contribution": "Introduces the first large-scale EEG dataset that pairs visual and textual stimuli to capture the brain's multi-modal integration process.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "EIT-1M: One Million EEG-Image-Text Pairs for Human Visual-textual Recognition and More",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Proposes EIT-1M, a large-scale multi-modal pretraining corpus with over 1 million EEG-image-text pairs",
+          "Explicitly targets the creation of a dataset for multi-modal AI to capture precise brain activity across categories and participants",
+          "Fits the 'pretraining corpora' and 'multimodal FMs' criteria for the Brain-FM ecosystem"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2407.14020v1",
+      "arxiv_id_base": "2407.14020",
+      "authors": [
+        "Fengyu Yang",
+        "Chao Feng",
+        "Daniel Wang",
+        "Tianye Wang",
+        "Ziyao Zeng",
+        "Zhiyang Xu",
+        "Hyoungseob Park",
+        "Pengliang Ji",
+        "Hanbin Zhao",
+        "Yuanning Li",
+        "Alex Wong"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2407.14020v1",
+        "pdf": "https://arxiv.org/pdf/2407.14020v1"
+      },
+      "modalities": [
+        "eeg",
+        "fmri",
+        "spikes"
+      ],
+      "published_date": "2024-07-19",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "NeuroBind: Towards Unified Multimodal Representations for Neural Signals",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg",
+          "fmri",
+          "spikes"
+        ],
+        "reasons": [
+          "Proposes NeuroBind, a general representation that unifies multiple brain signal types",
+          "Aligns neural signals to pre-trained vision-language embeddings to create a unified space",
+          "Explicitly aims to leverage high-resource modality models for various neuroscience tasks",
+          "Covers multiple brain modalities including EEG, fMRI, calcium imaging, and spiking data"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2407.14668v2",
+      "arxiv_id_base": "2407.14668",
+      "authors": [
+        "Yizi Zhang",
+        "Yanchen Wang",
+        "Donato Jimenez-Beneto",
+        "Zixuan Wang",
+        "Mehdi Azabou",
+        "Blake Richards",
+        "Olivier Winter",
+        "International Brain Laboratory",
+        "Eva Dyer",
+        "Liam Paninski",
+        "Cole Hurwitz"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.LG",
+        "cs.NE"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2407.14668v2",
+        "pdf": "https://arxiv.org/pdf/2407.14668v2"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2024-07-19",
+      "summary": {
+        "arxiv_id_base": "2407.14668",
+        "categories": [
+          "q-bio.NC",
+          "cs.LG",
+          "cs.NE"
+        ],
+        "data_scale": {
+          "channels": 26376.0,
+          "datasets": [
+            "IBL repeated site dataset"
+          ],
+          "eeg_hours": null,
+          "subjects": 39.0
+        },
+        "detailed_summary": "The paper proposes a multi-task-masking (MtM) self-supervised approach that alternates between causal, neuron, intra-region, and inter-region masking to reconstruct neural activity. This method utilizes a learnable prompt token to enable the model to switch between different masking objectives during training and adapt to specific downstream tasks during inference. Evaluation on the International Brain Laboratory (IBL) Neuropixels dataset demonstrates that MtM significantly outperforms temporal masking baselines in activity prediction and behavior decoding, with performance scaling as more animals are added to the training set.",
+        "evaluation": {
+          "benchmarks": [
+            "IBL repeated site dataset"
+          ],
+          "headline_results": [
+            "MtM outperforms NDT1/NDT2 baselines in activity prediction",
+            "Performance scales positively with the number of animals in the training set",
+            "Improved accuracy in decoding choice and whisker motion energy"
+          ],
+          "tasks": [
+            "co-smoothing",
+            "forward prediction",
+            "behavior decoding"
+          ]
+        },
+        "key_points": [
+          "New spiking foundation model: Uses a multi-task-masking (MtM) approach to learn neural representations across different spatial and temporal scales.",
+          "Novel masking schemes: Employs four distinct masking objectives (causal, neuron, intra-region, and inter-region) combined with a learnable prompt token.",
+          "Strong evidence: Outperforms state-of-the-art population models on activity reconstruction and behavior decoding using Neuropixels data from 34+ animals."
+        ],
+        "limitations": [
+          "Computational constraints limited the NDT2 patch size to 128 neurons.",
+          "The choice of prompt token for behavior decoding was found to be less critical, suggesting room for optimization.",
+          "Evaluation was performed on a specific dataset (IBL), requiring further validation on diverse datasets.",
+          "The model assumes a Poisson emission model for reconstruction."
+        ],
+        "method": {
+          "architecture": "Transformer-based (tested with NDT1 and NDT2)",
+          "finetuning": "Prompt-based adaptation for downstream behavior decoding and activity prediction",
+          "objective": "Multi-task-masking (MtM) involving causal, neuron, intra-region, and inter-region reconstruction",
+          "pretraining": "Self-supervised pretraining on Neuropixels spiking data using MtM and learnable prompt tokens"
+        },
+        "notes": "{\"chars\": 58553, \"error\": null, \"pages\": 17, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8120;max_tokens=8000",
+        "one_liner": "A foundation model for neural spiking data using a multi-task-masking objective to learn representations across single-neuron, region, and population scales.",
+        "open_source": {
+          "code_url": "https://ibl-mtm.github.io/",
           "license": "unknown",
           "weights_url": null
         },
-        "paper_type": "method",
-        "published_date": "2024-07-10",
+        "paper_type": "new_model",
+        "published_date": "2024-07-19",
         "tags": {
           "backbone": [
             "transformer"
           ],
           "objective": [
-            "contrastive"
+            "masked-reconstruction"
           ],
           "paper_type": [
             "new-model"
           ],
           "tokenization": [
-            "latent-tokens"
+            "time-patch"
           ],
           "topology": [
-            "fixed-montage"
+            "topology-agnostic"
           ]
         },
-        "title": "Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data",
-        "unique_contribution": "Demonstrates that increasing EEG training data to 175 hours significantly improves open-vocabulary speech decoding accuracy, revealing a clear scaling law for non-invasive neural data.",
+        "title": "Towards a \"universal translator\" for neural dynamics at single-cell, single-spike resolution",
+        "unique_contribution": "Introduces a multi-task-masking (MtM) objective and prompt-based adaptation to capture neural dynamics across multiple spatial scales (single-cell to region-level) in a single foundation model.",
         "used_fulltext": true
       },
       "summary_failed_reason": null,
-      "title": "Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data",
+      "title": "Towards a \"universal translator\" for neural dynamics at single-cell, single-spike resolution",
       "triage": {
-        "confidence": 0.85,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
         "reasons": [
-          "Explicitly investigates scaling laws for EEG representations, a core component of foundation model research",
-          "Employs self-supervised representation learning to develop latent EEG structures",
-          "Conducts a systematic scaling analysis on the relationship between data volume and decoding performance"
+          "Explicitly aims to build a 'foundation model for neural spiking data'",
+          "Uses self-supervised masking/reconstruction for population activity across multiple animals and sessions",
+          "Evaluates on a diverse set of tasks including activity prediction and behavior decoding",
+          "Utilizes Neuropixels recordings for pretraining and generalization to unseen animals"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 1,
-    "candidates": 10,
-    "summarized": 1
+    "accepted": 3,
+    "candidates": 59,
+    "summarized": 2
   },
   "top_picks": [
-    "2407.07595"
+    "2407.14668",
+    "2407.01884"
   ]
 }

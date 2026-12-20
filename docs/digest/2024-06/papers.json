@@ -1,11 +1,273 @@
 {
   "featured_paper_id": null,
   "month": "2024-06",
-  "papers": [],
+  "papers": [
+    {
+      "arxiv_id": "2406.03044v4",
+      "arxiv_id_base": "2406.03044",
+      "authors": [
+        "Geeling Chau",
+        "Christopher Wang",
+        "Sabera Talukder",
+        "Vighnesh Subramaniam",
+        "Saraswati Soedarmadji",
+        "Yisong Yue",
+        "Boris Katz",
+        "Andrei Barbu"
+      ],
+      "categories": [
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2406.03044v4",
+        "pdf": "https://arxiv.org/pdf/2406.03044v4"
+      },
+      "modalities": [
+        "ieeg"
+      ],
+      "published_date": "2024-06-05",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "Population Transformer: Learning Population-level Representations of Neural Activity",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "ieeg"
+        ],
+        "reasons": [
+          "Learns population-level codes for neural recordings at scale via a self-supervised framework",
+          "Provides a pretrained model (PopT) intended for off-the-shelf improvements across downstream tasks and held-out subjects",
+          "Explicitly targets multi-channel intracranial data decoding and interpretability"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2406.03115v3",
+      "arxiv_id_base": "2406.03115",
+      "authors": [
+        "Omair Ali",
+        "Muhammad Saif-ur-Rehman",
+        "Marita Metzler",
+        "Tobias Glasmachers",
+        "Ioannis Iossifidis",
+        "Christian Klaes"
+      ],
+      "categories": [
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2406.03115v3",
+        "pdf": "https://arxiv.org/pdf/2406.03115v3"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2024-06-05",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "GET: A Generative EEG Transformer for Continuous Context-Based Neural Signals",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Introduces a Generative EEG Transformer (GET) pre-trained on diverse EEG datasets",
+          "Explicitly references the NLP foundation model paradigm of pre-training on large-scale data followed by fine-tuning for downstream tasks",
+          "Aims to create a reusable generative model for simulating brain activity and data augmentation across different EEG contexts"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2406.04328v5",
+      "arxiv_id_base": "2406.04328",
+      "authors": [
+        "Dulhan Jayalath",
+        "Gilad Landau",
+        "Brendan Shillingford",
+        "Mark Woolrich",
+        "Oiwi Parker Jones"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2406.04328v5",
+        "pdf": "https://arxiv.org/pdf/2406.04328v5"
+      },
+      "modalities": [
+        "meg"
+      ],
+      "published_date": "2024-06-06",
+      "summary": {
+        "arxiv_id_base": "2406.04328",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Cam-CAN",
+            "MOUS"
+          ],
+          "eeg_hours": 400.0,
+          "subjects": 900.0
+        },
+        "detailed_summary": "The paper proposes a 'cortex encoder' architecture and neuroscience-informed self-supervised pretext tasks (band, phase, and amplitude prediction) to learn generalisable representations from unlabelled MEG data. This approach overcomes the limitation of single-subject training by leveraging heterogeneous recordings across different subjects and scanners. Evidence from approximately 400 hours of MEG data shows 15-27% improvements over state-of-the-art SSL models and performance matching surgical decoding using non-invasive data.",
+        "evaluation": {
+          "benchmarks": [
+            "Armeni et al.",
+            "Gwilliams et al."
+          ],
+          "headline_results": [
+            "15-27% improvement over SOTA SSL models",
+            "Matched surgical decoding performance using non-invasive MEG"
+          ],
+          "tasks": [
+            "speech detection",
+            "voicing classification"
+          ]
+        },
+        "key_points": [
+          "New MEG foundation model: Uses self-supervised learning on nearly 400 hours of data from 900 subjects to improve speech decoding.",
+          "Method novelty: Employs pretext tasks for band, phase, and amplitude prediction alongside subject conditioning (FiLM) to handle inter-subject variability.",
+          "Strong evidence: Achieves 15-27% gains over SOTA SSL models and matches surgical decoding performance using non-invasive MEG."
+        ],
+        "limitations": [
+          "Focuses on heard speech rather than imagined or produced speech.",
+          "Non-invasive speech decoding remains a highly challenging domain.",
+          "Performance is sensitive to data quality, such as the absence of head casts in some datasets.",
+          "License for the Cam-CAN dataset is unknown."
+        ],
+        "method": {
+          "architecture": "Cortex encoder (wave-to-wave convolutional architecture based on SEANet) with subject conditioning (FiLM) and dataset-conditional linear layers.",
+          "finetuning": "Linear probe on labelled data for speech detection and voicing classification.",
+          "objective": "SSL pretext tasks: band-stop filter prediction, discrete phase shift prediction, and discrete amplitude scaling prediction.",
+          "pretraining": "Pre-trained on unlabelled MEG data from Cam-CAN and MOUS datasets."
+        },
+        "notes": "{\"chars\": 66007, \"error\": null, \"pages\": 16, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7993",
+        "one_liner": "A self-supervised learning framework for MEG that scales speech decoding across heterogeneous datasets and subjects.",
+        "open_source": {
+          "code_url": "https://pnpl.robots.ox.ac.uk/bbl",
+          "license": "MIT/BSD-3-Clause (for adapted libraries)",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2024-06-06",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "The Brain's Bitter Lesson: Scaling Speech Decoding With Self-Supervised Learning",
+        "unique_contribution": "Introduces neuroscience-informed self-supervised objectives and a flexible architecture to scale MEG speech decoding across heterogeneous subjects and datasets.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "The Brain's Bitter Lesson: Scaling Speech Decoding With Self-Supervised Learning",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "meg"
+        ],
+        "reasons": [
+          "Uses self-supervised learning to scale to nearly 400 hours of MEG data across 900 subjects",
+          "Explicitly aims to learn from heterogeneous brain recordings to generalize across participants, datasets, and tasks",
+          "Develops a reusable representation that improves speech decoding performance across novel subjects"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2406.12179v4",
+      "arxiv_id_base": "2406.12179",
+      "authors": [
+        "Roman Beliy",
+        "Navve Wasserman",
+        "Amit Zalcher",
+        "Michal Irani"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2406.12179v4",
+        "pdf": "https://arxiv.org/pdf/2406.12179v4"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2024-06-18",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "The Wisdom of a Crowd of Brains: A Universal Brain Encoder",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Proposes a 'Universal Brain-Encoder' trained jointly on data from many different subjects, datasets, and machines",
+          "Explicitly focuses on transfer-learning across subjects, datasets, and machines with few training examples",
+          "Learns reusable voxel-embeddings intended for broad application and exploration of brain functionality"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2406.17086v1",
+      "arxiv_id_base": "2406.17086",
+      "authors": [
+        "Yifan Yang",
+        "Yutong Mao",
+        "Xufu Liu",
+        "Xiao Liu"
+      ],
+      "categories": [
+        "q-bio.QM",
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2406.17086v1",
+        "pdf": "https://arxiv.org/pdf/2406.17086v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2024-06-24",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "BrainMAE: A Region-aware Self-supervised Learning Framework for Brain Signals",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Uses a self-supervised masked autoencoding framework for model pre-training",
+          "Learns representations from fMRI time-series data for transfer to four distinct downstream tasks",
+          "Incorporates a region-aware graph attention mechanism to capture brain ROI relationships"
+        ]
+      }
+    }
+  ],
   "stats": {
-    "accepted": 0,
-    "candidates": 7,
-    "summarized": 0
+    "accepted": 5,
+    "candidates": 54,
+    "summarized": 1
   },
-  "top_picks": []
+  "top_picks": [
+    "2406.04328"
+  ]
 }

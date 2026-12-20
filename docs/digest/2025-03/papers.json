@@ -25,8 +25,75 @@
       },
       "modalities": [],
       "published_date": "2025-03-01",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2503.00580",
+        "categories": [
+          "cs.LG",
+          "cs.AI",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper introduces the concept of Brain Foundation Models (BFMs), defining them as large-scale systems pretrained on diverse neural signals to achieve robust generalization across tasks and modalities. It contrasts BFMs with traditional task-specific deep learning models, highlighting the shift toward universal representations for brain decoding and scientific discovery. The survey provides a framework for BFM construction and analyzes current limitations in data quality, architecture, and interpretability.",
+        "evaluation": {
+          "benchmarks": [],
+          "headline_results": [
+            "Identifies a shift from task-specific AI to general-purpose Brain Foundation Models"
+          ],
+          "tasks": [
+            "Brain decoding",
+            "Neural signal processing",
+            "Scientific discovery"
+          ]
+        },
+        "key_points": [
+          "Survey of brain foundation models: Establishes the first comprehensive definition and framework for BFMs to unify neural signal processing across modalities.",
+          "Analyzes the evolution from handcrafted features and task-specific deep learning to large-scale pretrained models for zero- or few-shot generalization.",
+          "Highlights critical challenges including data privacy, signal-to-noise ratios, and the need for improved model interpretability."
+        ],
+        "limitations": [
+          "Low signal-to-noise ratio (SNR) of neural signals compared to text or images",
+          "High spatiotemporal complexity of brain activity",
+          "Strict constraints regarding patient privacy and institutional review protocols",
+          "Variability in data quality across different recording setups",
+          "Need for improved model interpretability and robustness in real-world applications",
+          "Challenges in training efficiency for large-scale neural models"
+        ],
+        "method": {
+          "architecture": "Survey of existing BFM architectures, primarily focusing on Transformer-based models",
+          "finetuning": "Discussion of downstream task adaptation via zero-shot or few-shot learning",
+          "objective": "Review of various pretraining objectives including masked reconstruction and contrastive learning",
+          "pretraining": "Analysis of large-scale pretraining on diverse neural signal datasets"
+        },
+        "notes": "{\"chars\": 73641, \"error\": null, \"pages\": 25, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8090;max_tokens=8000",
+        "one_liner": "A comprehensive survey that defines Brain Foundation Models (BFMs) and reviews their methodologies, applications, and future challenges in neural signal processing.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "survey",
+        "published_date": "2025-03-01",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "survey"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Brain Foundation Models: A Survey on Advancements in Neural Signal Processing and Brain Discovery",
+        "unique_contribution": "Provides the first formal definition and comprehensive framework for Brain Foundation Models (BFMs) in the context of neural signal processing.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Brain Foundation Models: A Survey on Advancements in Neural Signal Processing and Brain Discovery",
       "triage": {
         "confidence": 1.0,
@@ -393,10 +460,11 @@
   "stats": {
     "accepted": 4,
     "candidates": 70,
-    "summarized": 3
+    "summarized": 4
   },
   "top_picks": [
     "2503.10362",
+    "2503.00580",
     "2503.23394",
     "2503.16531"
   ]

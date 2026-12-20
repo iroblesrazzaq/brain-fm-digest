@@ -150,7 +150,7 @@
       ],
       "published_date": "2025-02-05",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "SimSort: A Data-Driven Framework for Spike Sorting by Large-Scale Electrophysiology Simulation",
       "triage": {
         "confidence": 0.9,

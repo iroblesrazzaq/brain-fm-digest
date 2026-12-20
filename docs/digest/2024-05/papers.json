@@ -3,101 +3,44 @@
   "month": "2024-05",
   "papers": [
     {
-      "arxiv_id": "2405.19345v1",
-      "arxiv_id_base": "2405.19345",
+      "arxiv_id": "2405.17766v1",
+      "arxiv_id_base": "2405.17766",
       "authors": [
-        "Pierre Guetschel",
-        "Sara Ahmadi",
-        "Michael Tangermann"
+        "Rahul Thapa",
+        "Bryan He",
+        "Magnus Ruud Kjaer",
+        "Hyatt Moore",
+        "Gauri Ganjoo",
+        "Emmanuel Mignot",
+        "James Zou"
       ],
       "categories": [
-        "eess.SP",
-        "cs.LG"
+        "cs.LG",
+        "cs.AI",
+        "eess.SP"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2405.19345v1",
-        "pdf": "https://arxiv.org/pdf/2405.19345v1"
+        "abs": "http://arxiv.org/abs/2405.17766v1",
+        "pdf": "https://arxiv.org/pdf/2405.17766v1"
       },
-      "published_date": "2024-05-17",
-      "summary": {
-        "arxiv_id_base": "2405.19345",
-        "categories": [
-          "eess.SP",
-          "cs.LG"
-        ],
-        "data_scale": {
-          "channels": null,
-          "datasets": [],
-          "eeg_hours": null,
-          "subjects": null
-        },
-        "detailed_summary": "The paper synthesizes findings from 81 articles to analyze the state of deep representation learning in BCI, identifying a prevalence of autoencoders and a nascent use of self-supervised learning. It categorizes motivations for using embeddings—such as transfer learning and noise robustness—and evaluates various introspection methods like UMAP and linear probing. The authors conclude that the field lacks standard foundation models and recommend the creation of specialized benchmarks and large-scale datasets to accelerate progress.",
-        "evaluation": {
-          "benchmarks": [
-            "Various BCI datasets analyzed across 81 papers"
-          ],
-          "headline_results": [
-            "Predominance of autoencoders (31 articles)",
-            "Emergence of SSL (13 articles)"
-          ],
-          "tasks": [
-            "Representation introspection",
-            "Downstream task performance"
-          ]
-        },
-        "key_points": [
-          "Survey paper: reviews 81 articles on deep representation learning for BCI, highlighting the dominance of autoencoders and the emergence of SSL.",
-          "Identifies a critical gap in the lack of widely adopted EEG foundation models and standardized evaluation benchmarks.",
-          "Recommends a transition toward SSL-based pre-training on large-scale datasets to reduce calibration times and improve cross-subject transfer."
-        ],
-        "limitations": [
-          "Not a systematic review, so percentages may not reflect the absolute distribution of research.",
-          "Lack of standardized benchmarks makes comparison between the reviewed studies difficult.",
-          "Many reviewed studies treat embeddings as side products rather than explicit objectives.",
-          "Limited introspection of learned representations in the majority of existing BCI literature."
-        ],
-        "method": {
-          "architecture": "Autoencoders, Transformers, GANs",
-          "finetuning": "Downstream BCI tasks",
-          "objective": "Masked reconstruction, Contrastive learning, Triplet loss",
-          "pretraining": "Self-supervised learning (SSL)"
-        },
-        "notes": "{\"chars\": 112496, \"error\": null, \"pages\": 25, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=30350",
-        "one_liner": "A comprehensive review of deep representation learning and self-supervised learning techniques for EEG-based BCIs, advocating for the development of standardized foundation models.",
-        "open_source": {
-          "code_url": null,
-          "license": null,
-          "weights_url": null
-        },
-        "paper_type": "survey",
-        "published_date": "2024-05-17",
-        "tags": {
-          "backbone": [
-            "transformer"
-          ],
-          "objective": [
-            "masked-reconstruction",
-            "contrastive"
-          ],
-          "paper_type": [
-            "survey"
-          ],
-          "tokenization": [],
-          "topology": []
-        },
-        "title": "Review of Deep Representation Learning Techniques for Brain-Computer Interfaces and Recommendations",
-        "unique_contribution": "Provides a systematic analysis of deep representation learning in BCI and proposes a roadmap for developing EEG foundation models through SSL and standardized benchmarking.",
-        "used_fulltext": true
-      },
-      "summary_failed_reason": null,
-      "title": "Review of Deep Representation Learning Techniques for Brain-Computer Interfaces and Recommendations",
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2024-05-28",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "SleepFM: Multi-modal Representation Learning for Sleep Across Brain Activity, ECG and Respiratory Signals",
       "triage": {
-        "confidence": 0.9,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Systematic review of deep representation learning and SSL techniques specifically for EEG signals.",
-          "Explicitly analyzes the current state of the field regarding the lack of standard EEG foundation models.",
-          "Provides recommendations for the advancement of EEG foundation models and the creation of specialized benchmarks."
+          "Explicitly describes 'SleepFM' as a multi-modal foundation model for sleep analysis",
+          "Pretrained on a large-scale dataset of 14,000 participants and 100,000 hours of recordings",
+          "Uses contrastive learning to create reusable embeddings for multiple downstream tasks like sleep stage classification and breathing detection",
+          "Includes brain activity as a core pretraining modality alongside ECG and respiratory signals"
         ]
       }
     },
@@ -120,6 +63,9 @@
         "abs": "http://arxiv.org/abs/2405.19373v1",
         "pdf": "https://arxiv.org/pdf/2405.19373v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2024-05-28",
       "summary": {
         "arxiv_id_base": "2405.19373",
@@ -200,33 +146,55 @@
       "triage": {
         "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly mentions learning 'universal latent representations of EEG signals through pre-training on large scale dataset'",
-          "Utilizes 'masked brain signal modeling', a characteristic technique of foundation models",
-          "EEG is the central modality for the proposed pre-trained model"
+          "Uses masked brain signal modeling for pre-training on a large scale dataset",
+          "Aims to learn universal latent representations of EEG signals",
+          "Targets cross-subject generalizability via a pre-trained model framework"
         ]
       }
     },
     {
-      "architecture": {
-        "fact_sheet": {
-          "architectures": null,
-          "context_length": null,
-          "hidden_act": null,
-          "hidden_size": null,
-          "intermediate_size": null,
-          "model_type": null,
-          "num_attention_heads": null,
-          "num_key_value_heads": null,
-          "num_layers": null,
-          "num_params": 5819936,
-          "vocab_size": null
-        },
-        "graph_path": "data/arch/2405.18765.json",
-        "hf_repo": "braindecode/labram-pretrained",
-        "skip_reason": null,
-        "status": "ok"
+      "arxiv_id": "2405.18639v1",
+      "arxiv_id_base": "2405.18639",
+      "authors": [
+        "Brian A. Yuan",
+        "Joseph G. Makin"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.CL",
+        "cs.LG",
+        "cs.SD",
+        "eess.AS"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2405.18639v1",
+        "pdf": "https://arxiv.org/pdf/2405.18639v1"
       },
+      "modalities": [
+        "ieeg"
+      ],
+      "published_date": "2024-05-28",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Improving Speech Decoding from ECoG with Self-Supervised Pretraining",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "ieeg"
+        ],
+        "reasons": [
+          "Uses self-supervised pretraining on unlabeled ECoG recordings to learn latent representations",
+          "Explicitly tests transferability by pretraining on another patient's data to improve decoding",
+          "Adapts a known foundation model architecture (wav2vec) for brain-recording data"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2405.18765v1",
       "arxiv_id_base": "2405.18765",
       "authors": [
@@ -241,6 +209,9 @@
         "abs": "http://arxiv.org/abs/2405.18765v1",
         "pdf": "https://arxiv.org/pdf/2405.18765v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2024-05-29",
       "summary": {
         "arxiv_id_base": "2405.18765",
@@ -328,22 +299,63 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly proposes a 'unified foundation model for EEG' called Large Brain Model (LaBraM)",
-          "Uses unsupervised pre-training on a large-scale dataset of 2,500 hours from 20 datasets to learn generic representations",
-          "Demonstrates broad transferability by validating on multiple diverse downstream tasks"
+          "Proposes a unified foundation model called Large Brain Model (LaBraM) for EEG",
+          "Uses unsupervised pre-training on a large-scale corpus of 2,500 hours from 20 different datasets",
+          "Designed for generic representations to be fine-tuned across multiple diverse downstream tasks"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2405.18812v1",
+      "arxiv_id_base": "2405.18812",
+      "authors": [
+        "Ziqi Ren",
+        "Jie Li",
+        "Xuetong Xue",
+        "Xin Li",
+        "Fan Yang",
+        "Zhicheng Jiao",
+        "Xinbo Gao"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2405.18812v1",
+        "pdf": "https://arxiv.org/pdf/2405.18812v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2024-05-29",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "MindSemantix: Deciphering Brain Visual Experiences with a Brain-Language Model",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Uses a pre-trained brain encoder trained on a large-scale, cross-subject fMRI dataset using self-supervised learning",
+          "Frames the model as a 'Brain-Language Model' designed to enhance generalizability of neural representations",
+          "Targets downstream brain decoding tasks, indicating a reusable representation approach"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 3,
-    "candidates": 7,
-    "summarized": 3
+    "accepted": 5,
+    "candidates": 73,
+    "summarized": 2
   },
   "top_picks": [
     "2405.18765",
-    "2405.19373",
-    "2405.19345"
+    "2405.19373"
   ]
 }

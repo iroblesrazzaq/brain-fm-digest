@@ -3,6 +3,125 @@
   "month": "2024-11",
   "papers": [
     {
+      "arxiv_id": "2411.00718v1",
+      "arxiv_id_base": "2411.00718",
+      "authors": [
+        "Saurav R. Pandey",
+        "Aaqib Saeed",
+        "Harlin Lee"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2411.00718v1",
+        "pdf": "https://arxiv.org/pdf/2411.00718v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2024-11-01",
+      "summary": {
+        "arxiv_id_base": "2411.00718",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 16.0,
+          "datasets": [
+            "NCH Sleep DataBank"
+          ],
+          "eeg_hours": null,
+          "subjects": 2379.0
+        },
+        "detailed_summary": "PedSleepMAE proposes a transformer-based masked autoencoder trained on multimodal pediatric polysomnography (PSG) data, including EEG, EOG, EMG, and respiratory signals. Unlike previous supervised models, it uses self-supervised masked reconstruction to learn general-purpose embeddings that are flexible to missing channels. The model's utility is demonstrated through linear probing for sleep scoring and apnea detection, as well as its ability to impute missing channels and identify biomarkers for Prader-Willi Syndrome.",
+        "evaluation": {
+          "benchmarks": [
+            "NCH Sleep DataBank"
+          ],
+          "headline_results": [
+            "Sleep scoring: 69.2% accuracy, 71.3% F1, 0.899 AUC",
+            "Statistically significant separation of PWS patients in embedding space",
+            "Lower MSE/DTW for channel imputation compared to mean imputation baseline"
+          ],
+          "tasks": [
+            "5-stage sleep scoring",
+            "Binary detection of apnea, hypopnea, EEG arousal, and oxygen desaturation",
+            "Cluster analysis for Prader-Willi Syndrome",
+            "Missing channel imputation"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: A multimodal masked autoencoder (MAE) trained on pediatric PSG data to provide a general-purpose representation for sleep health.",
+          "Demonstrates versatility across multiple tasks, including 5-stage sleep scoring (71.3% F1) and the detection of apnea and oxygen desaturation via linear probing.",
+          "Capable of generative tasks such as missing channel imputation and the retrieval of representative sleep segments using embedding space arithmetic."
+        ],
+        "limitations": [
+          "High inter-patient variability hinders the formation of distinct clusters in 2D UMAP space across different subjects.",
+          "Generated synthetic signals are described as noisy.",
+          "The effect size for Prader-Willi Syndrome biomarker detection is small, despite being statistically significant.",
+          "Evaluation of downstream tasks primarily relied on linear probing rather than full fine-tuning."
+        ],
+        "method": {
+          "architecture": "Transformer-based Masked Autoencoder (MAE) using Vision Transformer (ViT) blocks (3 layers, 4 heads) for both encoder and decoder.",
+          "finetuning": "Downstream tasks are evaluated using linear probing (frozen encoder) or the decoder for signal generation and imputation.",
+          "objective": "Self-supervised masked reconstruction (50% masking ratio, patch size 8) of multimodal PSG signals.",
+          "pretraining": "Pre-trained on 2,379 pediatric PSG records using a masked reconstruction objective."
+        },
+        "notes": "{\"chars\": 37660, \"error\": null, \"pages\": null, \"tool\": \"cached\"};input_mode=fulltext;prompt_tokens=10915",
+        "one_liner": "A multimodal masked autoencoder for pediatric sleep signals capable of sleep scoring, event detection, and signal imputation.",
+        "open_source": {
+          "code_url": "https://github.com/sauravpandey123/PedSleepMAE",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2024-11-01",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "PedSleepMAE: Generative Model for Multimodal Pediatric Sleep Signals",
+        "unique_contribution": "The first general-purpose generative model specifically designed for multimodal pediatric sleep signals, leveraging a masked autoencoder to learn representations for diverse clinical tasks.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "PedSleepMAE: Generative Model for Multimodal Pediatric Sleep Signals",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Uses a masked autoencoder (MAE) for self-supervised pretraining on multimodal sleep signals",
+          "Explicitly described as a 'general-purpose generative model'",
+          "Demonstrates broad transferability across multiple tasks including sleep scoring, apnea detection, and outlier detection",
+          "Utilizes multichannel EEG as a core modality"
+        ]
+      }
+    },
+    {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
       "arxiv_id": "2411.10458v1",
       "arxiv_id_base": "2411.10458",
       "authors": [
@@ -28,8 +147,78 @@
         "ieeg"
       ],
       "published_date": "2024-11-01",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2411.10458",
+        "categories": [
+          "eess.SP",
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Internal sEEG dataset"
+          ],
+          "eeg_hours": 100.0,
+          "subjects": 21.0
+        },
+        "detailed_summary": "The paper introduces 'seegnificant', a transformer-based architecture designed to integrate sEEG data across multiple subjects despite heterogeneous electrode counts and placements. The model employs a 1D convolutional tokenizer for temporal feature extraction, followed by alternating temporal and spatial self-attention layers. To handle the spatial variability of sEEG electrodes, the authors use 3D MNI coordinates as positional encodings via radial basis functions. The framework was trained on 21 subjects to decode behavioral response times and demonstrated that learned representations can be transferred to new subjects in a few-shot manner, significantly improving decoding performance compared to subject-specific models.",
+        "evaluation": {
+          "benchmarks": [
+            "Leave-one-out cross-validation"
+          ],
+          "headline_results": [
+            "Improved decoding accuracy for new subjects via few-shot transfer compared to training from scratch."
+          ],
+          "tasks": [
+            "Behavioral response time decoding"
+          ]
+        },
+        "key_points": [
+          "Proposed a transformer-based architecture that handles variable electrode counts and locations using spatial positional encodings.",
+          "Utilized a dual-attention mechanism (temporal and spatial) to capture both local signal dynamics and global network interactions.",
+          "Demonstrated successful few-shot transfer of neural decoding capabilities to unseen subjects using leave-one-out cross-validation."
+        ],
+        "limitations": [
+          "Requires accurate MNI coordinate mapping for all electrodes to function correctly.",
+          "Evaluation was limited to a single behavioral task (response time).",
+          "The dataset size (21 subjects) is relatively small compared to large-scale foundation models."
+        ],
+        "method": {
+          "architecture": "Transformer with 1D convolutional tokenizer, temporal self-attention, and spatial self-attention with MNI-coordinate positional encodings.",
+          "finetuning": "Subject-specific decoding heads for behavioral prediction.",
+          "objective": "Supervised decoding of behavioral response times.",
+          "pretraining": null
+        },
+        "notes": "{\"chars\": 85653, \"error\": null, \"pages\": 25, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8141;max_tokens=8000",
+        "one_liner": "A scalable framework for multi-subject sEEG decoding that handles variable electrode placement using 3D MNI-coordinate positional encodings and dual-attention.",
+        "open_source": {
+          "code_url": "unknown",
+          "license": "unknown",
+          "weights_url": "unknown"
+        },
+        "paper_type": "new_model",
+        "published_date": "2024-11-01",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Neural decoding from stereotactic EEG: accounting for electrode variability across subjects",
+        "unique_contribution": "Introduces a scalable sEEG decoding framework that utilizes 3D MNI coordinates as spatial positional encodings to integrate data across subjects with variable electrode placements.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Neural decoding from stereotactic EEG: accounting for electrode variability across subjects",
       "triage": {
         "confidence": 0.9,
@@ -732,18 +921,132 @@
           "Explicitly targets EEG recordings as the primary data source"
         ]
       }
+    },
+    {
+      "arxiv_id": "2411.19507v3",
+      "arxiv_id_base": "2411.19507",
+      "authors": [
+        "Limin Wang",
+        "Toyotaro Suzumura",
+        "Hiroki Kanezashi"
+      ],
+      "categories": [
+        "cs.LG",
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2411.19507v3",
+        "pdf": "https://arxiv.org/pdf/2411.19507v3"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2024-11-29",
+      "summary": {
+        "arxiv_id_base": "2411.19507",
+        "categories": [
+          "cs.LG",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": 19.0,
+          "datasets": [
+            "datasets"
+          ],
+          "eeg_hours": null,
+          "subjects": 10000.0
+        },
+        "detailed_summary": "GEFM addresses a key limitation in existing EEG foundation models by incorporating inter-channel relationships alongside temporal dynamics. The model combines Graph Neural Networks (GNNs) with a masked autoencoder architecture, treating EEG channels as graph nodes with edge weights based on geodesic distances. Through extensive experiments across three downstream tasks using three GNN architectures (GCN, GAT, GraphSAGE) and two sequence length adjustment strategies, GEFM demonstrated consistent improvements over baseline methods, particularly when using GCN with edge weights and a linear layer for sequence adjustment.",
+        "evaluation": {
+          "benchmarks": [
+            "Accuracy",
+            "AUROC"
+          ],
+          "headline_results": [
+            "31.4% improvement on MMI task",
+            "Consistent improvements across all three downstream tasks"
+          ],
+          "tasks": [
+            "MMI",
+            "P300",
+            "ERN"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: GEFM integrates Graph Neural Networks with masked autoencoder to capture both temporal dynamics and inter-channel relationships in EEG signals.",
+          "Method novelty: Uses geodesic-distance-based edge weights between EEG channels and employs GCN architecture with linear layer sequence adjustment for optimal performance.",
+          "Strong empirical evidence: Outperformed baseline BENDR model across all three downstream tasks (MMI, P300, ERN) with up to 31.4% improvement on MMI task."
+        ],
+        "limitations": [
+          "Limited to 19 EEG channels from 10/20 system",
+          "Only tested on three specific downstream tasks",
+          "Sequence length adjustment may introduce information loss",
+          "GNN architectures without edge weight support showed poor performance",
+          "Limited comparison with other recent EEG foundation models like MAEEG and Neuro-GPT"
+        ],
+        "method": {
+          "architecture": "Graph Neural Networks with masked autoencoder",
+          "finetuning": "fine-tuned for downstream tasks",
+          "objective": "masked reconstruction",
+          "pretraining": "masked autoencoder pre-training with geodesic-distance-based edge weights"
+        },
+        "notes": "{\"chars\": 38542, \"error\": null, \"pages\": 7, \"tool\": \"pypdf\"};input_mode=fulltext;prompt_tokens=11048",
+        "one_liner": "Graph-Enhanced EEG Foundation Model (GEFM) integrates Graph Neural Networks with a masked autoencoder to capture both temporal dynamics and inter-channel relationships in EEG signals.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2024-11-29",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "GEFM: Graph-Enhanced EEG Foundation Model",
+        "unique_contribution": "First foundation model for EEG that integrates Graph Neural Networks to capture inter-channel relationships alongside temporal dynamics, demonstrating superior performance across multiple downstream tasks.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "GEFM: Graph-Enhanced EEG Foundation Model",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Explicitly proposes a 'Graph-Enhanced EEG Foundation Model (GEFM)'",
+          "Uses a masked autoencoder for pre-training on large-scale unlabeled data",
+          "Evaluates the pretrained model across multiple diverse downstream tasks",
+          "Focuses on creating a reusable representation for EEG analysis"
+        ]
+      }
     }
   ],
   "stats": {
-    "accepted": 7,
+    "accepted": 9,
     "candidates": 57,
-    "summarized": 6
+    "summarized": 9
   },
   "top_picks": [
+    "2411.19507",
     "2411.16155",
     "2411.09723",
     "2412.07783",
-    "2411.19230",
-    "2411.08343"
+    "2411.19230"
   ]
 }

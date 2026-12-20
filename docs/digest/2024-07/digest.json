@@ -4,17 +4,24 @@
   "sections": [
     {
       "paper_ids": [
-        "2407.07595"
+        "2407.01884"
       ],
-      "title": "method"
+      "title": "benchmark"
+    },
+    {
+      "paper_ids": [
+        "2407.14668"
+      ],
+      "title": "new_model"
     }
   ],
   "stats": {
-    "accepted": 1,
-    "candidates": 10,
-    "summarized": 1
+    "accepted": 3,
+    "candidates": 59,
+    "summarized": 2
   },
   "top_picks": [
-    "2407.07595"
+    "2407.14668",
+    "2407.01884"
   ]
 }

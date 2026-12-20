@@ -529,7 +529,7 @@
       },
       "month": "2025-07",
       "month_label": "July 2025",
-      "month_rev": "f3c3bbf5f3f0459f",
+      "month_rev": "0e05247403215d14",
       "stats": {
         "accepted": 8,
         "candidates": 98,
@@ -650,11 +650,11 @@
       },
       "month": "2025-03",
       "month_label": "March 2025",
-      "month_rev": "44182389da0b458e",
+      "month_rev": "0371bc492357846a",
       "stats": {
         "accepted": 4,
         "candidates": 70,
-        "summarized": 3
+        "summarized": 4
       }
     },
     {
@@ -680,7 +680,7 @@
       },
       "month": "2025-02",
       "month_label": "February 2025",
-      "month_rev": "8d95d143870ef136",
+      "month_rev": "013427b15da1f5fa",
       "stats": {
         "accepted": 11,
         "candidates": 86,
@@ -710,11 +710,11 @@
       },
       "month": "2025-01",
       "month_label": "January 2025",
-      "month_rev": "cc75d7da1160e3ce",
+      "month_rev": "5eda459d5ba9d004",
       "stats": {
         "accepted": 5,
         "candidates": 60,
-        "summarized": 4
+        "summarized": 5
       }
     },
     {
@@ -740,7 +740,7 @@
       },
       "month": "2024-12",
       "month_label": "December 2024",
-      "month_rev": "ada92dbe8c8444c6",
+      "month_rev": "8e3174a2442ce2bf",
       "stats": {
         "accepted": 6,
         "candidates": 66,
@@ -761,7 +761,7 @@
       "href": "digest/2024-11/index.html",
       "json_path": "digest/2024-11/papers.json",
       "modality_counts": {
-        "eeg": 3,
+        "eeg": 5,
         "fmri": 3,
         "fnirs": 0,
         "ieeg": 2,
@@ -770,11 +770,11 @@
       },
       "month": "2024-11",
       "month_label": "November 2024",
-      "month_rev": "bc53140e779967c6",
+      "month_rev": "d206efc4b9447f6b",
       "stats": {
-        "accepted": 7,
+        "accepted": 9,
         "candidates": 57,
-        "summarized": 6
+        "summarized": 9
       }
     },
     {
@@ -800,7 +800,7 @@
       },
       "month": "2024-10",
       "month_label": "October 2024",
-      "month_rev": "d97c599d72a5d203",
+      "month_rev": "143367d040cf7399",
       "stats": {
         "accepted": 4,
         "candidates": 94,
@@ -809,24 +809,33 @@
     },
     {
       "empty_state": "has_papers",
-      "featured": null,
+      "featured": {
+        "abs_url": "http://arxiv.org/abs/2409.12454v1",
+        "arxiv_id_base": "2409.12454",
+        "modalities": [
+          "eeg",
+          "ieeg"
+        ],
+        "one_liner": "FoME is a large-scale foundation model for EEG that uses adaptive temporal-lateral attention scaling to achieve state-of-the-art performance across multiple downstream tasks.",
+        "title": "FoME: A Foundation Model for EEG using Adaptive Temporal-Lateral Attention Scaling"
+      },
       "href": "digest/2024-09/index.html",
       "json_path": "digest/2024-09/papers.json",
       "modality_counts": {
         "eeg": 4,
-        "fmri": 0,
+        "fmri": 1,
         "fnirs": 0,
-        "ieeg": 0,
+        "ieeg": 1,
         "meg": 0,
         "spikes": 0
       },
       "month": "2024-09",
       "month_label": "September 2024",
-      "month_rev": "b8855a701fe0c63c",
+      "month_rev": "d81f3da37130974b",
       "stats": {
         "accepted": 4,
-        "candidates": 14,
-        "summarized": 6
+        "candidates": 72,
+        "summarized": 4
       }
     },
     {
@@ -843,8 +852,8 @@
       "href": "digest/2024-08/index.html",
       "json_path": "digest/2024-08/papers.json",
       "modality_counts": {
-        "eeg": 2,
-        "fmri": 0,
+        "eeg": 3,
+        "fmri": 1,
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
@@ -852,10 +861,10 @@
       },
       "month": "2024-08",
       "month_label": "August 2024",
-      "month_rev": "84c74912d39cf522",
+      "month_rev": "6b54f7f8a33046f7",
       "stats": {
-        "accepted": 2,
-        "candidates": 12,
+        "accepted": 4,
+        "candidates": 48,
         "summarized": 2
       }
     },
@@ -865,42 +874,42 @@
       "href": "digest/2024-07/index.html",
       "json_path": "digest/2024-07/papers.json",
       "modality_counts": {
-        "eeg": 1,
-        "fmri": 0,
+        "eeg": 2,
+        "fmri": 1,
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
-        "spikes": 0
+        "spikes": 2
       },
       "month": "2024-07",
       "month_label": "July 2024",
-      "month_rev": "cb09fc90646580c3",
+      "month_rev": "33e6880b7e610bc9",
       "stats": {
-        "accepted": 1,
-        "candidates": 10,
-        "summarized": 1
+        "accepted": 3,
+        "candidates": 59,
+        "summarized": 2
       }
     },
     {
-      "empty_state": "no_accepts",
+      "empty_state": "has_papers",
       "featured": null,
       "href": "digest/2024-06/index.html",
       "json_path": "digest/2024-06/papers.json",
       "modality_counts": {
-        "eeg": 0,
-        "fmri": 0,
+        "eeg": 1,
+        "fmri": 2,
         "fnirs": 0,
-        "ieeg": 0,
-        "meg": 0,
+        "ieeg": 1,
+        "meg": 1,
         "spikes": 0
       },
       "month": "2024-06",
       "month_label": "June 2024",
-      "month_rev": "795296d63e7d1031",
+      "month_rev": "5b64b9a227a855d0",
       "stats": {
-        "accepted": 0,
-        "candidates": 7,
-        "summarized": 0
+        "accepted": 5,
+        "candidates": 54,
+        "summarized": 1
       }
     },
     {
@@ -918,19 +927,19 @@
       "json_path": "digest/2024-05/papers.json",
       "modality_counts": {
         "eeg": 3,
-        "fmri": 0,
+        "fmri": 1,
         "fnirs": 0,
-        "ieeg": 0,
+        "ieeg": 1,
         "meg": 0,
         "spikes": 0
       },
       "month": "2024-05",
       "month_label": "May 2024",
-      "month_rev": "0e88ed87678e9a6b",
+      "month_rev": "5551ac29dce9ff70",
       "stats": {
-        "accepted": 3,
-        "candidates": 7,
-        "summarized": 3
+        "accepted": 5,
+        "candidates": 73,
+        "summarized": 2
       }
     },
     {

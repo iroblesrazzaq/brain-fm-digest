@@ -341,8 +341,81 @@
         "fmri"
       ],
       "published_date": "2025-01-25",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2501.15322",
+        "categories": [
+          "eess.IV",
+          "cs.AI",
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "8 public datasets"
+          ],
+          "eeg_hours": 498.0,
+          "subjects": 84.0
+        },
+        "detailed_summary": "The paper proposes a unified benchmark to evaluate how image decoding performance scales with the amount and type of neural recordings across four non-invasive modalities: EEG, MEG, 3T fMRI, and 7T fMRI. It compares linear baselines with deep convolutional models trained to predict DINOv2 image embeddings using a combined contrastive and MSE loss. The results demonstrate that decoding performance scales log-linearly with the amount of data per subject, while increasing the number of subjects provides minimal gains.",
+        "evaluation": {
+          "benchmarks": [
+            "Pearson correlation",
+            "PixCorr",
+            "SSIM",
+            "CLIP-Final"
+          ],
+          "headline_results": [
+            "Log-linear scaling of decoding performance with data per subject",
+            "Deep learning outperforms linear models most significantly in EEG"
+          ],
+          "tasks": [
+            "Image embedding prediction",
+            "Image reconstruction"
+          ]
+        },
+        "key_points": [
+          "Benchmark for neural population foundation models: Systematically compares image decoding across EEG, MEG, 3T fMRI, and 7T fMRI using 8 datasets and 2.3M trials.",
+          "Identifies a log-linear scaling law where decoding performance increases with the amount of recording time per subject without reaching a plateau.",
+          "Shows that deep learning provides the most significant performance boost over linear models for the noisiest modalities (EEG)."
+        ],
+        "limitations": [
+          "Focuses on non-invasive recordings only.",
+          "Scaling gains are primarily per-subject, limiting the utility of multi-subject data.",
+          "Performance depends heavily on the choice of the pretrained image embedding (DINOv2).",
+          "Single-trial performance is still significantly lower than averaged-trial performance."
+        ],
+        "method": {
+          "architecture": "Convolutional networks (Défossez et al. for M/EEG, adapted Scotti et al. for fMRI) predicting DINOv2-giant embeddings.",
+          "finetuning": null,
+          "objective": "Combined retrieval (CLIP-like cosine similarity) and reconstruction (MSE) loss.",
+          "pretraining": "Supervised training on large-scale labeled image-brain pairs."
+        },
+        "notes": "{\"chars\": 90732, \"error\": null, \"pages\": 29, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8151;max_tokens=8000",
+        "one_liner": "A systematic study of image decoding scaling laws across EEG, MEG, and fMRI using a benchmark of 2.3 million brain responses.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2025-01-25",
+        "tags": {
+          "backbone": [],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Scaling laws for decoding images from brain activity",
+        "unique_contribution": "Establishes log-linear scaling laws for brain-to-image decoding and demonstrates that data quantity per subject is the primary driver of performance gains.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Scaling laws for decoding images from brain activity",
       "triage": {
         "confidence": 0.9,
@@ -492,12 +565,13 @@
   "stats": {
     "accepted": 5,
     "candidates": 60,
-    "summarized": 4
+    "summarized": 5
   },
   "top_picks": [
     "2501.10885",
     "2501.09700",
     "2501.16471",
+    "2501.15322",
     "2501.09459"
   ]
 }

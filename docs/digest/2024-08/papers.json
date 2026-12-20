@@ -3,6 +3,85 @@
   "month": "2024-08",
   "papers": [
     {
+      "arxiv_id": "2408.08065v3",
+      "arxiv_id_base": "2408.08065",
+      "authors": [
+        "Anders Gjølbye",
+        "Lina Skerath",
+        "William Lehn-Schiøler",
+        "Nicolas Langer",
+        "Lars Kai Hansen"
+      ],
+      "categories": [
+        "eess.SP",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2408.08065v3",
+        "pdf": "https://arxiv.org/pdf/2408.08065v3"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2024-08-15",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "SPEED: Scalable Preprocessing of EEG Data for Self-Supervised Learning",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Proposes a preprocessing pipeline explicitly built for large-scale EEG self-supervised learning",
+          "Targets the 'large data volumes required for SSL' to enable broader applications beyond narrow tasks",
+          "Focuses on the data curation/preprocessing ecosystem for brain foundation models"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2408.10567v1",
+      "arxiv_id_base": "2408.10567",
+      "authors": [
+        "Zijian Dong",
+        "Yilei Wu",
+        "Zijiao Chen",
+        "Yichi Zhang",
+        "Yueming Jin",
+        "Juan Helen Zhou"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.AI",
+        "cs.CV",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2408.10567v1",
+        "pdf": "https://arxiv.org/pdf/2408.10567v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2024-08-20",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Prompt Your Brain: Scaffold Prompt Tuning for Efficient Adaptation of fMRI Pre-trained Model",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Focuses on adapting large-scale fMRI pre-trained models via prompt tuning",
+          "Explicitly addresses parameter-efficient adaptation of a foundation-style model to downstream tasks",
+          "Evaluated on public resting state fMRI datasets for various clinical and trait predictions"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2409.00101v3",
       "arxiv_id_base": "2409.00101",
       "authors": [
@@ -20,6 +99,9 @@
         "abs": "http://arxiv.org/abs/2409.00101v3",
         "pdf": "https://arxiv.org/pdf/2409.00101v3"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2024-08-27",
       "summary": {
         "arxiv_id_base": "2409.00101",
@@ -116,6 +198,9 @@
       "triage": {
         "confidence": 0.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
           "editorial_override:featured_recovery",
           "triage_exception:InternalServerError",
@@ -124,6 +209,13 @@
       }
     },
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
       "arxiv_id": "2409.00122v1",
       "arxiv_id_base": "2409.00122",
       "authors": [
@@ -142,6 +234,9 @@
         "abs": "http://arxiv.org/abs/2409.00122v1",
         "pdf": "https://arxiv.org/pdf/2409.00122v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2024-08-28",
       "summary": {
         "arxiv_id_base": "2409.00122",
@@ -235,19 +330,22 @@
       "summary_failed_reason": null,
       "title": "Brant-X: A Unified Physiological Signal Alignment Framework",
       "triage": {
-        "confidence": 0.9,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
           "Explicitly employs an EEG foundation model to transfer knowledge to other physiological signals",
-          "Focuses on a unified alignment framework to align EEG semantics with other modalities",
-          "Fits the EEG-FM ecosystem criteria regarding alignment and adaptation of foundation models"
+          "Focuses on a unified alignment framework for EEG and other signals across diverse downstream tasks",
+          "Frames the approach as data-efficient knowledge transfer from a pretrained brain model"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 2,
-    "candidates": 12,
+    "accepted": 4,
+    "candidates": 48,
     "summarized": 2
   },
   "top_picks": [
