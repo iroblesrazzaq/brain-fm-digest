@@ -24,8 +24,83 @@
         "eeg"
       ],
       "published_date": "2024-08-15",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2408.08065",
+        "categories": [
+          "eess.SP",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "TUH EEG Corpus",
+            "MMIDB",
+            "BC Bhutan",
+            "BCI@NER"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes SPEED, a preprocessing pipeline optimized for the massive data volumes required for EEG self-supervised learning (SSL). Unlike traditional pipelines that rely on manual correction or lack scalability, SPEED automates quality assessment, line noise removal, and artifact rejection using tools like ICLabel and Zapline. Evidence using the TUH EEG Corpus and BENDR model shows that SPEED improves contrastive accuracy during pretraining and enhances class separation in downstream tasks compared to raw data baselines.",
+        "evaluation": {
+          "benchmarks": [
+            "MMIDB",
+            "BC Bhutan",
+            "BCI@NER"
+          ],
+          "headline_results": [
+            "Improved UMAP class separation for BC Bhutan (FLD score 0.0403 for SPEED vs 0.0009 for baseline)",
+            "Higher and faster-converging contrastive accuracy during pretraining"
+          ],
+          "tasks": [
+            "Contrastive accuracy during pretraining",
+            "Downstream classification"
+          ]
+        },
+        "key_points": [
+          "Method for EEG foundation models: A scalable preprocessing pipeline (SPEED) that automates the curation of large-scale EEG data for SSL.",
+          "Combines automated quality assessment, iterative Zapline for noise removal, and ICLabel-based ICA to reduce artifacts without significant data loss.",
+          "Demonstrated improved latent space separation (higher FLD score) and faster pretraining convergence when using the BENDR model on the TUH EEG Corpus."
+        ],
+        "limitations": [
+          "Relies on the accuracy of ICLabel for automated artifact removal.",
+          "Computational cost of ICA remains high despite optimization.",
+          "Preprocessing thresholds were determined via manual review of a limited subset of recordings.",
+          "Evaluation is limited to the BENDR model architecture."
+        ],
+        "method": {
+          "architecture": "Preprocessing pipeline including channel standardization, quality assessment (RBC, OHA, THV, CHV), Iterative Zapline, PREP-based bad channel detection, 0.5-100Hz filtering, average referencing, Extended Infomax ICA with ICLabel, and Legendre polynomial interpolation.",
+          "finetuning": "Downstream evaluation on MMIDB, BC Bhutan, and BCI@NER datasets.",
+          "objective": "Data curation and artifact removal to stabilize SSL training.",
+          "pretraining": "Pretrained using the BENDR model on the TUH EEG Corpus (1.6 TB)."
+        },
+        "notes": "{\"chars\": 33914, \"error\": null, \"pages\": 6, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7984",
+        "one_liner": "A scalable Python-based preprocessing pipeline designed to efficiently prepare large-scale EEG datasets for self-supervised learning.",
+        "open_source": {
+          "code_url": "https://github.com/AndersGMadsen/SPEED",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2024-08-15",
+        "tags": {
+          "backbone": [],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "SPEED: Scalable Preprocessing of EEG Data for Self-Supervised Learning",
+        "unique_contribution": "Introduces a scalable, automated EEG preprocessing pipeline specifically optimized to handle terabyte-scale datasets for self-supervised learning.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "SPEED: Scalable Preprocessing of EEG Data for Self-Supervised Learning",
       "triage": {
         "confidence": 0.9,
@@ -419,11 +494,12 @@
   "stats": {
     "accepted": 4,
     "candidates": 48,
-    "summarized": 3
+    "summarized": 4
   },
   "top_picks": [
     "2409.00122",
     "2408.10567",
+    "2408.08065",
     "2409.00101"
   ]
 }

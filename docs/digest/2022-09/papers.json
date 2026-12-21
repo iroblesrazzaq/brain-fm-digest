@@ -1,10 +1,48 @@
 {
   "featured_paper_id": null,
   "month": "2022-09",
-  "papers": [],
+  "papers": [
+    {
+      "arxiv_id": "2209.10099v4",
+      "arxiv_id_base": "2209.10099",
+      "authors": [
+        "Elodie Germani",
+        "Elisa Fromont",
+        "Camille Maumet"
+      ],
+      "categories": [
+        "cs.NE",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2209.10099v4",
+        "pdf": "https://arxiv.org/pdf/2209.10099v4"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2022-09-19",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "On the benefits of self-taught learning for brain decoding",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Uses a large public neuroimaging database (NeuroVault) for self-taught pretraining",
+          "Employs a convolutional autoencoder to learn reusable representations across different tasks and cognitive processes",
+          "Evaluates the transferability of the pretrained encoder to unseen statistic maps and new tasks",
+          "Explicitly claims the pre-trained model displays more generalizable features"
+        ]
+      }
+    }
+  ],
   "stats": {
-    "accepted": 0,
-    "candidates": 4,
+    "accepted": 1,
+    "candidates": 29,
     "summarized": 0
   },
   "top_picks": []

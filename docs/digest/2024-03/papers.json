@@ -28,8 +28,81 @@
         "fmri"
       ],
       "published_date": "2024-03-03",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2403.01433",
+        "categories": [
+          "cs.CE",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Curated fMRI dataset (30 datasets)"
+          ],
+          "eeg_hours": null,
+          "subjects": 46686.0
+        },
+        "detailed_summary": "The paper proposes BrainMass, a foundation model for brain network analysis pretrained on a curated dataset of 70,781 fMRI samples from 46,686 participants. It introduces pseudo-functional connectivity (pFC) for data augmentation and employs a Transformer encoder with two SSL objectives: Mask-ROI Modeling (MRM) for intra-network dependencies and Latent Representation Alignment (LRA) for topological consistency. The model's generalizability is demonstrated across 15 internal and external brain disorder diagnosis tasks, showing strong few- and zero-shot learning capabilities.",
+        "evaluation": {
+          "benchmarks": [
+            "8 internal diagnosis tasks",
+            "7 external diagnosis tasks"
+          ],
+          "headline_results": [
+            "Superior performance across 15 tasks",
+            "Strong few-shot and zero-shot learning capabilities"
+          ],
+          "tasks": [
+            "Brain disorder diagnosis"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: BrainMass uses a Transformer encoder pretrained on a large-scale curated dataset of 70,781 samples.",
+          "Novel SSL objectives: Combines Mask-ROI Modeling (MRM) to capture regional specificity and Latent Representation Alignment (LRA) to ensure consistency across augmented brain networks.",
+          "Strong generalizability: Outperforms baselines across 15 internal and external diagnosis tasks, demonstrating effective few- and zero-shot learning."
+        ],
+        "limitations": [
+          "Dependence on the quality of the curated 30 datasets",
+          "Potential bias from the pseudo-functional connectivity (pFC) augmentation method",
+          "Lack of detailed ablation on the specific number of ROIs used across different datasets",
+          "Evaluation primarily focused on diagnosis tasks rather than broader cognitive tasks"
+        ],
+        "method": {
+          "architecture": "Transformer encoder",
+          "finetuning": "Downstream diagnosis tasks using an SVM classifier on learned representations",
+          "objective": "Mask-ROI Modeling (MRM) and Latent Representation Alignment (LRA)",
+          "pretraining": "Self-supervised pretraining on 70,781 fMRI samples using pseudo-functional connectivity augmentation"
+        },
+        "notes": "{\"chars\": 61306, \"error\": null, \"pages\": 10, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8280;max_tokens=8000",
+        "one_liner": "A large-scale self-supervised foundation model for fMRI-based brain network analysis using mask modeling and latent representation alignment.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2024-03-03",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction",
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "BrainMass: Advancing Brain Network Analysis for Diagnosis with Large-scale Self-Supervised Learning",
+        "unique_contribution": "Introduces a large-scale fMRI foundation model using a combination of Mask-ROI Modeling and Latent Representation Alignment on a curated dataset of over 70k samples.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "BrainMass: Advancing Brain Network Analysis for Diagnosis with Large-scale Self-Supervised Learning",
       "triage": {
         "confidence": 1.0,
@@ -275,9 +348,10 @@
   "stats": {
     "accepted": 3,
     "candidates": 50,
-    "summarized": 2
+    "summarized": 3
   },
   "top_picks": [
+    "2403.01433",
     "2403.11207",
     "2403.06432"
   ]

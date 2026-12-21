@@ -3,6 +3,56 @@
   "month": "2022-10",
   "papers": [
     {
+      "arxiv_id": "2210.09475v5",
+      "arxiv_id_base": "2210.09475",
+      "authors": [
+        "Syed Asad Rizvi",
+        "Nazreen Pallikkavaliyaveetil",
+        "David Zhang",
+        "Zhuoyang Lyu",
+        "Nhi Nguyen",
+        "Haoran Lyu",
+        "Benjamin Christensen",
+        "Josue Ortega Caro",
+        "Antonio H. O. Fonseca",
+        "Emanuele Zappala",
+        "Maryam Bagherian",
+        "Christopher Averill",
+        "Chadi G. Abdallah",
+        "Amin Karbasi",
+        "Rex Ying",
+        "Maria Brbic",
+        "Rahul Madhav Dhodapkar",
+        "David van Dijk"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2210.09475v5",
+        "pdf": "https://arxiv.org/pdf/2210.09475v5"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2022-10-17",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "FIMP: Foundation Model-Informed Message Passing for Graph Neural Networks",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "proposes a framework to leverage pretrained foundation models for graph-based tasks",
+          "specifically evaluates the model on fMRI brain activity recordings",
+          "includes both finetuned and zero-shot settings, indicating a focus on FM transferability"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2211.02625v1",
       "arxiv_id_base": "2211.02625",
       "authors": [
@@ -19,6 +69,9 @@
         "abs": "http://arxiv.org/abs/2211.02625v1",
         "pdf": "https://arxiv.org/pdf/2211.02625v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2022-10-27",
       "summary": {
         "arxiv_id_base": "2211.02625",
@@ -98,6 +151,9 @@
       "triage": {
         "confidence": 0.8,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
           "editorial_override:featured_recovery",
           "Uses a transformer-based Masked Auto-encoder (MAE) for self-supervised EEG representation learning.",
@@ -108,8 +164,8 @@
     }
   ],
   "stats": {
-    "accepted": 1,
-    "candidates": 5,
+    "accepted": 2,
+    "candidates": 49,
     "summarized": 1
   },
   "top_picks": [

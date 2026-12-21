@@ -800,7 +800,7 @@
       },
       "month": "2024-10",
       "month_label": "October 2024",
-      "month_rev": "d97c599d72a5d203",
+      "month_rev": "143367d040cf7399",
       "stats": {
         "accepted": 4,
         "candidates": 94,
@@ -861,11 +861,11 @@
       },
       "month": "2024-08",
       "month_label": "August 2024",
-      "month_rev": "e3548c1e976ed415",
+      "month_rev": "71642c41a44a626d",
       "stats": {
         "accepted": 4,
         "candidates": 48,
-        "summarized": 3
+        "summarized": 4
       }
     },
     {
@@ -979,11 +979,11 @@
       },
       "month": "2024-03",
       "month_label": "March 2024",
-      "month_rev": "3d52d6f858babe0e",
+      "month_rev": "9321c70751cca3b1",
       "stats": {
         "accepted": 3,
         "candidates": 50,
-        "summarized": 2
+        "summarized": 3
       }
     },
     {
@@ -1201,29 +1201,21 @@
       },
       "month": "2023-06",
       "month_label": "June 2023",
-      "month_rev": "8cf66afbdc0d9ddf",
+      "month_rev": "73cb71738177b8c8",
       "stats": {
         "accepted": 0,
-        "candidates": 7,
+        "candidates": 44,
         "summarized": 0
       }
     },
     {
-      "empty_state": "has_papers",
-      "featured": {
-        "abs_url": "http://arxiv.org/abs/2305.10351v1",
-        "arxiv_id_base": "2305.10351",
-        "modalities": [
-          "eeg"
-        ],
-        "one_liner": "BIOT is a foundational transformer model for biosignals that enables cross-data learning with mismatched channels, variable lengths, and missing values.",
-        "title": "BIOT: Cross-data Biosignal Learning in the Wild"
-      },
+      "empty_state": "no_summaries",
+      "featured": null,
       "href": "digest/2023-05/index.html",
       "json_path": "digest/2023-05/papers.json",
       "modality_counts": {
-        "eeg": 1,
-        "fmri": 0,
+        "eeg": 0,
+        "fmri": 1,
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
@@ -1231,11 +1223,11 @@
       },
       "month": "2023-05",
       "month_label": "May 2023",
-      "month_rev": "96b100fc0814a7f9",
+      "month_rev": "f07bd663d66ddb95",
       "stats": {
         "accepted": 1,
-        "candidates": 2,
-        "summarized": 1
+        "candidates": 49,
+        "summarized": 0
       }
     },
     {
@@ -1253,10 +1245,10 @@
       },
       "month": "2023-04",
       "month_label": "April 2023",
-      "month_rev": "011da73157887fd7",
+      "month_rev": "f43c5b81430566e8",
       "stats": {
         "accepted": 0,
-        "candidates": 3,
+        "candidates": 27,
         "summarized": 0
       }
     },
@@ -1275,10 +1267,10 @@
       },
       "month": "2023-03",
       "month_label": "March 2023",
-      "month_rev": "88906b3249a8b274",
+      "month_rev": "5ba5b5ff56988fd8",
       "stats": {
         "accepted": 0,
-        "candidates": 5,
+        "candidates": 30,
         "summarized": 0
       }
     },
@@ -1297,10 +1289,10 @@
       },
       "month": "2023-02",
       "month_label": "February 2023",
-      "month_rev": "ba4062c273c491e6",
+      "month_rev": "a56877bca2bdd532",
       "stats": {
         "accepted": 0,
-        "candidates": 4,
+        "candidates": 26,
         "summarized": 0
       }
     },
@@ -1319,10 +1311,10 @@
       },
       "month": "2023-01",
       "month_label": "January 2023",
-      "month_rev": "bdff6119cbe35cd5",
+      "month_rev": "a4e9e87e4dda68b1",
       "stats": {
         "accepted": 0,
-        "candidates": 6,
+        "candidates": 37,
         "summarized": 0
       }
     },
@@ -1341,10 +1333,10 @@
       },
       "month": "2022-12",
       "month_label": "December 2022",
-      "month_rev": "dd9ff6fb8cdffed0",
+      "month_rev": "f8b4216bc573d542",
       "stats": {
         "accepted": 0,
-        "candidates": 7,
+        "candidates": 36,
         "summarized": 0
       }
     },
@@ -1363,10 +1355,10 @@
       },
       "month": "2022-11",
       "month_label": "November 2022",
-      "month_rev": "0a53407ef2760d9e",
+      "month_rev": "4ddb59a833009c32",
       "stats": {
         "accepted": 0,
-        "candidates": 11,
+        "candidates": 50,
         "summarized": 0
       }
     },
@@ -1385,7 +1377,7 @@
       "json_path": "digest/2022-10/papers.json",
       "modality_counts": {
         "eeg": 1,
-        "fmri": 0,
+        "fmri": 1,
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
@@ -1393,21 +1385,21 @@
       },
       "month": "2022-10",
       "month_label": "October 2022",
-      "month_rev": "57c4a6bc2848b28c",
+      "month_rev": "d617e2e720cbc5ec",
       "stats": {
-        "accepted": 1,
-        "candidates": 5,
+        "accepted": 2,
+        "candidates": 49,
         "summarized": 1
       }
     },
     {
-      "empty_state": "no_accepts",
+      "empty_state": "no_summaries",
       "featured": null,
       "href": "digest/2022-09/index.html",
       "json_path": "digest/2022-09/papers.json",
       "modality_counts": {
         "eeg": 0,
-        "fmri": 0,
+        "fmri": 1,
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
@@ -1415,10 +1407,10 @@
       },
       "month": "2022-09",
       "month_label": "September 2022",
-      "month_rev": "2e5abb2fb82571c1",
+      "month_rev": "2b8f0f590b177ce5",
       "stats": {
-        "accepted": 0,
-        "candidates": 4,
+        "accepted": 1,
+        "candidates": 29,
         "summarized": 0
       }
     },
@@ -1437,10 +1429,10 @@
       },
       "month": "2022-08",
       "month_label": "August 2022",
-      "month_rev": "b2d32dde5d151d3b",
+      "month_rev": "54285b7f977fdfee",
       "stats": {
         "accepted": 0,
-        "candidates": 4,
+        "candidates": 28,
         "summarized": 0
       }
     },

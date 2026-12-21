@@ -1,20 +1,11 @@
 {
-  "featured_paper": "2305.10351",
+  "featured_paper": null,
   "month": "2023-05",
-  "sections": [
-    {
-      "paper_ids": [
-        "2305.10351"
-      ],
-      "title": "new_model"
-    }
-  ],
+  "sections": [],
   "stats": {
     "accepted": 1,
-    "candidates": 2,
-    "summarized": 1
+    "candidates": 49,
+    "summarized": 0
   },
-  "top_picks": [
-    "2305.10351"
-  ]
+  "top_picks": []
 }
