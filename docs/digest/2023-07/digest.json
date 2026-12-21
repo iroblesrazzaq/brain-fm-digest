@@ -7,14 +7,21 @@
         "2307.12745"
       ],
       "title": "method"
+    },
+    {
+      "paper_ids": [
+        "2307.14021"
+      ],
+      "title": "new_model"
     }
   ],
   "stats": {
-    "accepted": 1,
-    "candidates": 8,
-    "summarized": 1
+    "accepted": 2,
+    "candidates": 38,
+    "summarized": 2
   },
   "top_picks": [
-    "2307.12745"
+    "2307.12745",
+    "2307.14021"
   ]
 }

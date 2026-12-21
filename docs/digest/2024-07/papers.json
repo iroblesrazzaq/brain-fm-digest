@@ -138,8 +138,87 @@
         "spikes"
       ],
       "published_date": "2024-07-19",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2407.14020",
+        "categories": [
+          "q-bio.NC",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 128.0,
+          "datasets": [
+            "Natural Scenes Dataset",
+            "EEG ImageNet",
+            "V4 Calcium Imaging",
+            "V1 Spiking Data"
+          ],
+          "eeg_hours": null,
+          "subjects": 19.0
+        },
+        "detailed_summary": "NeuroBind proposes a general representation that unifies diverse neural recording modalities by aligning them with pre-trained vision-language embeddings from CLIP. Unlike prior work that treats modalities independently, this approach leverages the shared semantic space of visual stimuli to interconnect different brain signals across species. The model's effectiveness is demonstrated through cross-modal retrieval, zero-shot classification, and image reconstruction using off-the-shelf generative models.",
+        "evaluation": {
+          "benchmarks": [
+            "CLIP score",
+            "Diffusion-based reconstruction"
+          ],
+          "headline_results": [
+            "Successful cross-modal retrieval across EEG, fMRI, and calcium imaging",
+            "Zero-shot image reconstruction from neural signals using Stable Diffusion"
+          ],
+          "tasks": [
+            "Cross-modal retrieval",
+            "Zero-shot classification",
+            "Image reconstruction"
+          ]
+        },
+        "key_points": [
+          "New multimodal brain foundation model: NeuroBind unifies EEG, fMRI, calcium imaging, and spiking data by mapping them to a shared CLIP-based vision-language space.",
+          "Enables novel cross-modal capabilities, including zero-shot neural signal classification and image reconstruction from multiple neural modalities using diffusion models.",
+          "Demonstrates that combining information across different neural modalities improves downstream performance via cross-modal retrieval."
+        ],
+        "limitations": [
+          "Relies on image-paired datasets, limiting its application to visual stimuli.",
+          "Uses only a single subject for several of the training/testing pipelines.",
+          "Dependent on the quality and bias of the pre-trained CLIP embedding space.",
+          "Limited scale of high-quality paired neural data compared to internet-scale vision data."
+        ],
+        "method": {
+          "architecture": "ViT-based encoders (24 blocks, 8 heads, 512 dim) for each modality",
+          "finetuning": "None",
+          "objective": "Alignment to frozen CLIP vision-language embedding space",
+          "pretraining": "Alignment of neural signals to CLIP embeddings"
+        },
+        "notes": "{\"chars\": 57381, \"error\": null, \"pages\": 15, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8120;max_tokens=8000",
+        "one_liner": "A unified representation framework that aligns multiple brain signal modalities (EEG, fMRI, calcium imaging, and spiking data) into a shared vision-language embedding space.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2024-07-19",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "NeuroBind: Towards Unified Multimodal Representations for Neural Signals",
+        "unique_contribution": "The first framework to unify EEG, fMRI, calcium imaging, and spiking data into a single shared embedding space by aligning them with pre-trained vision-language models.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "NeuroBind: Towards Unified Multimodal Representations for Neural Signals",
       "triage": {
         "confidence": 1.0,
@@ -284,10 +363,11 @@
   "stats": {
     "accepted": 3,
     "candidates": 59,
-    "summarized": 2
+    "summarized": 3
   },
   "top_picks": [
     "2407.14668",
+    "2407.14020",
     "2407.01884"
   ]
 }

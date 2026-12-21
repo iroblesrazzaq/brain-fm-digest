@@ -260,6 +260,114 @@
       }
     },
     {
+      "arxiv_id": "2410.07196v1",
+      "arxiv_id_base": "2410.07196",
+      "authors": [
+        "Chengxuan Qin",
+        "Rui Yang",
+        "Wenlong You",
+        "Zhige Chen",
+        "Longsheng Zhu",
+        "Mengjie Huang",
+        "Zidong Wang"
+      ],
+      "categories": [
+        "eess.SP",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2410.07196v1",
+        "pdf": "https://arxiv.org/pdf/2410.07196v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2024-09-24",
+      "summary": {
+        "arxiv_id_base": "2410.07196",
+        "categories": [
+          "eess.SP",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "tuh-eeg",
+            "physionet-sleepedfx",
+            "tuh-eeg-seizure",
+            "physionet-chbmit",
+            "physionet-capslpdb",
+            "tuh-eeg-abnormal"
+          ],
+          "eeg_hours": 36244.0,
+          "subjects": null
+        },
+        "detailed_summary": "The paper introduces EEGUnity, an open-source tool designed to address the challenges of data heterogeneity (varying formats, metadata, and content) in EEG research. It implements a UnifiedDataset class and a Locator system to manage multiple datasets without altering source files, utilizing an LLM-boosted parser for intelligent data structure inference. The tool provides a comprehensive pipeline for batch processing, including cleaning, denoising, and channel alignment, and was evaluated across 25 diverse EEG datasets to demonstrate its effectiveness in facilitating the creation of large-scale pretraining corpora.",
+        "evaluation": {
+          "benchmarks": [
+            "25 heterogeneous EEG datasets"
+          ],
+          "headline_results": [
+            "Successfully unified 25 datasets with varying formats and metadata into a single manageable framework."
+          ],
+          "tasks": [
+            "Data parsing",
+            "Metadata extraction",
+            "Batch preprocessing"
+          ]
+        },
+        "key_points": [
+          "Provides a unified interface for parsing, cleaning, and unifying multiple heterogeneous EEG datasets.",
+          "Utilizes large language models to boost the inference of data structures and extraction of metadata from non-standard files.",
+          "Evaluated on 25 datasets totaling over 36,000 hours of recordings to facilitate large-scale EEG pretraining."
+        ],
+        "limitations": [
+          "Dependence on external LLM APIs for the intelligent parsing module.",
+          "Requires manual review and correction for highly non-standard datasets.",
+          "Performance may vary based on the quality of source metadata."
+        ],
+        "method": {
+          "architecture": "Python-based framework centered on a UnifiedDataset class and a Pandas-based Locator system.",
+          "finetuning": null,
+          "objective": "Data unification and curation for large-scale EEG modeling.",
+          "pretraining": null
+        },
+        "notes": "{\"chars\": 47174, \"error\": null, \"pages\": 10, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8186;max_tokens=8000",
+        "one_liner": "An open-source Python tool for unifying and managing heterogeneous large-scale EEG datasets to support foundation model research.",
+        "open_source": {
+          "code_url": "https://github.com/Baizhige/EEGUnity",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2024-09-24",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "EEGUnity: Open-Source Tool in Facilitating Unified EEG Datasets Towards Large-Scale EEG Model",
+        "unique_contribution": "Introduces a unified management framework for heterogeneous EEG datasets that leverages LLMs for intelligent parsing and metadata extraction.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "EEGUnity: Open-Source Tool in Facilitating Unified EEG Datasets Towards Large-Scale EEG Model",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Introduces a tool specifically designed to facilitate the creation of unified datasets for large-scale EEG models",
+          "Falls under the 'pretraining corpora, data curation, preprocessing' category of the FM ecosystem",
+          "Evaluated across 25 diverse EEG datasets to ensure data quality and consistency for FM research"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2410.08224v1",
       "arxiv_id_base": "2410.08224",
       "authors": [
@@ -495,17 +603,145 @@
           "Demonstrates generalizability across multiple classification tasks after pretraining"
         ]
       }
+    },
+    {
+      "arxiv_id": "2409.19407v1",
+      "arxiv_id_base": "2409.19407",
+      "authors": [
+        "Zijian Dong",
+        "Ruilin Li",
+        "Yilei Wu",
+        "Thuan Tinh Nguyen",
+        "Joanna Su Xian Chong",
+        "Fang Ji",
+        "Nathanael Ren Jie Tong",
+        "Christopher Li Hsian Chen",
+        "Juan Helen Zhou"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.AI",
+        "cs.CV"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2409.19407v1",
+        "pdf": "https://arxiv.org/pdf/2409.19407v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2024-09-28",
+      "summary": {
+        "arxiv_id_base": "2409.19407",
+        "categories": [
+          "q-bio.NC",
+          "cs.AI",
+          "cs.CV"
+        ],
+        "data_scale": {
+          "channels": 450.0,
+          "datasets": [
+            "UK Biobank",
+            "HCP-Aging",
+            "ADNI",
+            "MACC"
+          ],
+          "eeg_hours": null,
+          "subjects": 40162.0
+        },
+        "detailed_summary": "Brain-JEPA proposes a Joint-Embedding Predictive Architecture (JEPA) for fMRI, shifting from raw signal reconstruction to predicting abstract representations in latent space. It introduces Brain Gradient Positioning for functional ROI encoding and Spatiotemporal Masking to handle the unique sparsity and heterogeneity of BOLD signals. The model was pretrained on the UK Biobank dataset and demonstrated state-of-the-art performance in demographic, trait, and disease prediction across diverse cohorts.",
+        "evaluation": {
+          "benchmarks": [
+            "UK Biobank",
+            "HCP-Aging",
+            "ADNI",
+            "MACC"
+          ],
+          "headline_results": [
+            "SOTA performance in age and sex prediction",
+            "Superior generalizability across ethnic groups in MACC dataset",
+            "High accuracy in NC vs MCI classification"
+          ],
+          "tasks": [
+            "Demographic prediction",
+            "Disease diagnosis",
+            "Trait prediction"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: Brain-JEPA utilizes a Joint-Embedding Predictive Architecture to learn latent brain dynamics without the noise sensitivity of generative reconstruction.",
+          "Introduces Brain Gradient Positioning for functional ROI encoding and Spatiotemporal Masking to capture complex brain activity patterns.",
+          "Achieves state-of-the-art results in demographic and disease prediction, showing strong generalizability across different ethnic groups."
+        ],
+        "limitations": [
+          "Dependent on fixed brain parcellations (Schaefer-400 and Tian-Scale III).",
+          "Temporal downsampling to 2s TR may discard high-frequency information.",
+          "Primarily trained on resting-state fMRI, limiting applicability to task-based fMRI.",
+          "Performance on very small datasets may still be limited compared to larger cohorts."
+        ],
+        "method": {
+          "architecture": "ViT-based observation encoder, target encoder, and predictor",
+          "finetuning": "Linear probing and end-to-end finetuning for downstream tasks",
+          "objective": "Joint-Embedding Predictive Architecture (JEPA) predicting latent representations of target blocks",
+          "pretraining": "Self-supervised pretraining on UK Biobank fMRI data"
+        },
+        "notes": "{\"chars\": 87164, \"error\": null, \"pages\": 26, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8067;max_tokens=8000",
+        "one_liner": "A non-generative fMRI foundation model using JEPA that predicts latent representations of brain activity to improve noise robustness and generalizability.",
+        "open_source": {
+          "code_url": "https://github.com/Eric-LRL/Brain-JEPA",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2024-09-28",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "Brain-JEPA: Brain Dynamics Foundation Model with Gradient Positioning and Spatiotemporal Masking",
+        "unique_contribution": "Introduces a non-generative JEPA-based framework for fMRI with a functional coordinate system (Brain Gradient Positioning) and tailored spatiotemporal masking.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Brain-JEPA: Brain Dynamics Foundation Model with Gradient Positioning and Spatiotemporal Masking",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Explicitly introduces 'Brain-JEPA', described as a 'brain dynamics foundation model'",
+          "Uses fMRI data as the primary recording modality",
+          "Demonstrates foundation model characteristics including fine-tuning for multiple downstream tasks and off-the-shelf linear probing",
+          "Claims superior generalizability across different ethnic groups and sets a paradigm for downstream adaptation"
+        ]
+      }
     }
   ],
   "stats": {
-    "accepted": 4,
+    "accepted": 6,
     "candidates": 72,
-    "summarized": 4
+    "summarized": 6
   },
   "top_picks": [
     "2410.08224",
+    "2410.07196",
+    "2409.19407",
     "2409.12454",
-    "2409.19130",
-    "2409.07480"
+    "2409.19130"
   ]
 }

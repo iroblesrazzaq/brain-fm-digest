@@ -171,8 +171,83 @@
         "spikes"
       ],
       "published_date": "2024-12-10",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2412.07264",
+        "categories": [
+          "q-bio.NC",
+          "cs.CV",
+          "eess.IV",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Allen Brain Institute"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "QuantFormer is proposed for forecasting neural activity from two-photon calcium imaging data by converting continuous signals into discrete quantized codes. Unlike traditional regression approaches, it treats forecasting as a classification problem and employs neuron-specific tokens to scale across arbitrary neuronal populations. The model is pretrained using self-supervised masked autoencoding on the Allen dataset and demonstrates superior performance in capturing temporal dynamics and visual-response classification.",
+        "evaluation": {
+          "benchmarks": [
+            "Allen Brain Institute dataset"
+          ],
+          "headline_results": [
+            "Outperforms baseline methods in capturing temporal dynamics and visual-response classification"
+          ],
+          "tasks": [
+            "Visual-response classification",
+            "Neural activity forecasting"
+          ]
+        },
+        "key_points": [
+          "New spikes foundation model: QuantFormer forecasts neural activity from two-photon calcium imaging data using a transformer architecture.",
+          "Employs vector quantization to transform the forecasting task into a classification problem, improving the modeling of sparse neural activations.",
+          "Utilizes neuron-specific tokens to enable scalability across diverse neuronal populations and achieves state-of-the-art results on the Allen dataset."
+        ],
+        "limitations": [
+          "Evaluation is limited to mouse visual cortex data.",
+          "Relies on the availability of high-quality fluorescence traces from the Allen dataset.",
+          "Performance on non-visual cortex regions is not yet demonstrated."
+        ],
+        "method": {
+          "architecture": "Transformer with neuron-specific tokens",
+          "finetuning": "Finetuned for visual-response classification and forecasting",
+          "objective": "Masked autoencoding with vector quantization",
+          "pretraining": "Self-supervised pretraining on Allen dataset"
+        },
+        "notes": "{\"chars\": 100603, \"error\": null, \"pages\": 29, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8157;max_tokens=8000",
+        "one_liner": "A transformer-based model that reframes neural activity forecasting as a classification task via vector quantization to better capture sparse activation patterns in mouse visual cortex calcium imaging.",
+        "open_source": {
+          "code_url": "available online",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2024-12-10",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction",
+            "discrete-code-prediction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "discrete-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "QuantFormer: Learning to Quantize for Neural Activity Forecasting in Mouse Visual Cortex",
+        "unique_contribution": "Reframes neural activity forecasting as a classification problem through vector quantization to effectively learn sparse activation patterns.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "QuantFormer: Learning to Quantize for Neural Activity Forecasting in Mouse Visual Cortex",
       "triage": {
         "confidence": 0.9,
@@ -442,7 +517,7 @@
       ],
       "published_date": "2024-12-23",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "Signal Transformation for Effective Multi-Channel Signal Processing",
       "triage": {
         "confidence": 0.9,
@@ -566,12 +641,13 @@
   "stats": {
     "accepted": 6,
     "candidates": 66,
-    "summarized": 4
+    "summarized": 5
   },
   "top_picks": [
     "2412.09758",
     "2412.07236",
     "2501.00504",
-    "2412.11695"
+    "2412.11695",
+    "2412.07264"
   ]
 }

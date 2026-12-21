@@ -1,5 +1,5 @@
 {
-  "featured_paper": null,
+  "featured_paper": "2401.10278",
   "month": "2024-01",
   "sections": [
     {
@@ -16,8 +16,8 @@
     }
   ],
   "stats": {
-    "accepted": 2,
-    "candidates": 12,
+    "accepted": 3,
+    "candidates": 42,
     "summarized": 2
   },
   "top_picks": [

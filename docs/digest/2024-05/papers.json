@@ -3,6 +3,326 @@
   "month": "2024-05",
   "papers": [
     {
+      "arxiv_id": "2405.06178v1",
+      "arxiv_id_base": "2405.06178",
+      "authors": [
+        "Yuqi Fang",
+        "Junhao Zhang",
+        "Linmin Wang",
+        "Qianqian Wang",
+        "Mingxia Liu"
+      ],
+      "categories": [
+        "eess.IV",
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2405.06178v1",
+        "pdf": "https://arxiv.org/pdf/2405.06178v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2024-05-10",
+      "summary": {
+        "arxiv_id_base": "2405.06178",
+        "categories": [
+          "eess.IV",
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": 3800.0
+        },
+        "detailed_summary": "The paper proposes ACTION, a cross-platform toolbox designed to streamline fMRI analysis by integrating data augmentation and deep learning representations. Unlike previous toolboxes that rely on human-engineered features, ACTION supports various deep learning architectures and provides models pretrained on over 3,800 unlabeled resting-state fMRI scans. The toolbox also incorporates federated learning strategies to facilitate multi-site studies and allows for custom algorithm implementation via scripting.",
+        "evaluation": {
+          "benchmarks": [],
+          "headline_results": [
+            "Demonstrated effectiveness and user-friendliness on real fMRI data."
+          ],
+          "tasks": [
+            "fMRI analysis",
+            "Brain network analysis"
+          ]
+        },
+        "key_points": [
+          "New fMRI analysis toolbox: ACTION provides a comprehensive pipeline for BOLD signal augmentation, brain network construction, and AI model development.",
+          "Pretrained DL models: Includes ten deep learning architectures pretrained on 3,800+ unlabeled resting-state fMRI scans to improve downstream task performance.",
+          "Federated learning support: Integrates multiple federated learning strategies to enable secure multi-site fMRI research."
+        ],
+        "limitations": [
+          "The provided text does not detail specific performance gains over existing SOTA models.",
+          "The effectiveness of the pretrained models is dependent on the diversity and quality of the 3,800+ auxiliary scans used."
+        ],
+        "method": {
+          "architecture": "Python-based toolbox integrating BOLD/graph augmentation and various DL models including Transformer and GCN.",
+          "finetuning": "Supports fine-tuning on specific fMRI analysis tasks.",
+          "objective": "Pretraining on unlabeled resting-state fMRI scans for downstream task improvement.",
+          "pretraining": "Pretrained on 3,800+ unlabeled resting-state fMRI scans."
+        },
+        "notes": "{\"chars\": 80021, \"error\": null, \"pages\": 14, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8257;max_tokens=8000",
+        "one_liner": "An open-source Python toolbox for fMRI analysis featuring data augmentation, brain network construction, and pretrained deep learning models.",
+        "open_source": {
+          "code_url": "unknown",
+          "license": "unknown",
+          "weights_url": "unknown"
+        },
+        "paper_type": "method",
+        "published_date": "2024-05-10",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "ACTION: Augmentation and Computation Toolbox for Brain Network Analysis with Functional MRI",
+        "unique_contribution": "An open-source fMRI analysis toolbox that integrates BOLD and graph-based data augmentation with deep learning models pretrained on a large-scale unlabeled dataset.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "ACTION: Augmentation and Computation Toolbox for Brain Network Analysis with Functional MRI",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Provides a toolbox specifically for fMRI analysis and deep learning representations",
+          "Explicitly supports model pretraining using a large-scale auxiliary unlabeled dataset of 3,800+ resting-state fMRI scans",
+          "Designed to enhance performance for downstream tasks via pretraining, aligning with FM ecosystem goals"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2405.19345v1",
+      "arxiv_id_base": "2405.19345",
+      "authors": [
+        "Pierre Guetschel",
+        "Sara Ahmadi",
+        "Michael Tangermann"
+      ],
+      "categories": [
+        "eess.SP",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2405.19345v1",
+        "pdf": "https://arxiv.org/pdf/2405.19345v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2024-05-17",
+      "summary": {
+        "arxiv_id_base": "2405.19345",
+        "categories": [
+          "eess.SP",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper synthesizes findings from 81 articles to analyze the state of deep representation learning in BCI, identifying a prevalence of autoencoders and a nascent use of self-supervised learning. It categorizes motivations for using embeddings—such as transfer learning and noise robustness—and evaluates various introspection methods like UMAP and linear probing. The authors conclude that the field lacks standard foundation models and recommend the creation of specialized benchmarks and large-scale datasets to accelerate progress.",
+        "evaluation": {
+          "benchmarks": [
+            "Various BCI datasets analyzed across 81 papers"
+          ],
+          "headline_results": [
+            "Predominance of autoencoders (31 articles)",
+            "Emergence of SSL (13 articles)"
+          ],
+          "tasks": [
+            "Representation introspection",
+            "Downstream task performance"
+          ]
+        },
+        "key_points": [
+          "Survey paper: reviews 81 articles on deep representation learning for BCI, highlighting the dominance of autoencoders and the emergence of SSL.",
+          "Identifies a critical gap in the lack of widely adopted EEG foundation models and standardized evaluation benchmarks.",
+          "Recommends a transition toward SSL-based pre-training on large-scale datasets to reduce calibration times and improve cross-subject transfer."
+        ],
+        "limitations": [
+          "Not a systematic review, so percentages may not reflect the absolute distribution of research.",
+          "Lack of standardized benchmarks makes comparison between the reviewed studies difficult.",
+          "Many reviewed studies treat embeddings as side products rather than explicit objectives.",
+          "Limited introspection of learned representations in the majority of existing BCI literature."
+        ],
+        "method": {
+          "architecture": "Autoencoders, Transformers, GANs",
+          "finetuning": "Downstream BCI tasks",
+          "objective": "Masked reconstruction, Contrastive learning, Triplet loss",
+          "pretraining": "Self-supervised learning (SSL)"
+        },
+        "notes": "{\"chars\": 112496, \"error\": null, \"pages\": 25, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=30350",
+        "one_liner": "A comprehensive review of deep representation learning and self-supervised learning techniques for EEG-based BCIs, advocating for the development of standardized foundation models.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "survey",
+        "published_date": "2024-05-17",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction",
+            "contrastive"
+          ],
+          "paper_type": [
+            "survey"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Review of Deep Representation Learning Techniques for Brain-Computer Interfaces and Recommendations",
+        "unique_contribution": "Provides a systematic analysis of deep representation learning in BCI and proposes a roadmap for developing EEG foundation models through SSL and standardized benchmarking.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Review of Deep Representation Learning Techniques for Brain-Computer Interfaces and Recommendations",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Review paper focusing on deep representation learning for EEG signals",
+          "Explicitly discusses the current state and lack of standard foundation models in BCI",
+          "Provides recommendations and a roadmap for developing EEG foundation models using SSL and benchmarks"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2407.00033v1",
+      "arxiv_id_base": "2407.00033",
+      "authors": [
+        "Youzhi Qu",
+        "Junfeng Xia",
+        "Xinyao Jian",
+        "Wendu Li",
+        "Kaining Peng",
+        "Zhichao Liang",
+        "Haiyan Wu",
+        "Quanying Liu"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2407.00033v1",
+        "pdf": "https://arxiv.org/pdf/2407.00033v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2024-05-24",
+      "summary": {
+        "arxiv_id_base": "2407.00033",
+        "categories": [
+          "q-bio.NC",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": 360.0,
+          "datasets": [
+            "HCP S1200"
+          ],
+          "eeg_hours": null,
+          "subjects": 1000.0
+        },
+        "detailed_summary": "The paper proposes a Masked Autoencoder (MAE) model to reconstruct fMRI data by randomly masking temporal and spatial dimensions. Unlike typical classification-based neural decoding, this approach uses a reconstruction pre-training task to learn latent brain representations. By applying a transfer learning framework—freezing the encoder and tuning the decoder across different tasks—the authors derive a 'cognitive taskonomy' that quantifies the relationships and similarities between 23 cognitive subtasks.",
+        "evaluation": {
+          "benchmarks": [
+            "HCP S1200 dataset"
+          ],
+          "headline_results": [
+            "Pearson correlation > 0.5 for most tasks even at 60% mask ratio",
+            "Identification of task clusters (e.g., motor tasks, emotion/social/gambling tasks)"
+          ],
+          "tasks": [
+            "fMRI signal reconstruction",
+            "Cognitive task similarity analysis"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: A transformer-based Masked Autoencoder (MAE) that learns generalized brain features through spatial-temporal signal reconstruction.",
+          "Quantifies cognitive taskonomy: Uses transfer learning between source and target tasks to reveal hierarchical relationships and similarities among 23 cognitive subtasks.",
+          "Demonstrates robust reconstruction: Achieves Pearson correlations above 0.5 across most tasks, identifying that language and motor tasks are easier to reconstruct than working memory tasks."
+        ],
+        "limitations": [
+          "Reconstruction performance is suboptimal for certain brain networks, specifically the limbic (LIM) network.",
+          "Reconstruction difficulty is higher for complex cognitive tasks like working memory.",
+          "Temporal reconstruction performance declines as the prediction interval increases."
+        ],
+        "method": {
+          "architecture": "Transformer-based Masked Autoencoder (MAE) with an encoder-decoder architecture.",
+          "finetuning": "Transfer learning by freezing the encoder and fine-tuning the decoder on 1% of target task data.",
+          "objective": "Masked reconstruction of fMRI signals by randomly masking temporal and spatial dimensions.",
+          "pretraining": "Pre-trained on a large-scale fMRI dataset to learn generalized brain representations."
+        },
+        "notes": "{\"chars\": 38723, \"error\": null, \"pages\": 16, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8037;max_tokens=8000",
+        "one_liner": "A masked autoencoder (MAE) framework for fMRI signal reconstruction used to quantify similarities between cognitive tasks via transfer learning.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2024-05-24",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "Uncovering cognitive taskonomy through transfer learning in masked autoencoder-based fMRI reconstruction",
+        "unique_contribution": "Introduces a transfer learning framework based on MAE-driven fMRI reconstruction to quantify the similarity between various cognitive tasks.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Uncovering cognitive taskonomy through transfer learning in masked autoencoder-based fMRI reconstruction",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Uses a masked autoencoder (MAE) for fMRI data reconstruction as a pre-training task to learn generalized features",
+          "Employs a transfer learning framework to analyze task similarity (taskonomy) across different cognitive tasks",
+          "Focuses on learning latent representations for robust cross-subject reconstruction and downstream decoding guidance"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2405.17766v1",
       "arxiv_id_base": "2405.17766",
       "authors": [
@@ -27,8 +347,79 @@
         "eeg"
       ],
       "published_date": "2024-05-28",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2405.17766",
+        "categories": [
+          "cs.LG",
+          "cs.AI",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Stanford sleep clinic PSG dataset"
+          ],
+          "eeg_hours": 100000.0,
+          "subjects": 14000.0
+        },
+        "detailed_summary": "The paper introduces SleepFM, a foundation model designed to learn joint representations of brain activity signals (including EEG, EOG, and EMG), ECG, and respiratory signals from a large-scale polysomnography (PSG) dataset. The authors propose a novel leave-one-out contrastive learning strategy that outperforms standard pairwise contrastive learning by aligning multiple modalities. The resulting embeddings are used for downstream tasks such as sleep stage classification and sleep disordered breathing detection, where SleepFM significantly outperforms end-to-end supervised CNN baselines.",
+        "evaluation": {
+          "benchmarks": [
+            "Macro AUROC",
+            "Macro AUPRC",
+            "Top-1 retrieval accuracy"
+          ],
+          "headline_results": [
+            "Sleep stage classification: 0.88 macro AUROC vs 0.72 for CNN",
+            "SDB detection: 0.85 AUROC vs 0.69 for CNN",
+            "Cross-modal retrieval: 48% top-1 average accuracy"
+          ],
+          "tasks": [
+            "Sleep stage classification",
+            "Sleep disordered breathing (SDB) detection",
+            "Cross-modal retrieval"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: SleepFM leverages multi-modal PSG data to learn generalizable representations across brain activity, ECG, and respiratory signals.",
+          "Introduces a leave-one-out contrastive learning objective that improves representation quality over standard pairwise alignment.",
+          "Demonstrates superior performance in sleep stage classification (0.88 macro AUROC) and SDB detection (0.85 AUROC) compared to supervised CNNs."
+        ],
+        "limitations": [
+          "Data is sourced from a single institution (Stanford sleep clinic), which may limit generalizability.",
+          "The specific architecture of the encoder backbones is not detailed in the provided text."
+        ],
+        "method": {
+          "architecture": "Multi-modal encoders with a logistic regression head for downstream tasks",
+          "finetuning": "Linear probing via logistic regression on learned embeddings",
+          "objective": "Leave-one-out contrastive learning",
+          "pretraining": "Contrastive alignment of brain activity, ECG, and respiratory signals"
+        },
+        "notes": "{\"chars\": 66075, \"error\": null, \"pages\": 19, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8149;max_tokens=8000",
+        "one_liner": "A multi-modal foundation model for sleep analysis trained on 100,000 hours of PSG data using a novel leave-one-out contrastive learning approach.",
+        "open_source": {
+          "code_url": "https://github.com/rthapa84/sleepfm-codebase",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2024-05-28",
+        "tags": {
+          "backbone": [],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "SleepFM: Multi-modal Representation Learning for Sleep Across Brain Activity, ECG and Respiratory Signals",
+        "unique_contribution": "Introduces a multi-modal sleep foundation model using a novel leave-one-out contrastive learning approach to align brain, cardiac, and respiratory signals.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "SleepFM: Multi-modal Representation Learning for Sleep Across Brain Activity, ECG and Respiratory Signals",
       "triage": {
         "confidence": 1.0,
@@ -178,8 +569,77 @@
         "ieeg"
       ],
       "published_date": "2024-05-28",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2405.18639",
+        "categories": [
+          "q-bio.NC",
+          "cs.CL",
+          "cs.LG",
+          "cs.SD",
+          "eess.AS"
+        ],
+        "data_scale": {
+          "channels": 256.0,
+          "datasets": [
+            "MOCHA-TIMIT",
+            "Picture Descriptions"
+          ],
+          "eeg_hours": 3.5,
+          "subjects": 4.0
+        },
+        "detailed_summary": "The paper proposes a self-supervised pretraining framework for ECoG by re-engineering the wav2vec architecture to learn latent representations from unlabeled neural recordings. Unlike typical supervised decoders that require large labeled datasets, this approach leverages 'out-of-distribution' unlabeled data to create a representation space that enhances downstream text decoding. Evaluation on four human participants shows that these representations consistently outperform raw ECoG data, reducing word error rates by up to 50% in some cases.",
+        "evaluation": {
+          "benchmarks": [
+            "MOCHA-TIMIT"
+          ],
+          "headline_results": [
+            "Word Error Rate (WER) reduced by over 50% in best cases compared to raw ECoG."
+          ],
+          "tasks": [
+            "Speech decoding (text reconstruction)"
+          ]
+        },
+        "key_points": [
+          "New iEEG foundation model: Adapts the wav2vec convolutional architecture and noise-contrastive loss to learn self-supervised representations from unlabeled ECoG data.",
+          "Significant performance gains: Reduces word error rates (WER) by over 50% in best cases compared to supervised learning on raw ECoG.",
+          "Cross-patient transfer: Shows that pretraining on one patient's data and fine-tuning on another can improve decoding for subjects with limited labeled data."
+        ],
+        "limitations": [
+          "Small subject pool (n=4).",
+          "Limited amount of pretraining data per subject.",
+          "Performance gains varied significantly across participants."
+        ],
+        "method": {
+          "architecture": "Deep convolutional neural network (wav2vec adaptation) with 3 encoder layers and 3 context layers.",
+          "finetuning": "Supervised encoder-decoder (GRU-based with cross-attention) mapping representations to text.",
+          "objective": "Noise-contrastive loss maximizing mutual information between context vectors and future latent states.",
+          "pretraining": "Self-supervised training on unlabeled out-of-distribution ECoG recordings."
+        },
+        "notes": "{\"chars\": 34657, \"error\": null, \"pages\": 11, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8192;max_tokens=8000",
+        "one_liner": "Adapts the wav2vec self-supervised architecture to ECoG data to improve speech decoding performance using unlabeled neural recordings.",
+        "open_source": {
+          "code_url": "https://github.com/b4yuan/ecog2vec",
+          "license": "MIT",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2024-05-28",
+        "tags": {
+          "backbone": [],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Improving Speech Decoding from ECoG with Self-Supervised Pretraining",
+        "unique_contribution": "Demonstrates that self-supervised pretraining of a convolutional wav2vec-style model on unlabeled ECoG data significantly reduces word error rates in speech decoding.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Improving Speech Decoding from ECoG with Self-Supervised Pretraining",
       "triage": {
         "confidence": 0.9,
@@ -332,8 +792,79 @@
         "fmri"
       ],
       "published_date": "2024-05-29",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2405.18812",
+        "categories": [
+          "cs.CV"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "MindSemantix proposes a multi-modal framework that integrates a pre-trained brain encoder with a frozen Large Language Model (OPT) via a Brain Q-Former. Unlike previous methods that used simple linear mappings for brain captioning, this approach employs a self-supervised pre-training phase for the brain encoder using a masked auto-encoder strategy on cross-subject fMRI data. The resulting model achieves state-of-the-art performance in brain captioning and can be coupled with Stable Diffusion for visual stimulus reconstruction.",
+        "evaluation": {
+          "benchmarks": [
+            "Low-level text metrics",
+            "High-level text metrics"
+          ],
+          "headline_results": [
+            "Substantial quantitative improvements over prior art in brain captioning."
+          ],
+          "tasks": [
+            "Brain captioning",
+            "Visual stimulus reconstruction"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: MindSemantix is an end-to-end brain-language model designed to decode visual experiences from fMRI into natural language captions.",
+          "Methodology: Utilizes a self-supervised pre-trained brain encoder and a Brain Q-Former to align neural representations with a frozen OPT language model.",
+          "Application: Demonstrates state-of-the-art captioning performance and enables visual stimulus reconstruction when integrated with Stable Diffusion."
+        ],
+        "limitations": [
+          "fMRI data suffers from sample scarcity.",
+          "Low signal-noise-ratio (SNR) in fMRI data makes multi-modal alignment challenging.",
+          "Dependence on a frozen LLM may limit the model's ability to learn brain-specific linguistic nuances."
+        ],
+        "method": {
+          "architecture": "ViT-based Brain Encoder, Brain-Text Transformer (Brain Q-Former), and a frozen OPT LLM.",
+          "finetuning": "End-to-end alignment of the brain encoder and LLM for natural language captioning.",
+          "objective": "Self-supervised masked reconstruction for pre-training; cross-entropy for captioning alignment.",
+          "pretraining": "Masked Auto-Encoder (MAE) strategy with a 75% mask ratio on cross-subject fMRI data."
+        },
+        "notes": "{\"chars\": 48284, \"error\": null, \"pages\": 13, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8230;max_tokens=8000",
+        "one_liner": "An end-to-end brain-language model that decodes fMRI activity into natural language captions of visual experiences.",
+        "open_source": {
+          "code_url": "https://github.com/ziqiren/MindSemantix",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2024-05-29",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction",
+            "autoregressive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "MindSemantix: Deciphering Brain Visual Experiences with a Brain-Language Model",
+        "unique_contribution": "The first end-to-end brain-language model for fMRI captioning that integrates an LLM directly into the brain activity comprehension process.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "MindSemantix: Deciphering Brain Visual Experiences with a Brain-Language Model",
       "triage": {
         "confidence": 0.9,
@@ -350,12 +881,15 @@
     }
   ],
   "stats": {
-    "accepted": 5,
+    "accepted": 8,
     "candidates": 73,
-    "summarized": 2
+    "summarized": 8
   },
   "top_picks": [
+    "2405.19345",
     "2405.18765",
+    "2405.17766",
+    "2407.00033",
     "2405.19373"
   ]
 }

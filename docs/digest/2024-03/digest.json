@@ -1,20 +1,22 @@
 {
-  "featured_paper": "2403.11772",
+  "featured_paper": null,
   "month": "2024-03",
   "sections": [
     {
       "paper_ids": [
-        "2403.11772"
+        "2403.06432",
+        "2403.11207"
       ],
       "title": "new_model"
     }
   ],
   "stats": {
-    "accepted": 1,
-    "candidates": 9,
-    "summarized": 1
+    "accepted": 3,
+    "candidates": 50,
+    "summarized": 2
   },
   "top_picks": [
-    "2403.11772"
+    "2403.11207",
+    "2403.06432"
   ]
 }

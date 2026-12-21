@@ -1,11 +1,308 @@
 {
   "featured_paper_id": null,
   "month": "2023-08",
-  "papers": [],
+  "papers": [
+    {
+      "arxiv_id": "2308.00454v1",
+      "arxiv_id_base": "2308.00454",
+      "authors": [
+        "Ruiqi Yang",
+        "Eric Modesitt"
+      ],
+      "categories": [
+        "cs.CV",
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2308.00454v1",
+        "pdf": "https://arxiv.org/pdf/2308.00454v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2023-08-01",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "ViT2EEG: Leveraging Hybrid Pretrained Vision Transformers for EEG Data",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "applies a pretrained Vision Transformer (FM) to EEG data",
+          "frames the work as leveraging pretrained priors for transfer to a different domain",
+          "compares the pretrained FM against a model trained from scratch on EEG"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2308.05474v3",
+      "arxiv_id_base": "2308.05474",
+      "authors": [
+        "Simon Dahan",
+        "Logan Z. J. Williams",
+        "Yourong Guo",
+        "Daniel Rueckert",
+        "Emma C. Robinson"
+      ],
+      "categories": [
+        "eess.IV",
+        "cs.CV"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2308.05474v3",
+        "pdf": "https://arxiv.org/pdf/2308.05474v3"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2023-08-10",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "Spatio-Temporal Encoding of Brain Dynamics with Surface Masked Autoencoders",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Proposes sMAE and vsMAE for multivariate and spatio-temporal pre-training of cortical signals",
+          "Uses Masked AutoEncoder (MAE) architecture to learn strong latent representations for broad transfer",
+          "Demonstrates transfer learning from large-scale datasets (UK Biobank) to low-data regimes",
+          "Evaluated on multiple downstream phenotyping tasks using HCP and dHCP data"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2308.11654v2",
+      "arxiv_id_base": "2308.11654",
+      "authors": [
+        "Bingxin Wang",
+        "Xiaowen Fu",
+        "Yuan Lan",
+        "Luchan Zhang",
+        "Wei Zheng",
+        "Yang Xiang"
+      ],
+      "categories": [
+        "eess.SP",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2308.11654v2",
+        "pdf": "https://arxiv.org/pdf/2308.11654v2"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2023-08-20",
+      "summary": {
+        "arxiv_id_base": "2308.11654",
+        "categories": [
+          "eess.SP",
+          "cs.AI",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Epileptic Seizure Recognition",
+            "Sleep-EDF",
+            "UCI HAR"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes AdaCT, a framework designed to overcome the scarcity of public EEG data by adapting pre-trained large transformers from other modalities. AdaCT-I transforms multi-channel or lengthy single-channel EEG into spatio-temporal 2D pseudo-images for fine-tuning pre-trained Vision Transformers, while AdaCT-T converts short single-channel signals into text for language transformers. The approach is evaluated on benchmark datasets including Epileptic Seizure Recognition, Sleep-EDF, and UCI HAR, demonstrating superiority over baseline EEG decoding methods.",
+        "evaluation": {
+          "benchmarks": [
+            "Epileptic Seizure Recognition",
+            "Sleep-EDF",
+            "UCI HAR"
+          ],
+          "headline_results": [
+            "Outperforms baseline EEG prediction methods across multiple benchmarks."
+          ],
+          "tasks": [
+            "Seizure detection",
+            "Sleep stage classification",
+            "Human activity recognition"
+          ]
+        },
+        "key_points": [
+          "New EEG method: AdaCT provides a transfer learning framework that converts EEG signals into pseudo-images or text to utilize pre-trained large transformers.",
+          "Employs two conversion paths: AdaCT-I for spatio-temporal 2D image conversion for ViTs and AdaCT-T for text conversion for language models.",
+          "Achieves state-of-the-art or competitive results on benchmark datasets such as Sleep-EDF and Epileptic Seizure Recognition."
+        ],
+        "limitations": [
+          "Dependence on the quality of the pseudo-image/text conversion process.",
+          "Potential information loss during the conversion of raw EEG to 2D images or text.",
+          "Computational cost of fine-tuning large transformers."
+        ],
+        "method": {
+          "architecture": "AdaCT (Adapters for Converting Time series data into images or text) utilizing pre-trained ViT, GPT, or BERT backbones.",
+          "finetuning": "Fine-tuning of the pre-trained transformer with a classification head after signal conversion.",
+          "objective": "Downstream classification via fine-tuning.",
+          "pretraining": "Leverages existing pre-trained weights from vision and language models."
+        },
+        "notes": "{\"chars\": 49802, \"error\": null, \"pages\": 15, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8013;max_tokens=8000",
+        "one_liner": "A plug-and-play adapter framework (AdaCT) that converts EEG time series into pseudo-images or text to leverage pre-trained vision and language transformers.",
+        "open_source": {
+          "code_url": "https://github.com/wangbxj1234/AdaCE",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2023-08-20",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Large Transformers are Better EEG Learners",
+        "unique_contribution": "Introduces a parameter-free adapter mechanism to map EEG time series into image or text formats, enabling the direct application of pre-trained vision and language foundation models to brain recordings.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Large Transformers are Better EEG Learners",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "proposes a framework for applying pre-trained vision and language foundation models to EEG data",
+          "uses adapters (AdaCT) to enable transfer learning from large-scale FMs to brain recordings",
+          "evaluates the approach on diverse EEG benchmark datasets"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2308.12495v1",
+      "arxiv_id_base": "2308.12495",
+      "authors": [
+        "Yuqi Fang",
+        "Jinjian Wu",
+        "Qianqian Wang",
+        "Shijun Qiu",
+        "Andrea Bozoki",
+        "Huaicheng Yan",
+        "Mingxia Liu"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2308.12495v1",
+        "pdf": "https://arxiv.org/pdf/2308.12495v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2023-08-24",
+      "summary": {
+        "arxiv_id_base": "2308.12495",
+        "categories": [
+          "cs.CV",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "ABIDE",
+            "REST-meta-MDD",
+            "ADHD-200"
+          ],
+          "eeg_hours": null,
+          "subjects": 5397.0
+        },
+        "detailed_summary": "The paper proposes a Source-Free Collaborative Domain Adaptation (SCDA) framework to mitigate cross-site heterogeneity in rs-fMRI without requiring access to source data. It introduces a Multi-Perspective Feature Enrichment (MFE) method that uses multiple collaborative branches to capture target data features from various views, constrained by a mutual-consistency loss. The framework is initialized with a general feature encoder pretrained unsupervisedly on 3,806 rs-fMRI scans from three large-scale databases.",
+        "evaluation": {
+          "benchmarks": [
+            "three public datasets",
+            "one private dataset"
+          ],
+          "headline_results": [
+            "Improved performance in cross-site fMRI analysis without source data access"
+          ],
+          "tasks": [
+            "cross-scanner prediction",
+            "cross-study prediction"
+          ]
+        },
+        "key_points": [
+          "New fMRI method: A source-free collaborative domain adaptation (SCDA) framework for neurological disorder diagnosis that removes the need for source data.",
+          "Multi-perspective feature enrichment: Uses collaborative branches (e.g., window warping, slicing) and a mutual-consistency constraint to learn robust target representations.",
+          "Large-scale pretraining: Employs an unsupervised pretraining strategy on 3,806 unlabeled fMRIs to initialize a general feature encoder."
+        ],
+        "limitations": [
+          "Reliance on the quality of the initial pretrained source model.",
+          "Potential sensitivity to the choice of perspectives (warping, slicing) in MFE.",
+          "Evaluation is limited to specific neurological disorder prediction tasks."
+        ],
+        "method": {
+          "architecture": "Multi-Perspective Feature Enrichment (MFE) with collaborative branches (data-feeding, spatiotemporal encoder, class predictor)",
+          "finetuning": "Source-free adaptation using a pretrained source model and unlabeled target data",
+          "objective": "Mutual-consistency constraint for latent features",
+          "pretraining": "Unsupervised pretraining on 3,806 unlabeled fMRIs"
+        },
+        "notes": "{\"chars\": 78173, \"error\": null, \"pages\": 12, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8198;max_tokens=8000",
+        "one_liner": "A source-free collaborative domain adaptation framework for rs-fMRI analysis that uses multi-perspective feature enrichment and unsupervised pretraining to handle cross-site heterogeneity.",
+        "open_source": {
+          "code_url": null,
+          "license": "unknown",
+          "weights_url": "Pretrained model released"
+        },
+        "paper_type": "method",
+        "published_date": "2023-08-24",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Source-Free Collaborative Domain Adaptation via Multi-Perspective Feature Enrichment for Functional MRI Analysis",
+        "unique_contribution": "Introduces a source-free domain adaptation framework for fMRI that leverages multi-perspective feature enrichment and unsupervised pretraining to eliminate the need for source data during adaptation.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Source-Free Collaborative Domain Adaptation via Multi-Perspective Feature Enrichment for Functional MRI Analysis",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Uses rs-fMRI as the primary data source",
+          "Implements an unsupervised pretraining strategy on 3,806 unlabeled fMRIs from three large-scale auxiliary databases to obtain a general feature encoder",
+          "The resulting pretrained model is released to the public for broad use across cross-scanner and cross-study tasks"
+        ]
+      }
+    }
+  ],
   "stats": {
-    "accepted": 0,
-    "candidates": 7,
-    "summarized": 0
+    "accepted": 4,
+    "candidates": 53,
+    "summarized": 2
   },
-  "top_picks": []
+  "top_picks": [
+    "2308.12495",
+    "2308.11654"
+  ]
 }

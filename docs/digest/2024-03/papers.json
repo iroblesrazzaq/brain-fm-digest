@@ -1,120 +1,284 @@
 {
-  "featured_paper_id": "2403.11772",
+  "featured_paper_id": null,
   "month": "2024-03",
   "papers": [
     {
-      "arxiv_id": "2403.11772v2",
-      "arxiv_id_base": "2403.11772",
+      "arxiv_id": "2403.01433v1",
+      "arxiv_id_base": "2403.01433",
       "authors": [
-        "Pierre Guetschel",
-        "Thomas Moreau",
-        "Michael Tangermann"
+        "Yanwu Yang",
+        "Chenfei Ye",
+        "Guinan Su",
+        "Ziyao Zhang",
+        "Zhikai Chang",
+        "Hairui Chen",
+        "Piu Chan",
+        "Yue Yu",
+        "Ting Ma"
+      ],
+      "categories": [
+        "cs.CE",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2403.01433v1",
+        "pdf": "https://arxiv.org/pdf/2403.01433v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2024-03-03",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "BrainMass: Advancing Brain Network Analysis for Diagnosis with Large-scale Self-Supervised Learning",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Explicitly proposes a 'brain network foundation model' (BrainMass) using large-scale self-supervised learning",
+          "Pretrained on a curated dataset of 70,781 samples from 30 datasets to ensure generalizability",
+          "Uses BOLD signals to generate pseudo-functional connectivity (pFC) as the primary data source",
+          "Demonstrates versatility across 15 different internal and external diagnosis tasks via few/zero-shot learning"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2403.06432v2",
+      "arxiv_id_base": "2403.06432",
+      "authors": [
+        "Jungwon Choi",
+        "Hyungi Lee",
+        "Byung-Hoon Kim",
+        "Juho Lee"
       ],
       "categories": [
         "cs.LG",
-        "cs.AI"
+        "q-bio.NC"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2403.11772v2",
-        "pdf": "https://arxiv.org/pdf/2403.11772v2"
+        "abs": "http://arxiv.org/abs/2403.06432v2",
+        "pdf": "https://arxiv.org/pdf/2403.06432v2"
       },
-      "published_date": "2024-03-18",
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2024-03-11",
       "summary": {
-        "arxiv_id_base": "2403.11772",
+        "arxiv_id_base": "2403.06432",
         "categories": [
           "cs.LG",
-          "cs.AI"
+          "q-bio.NC"
         ],
         "data_scale": {
-          "channels": 62.0,
+          "channels": null,
           "datasets": [
-            "lee2019 dataset"
+            "UK Biobank"
           ],
           "eeg_hours": null,
-          "subjects": 54.0
+          "subjects": 40913.0
         },
-        "detailed_summary": "This exploratory study introduces Signal-JEPA, a Joint Embedding Predictive Architecture tailored for EEG signal representation. The key innovation is a domain-specific spatial block masking strategy that masks EEG channels within a radius of a randomly chosen central channel, enabling dynamic spatial filtering. The framework includes three novel downstream architectures for BCI tasks (motor imagery, ERP, SSVEP) and is evaluated on a 54-subject dataset. Results show that longer pre-training examples (16s) significantly improve downstream performance, while spatial filtering in the fine-tuning stage proves critical for accurate classification. The approach achieves state-of-the-art results on two of three BCI paradigms tested.",
+        "detailed_summary": "The paper proposes the Spatio-Temporal Joint Embedding Masked Autoencoder (ST-JEMA), a framework designed to learn representations from dynamic functional connectivity (dFC) graphs in fMRI data. Unlike traditional masked autoencoders that reconstruct raw low-level features, ST-JEMA employs a JEPA-inspired architecture to reconstruct latent representations, capturing higher-level semantic patterns across spatial and temporal dimensions. The model was pretrained on the large-scale UK Biobank dataset and evaluated across eight benchmark datasets, demonstrating superior performance in phenotype prediction and psychiatric diagnosis, particularly in label-scarce scenarios.",
         "evaluation": {
           "benchmarks": [
-            "lee2019 dataset"
+            "UK Biobank",
+            "8 benchmark resting-state fMRI datasets"
           ],
           "headline_results": [
-            "97% AUC (state-of-the-art) for ERP",
-            "94% accuracy (state-of-the-art) for SSVEP",
-            "65% accuracy (below state-of-the-art) for MI"
+            "Outperformed previous SSL methods in label-scarce settings",
+            "Demonstrated robustness to temporal missing data"
           ],
           "tasks": [
-            "motor imagery",
-            "ERP",
-            "SSVEP"
+            "Phenotype prediction",
+            "Psychiatric diagnosis"
           ]
         },
         "key_points": [
-          "New EEG foundation model: Signal-JEPA introduces a novel spatial block masking strategy for EEG self-supervised learning",
-          "Achieves state-of-the-art performance on ERP and SSVEP BCI tasks, with spatial filtering proving critical for downstream accuracy",
-          "Longer pre-training examples (16s) significantly improve performance compared to shorter windows"
+          "New fMRI foundation model: ST-JEMA uses a JEPA-inspired joint-embedding masked autoencoder to learn spatio-temporal representations from dynamic functional connectivity.",
+          "Method novelty: Employs dual GNN encoders with EMA updates and an MLP-Mixer decoder to reconstruct latent node representations and adjacency matrices rather than raw input.",
+          "Evidence: Pretrained on 40,913 UK Biobank records and outperformed prior SSL methods across eight benchmark datasets for psychiatric diagnosis and phenotype prediction."
         ],
         "limitations": [
-          "Limited dataset size (54 subjects) may constrain contextual encoder performance",
-          "No clear trend observed between different mask radii on downstream performance",
-          "Underperforms on motor imagery task compared to state-of-the-art Riemannian geometry approaches",
-          "Evaluation focused on last 7 subjects rather than full dataset, potentially biasing results"
+          "Dependence on the quality of the ROI-based graph construction method.",
+          "Computational overhead of maintaining dual encoders during pretraining.",
+          "Evaluation is limited to resting-state fMRI datasets."
         ],
         "method": {
-          "architecture": "JEPA with CNN local encoder + transformer contextual encoder",
-          "finetuning": "three downstream architectures with full/new fine-tuning strategies",
-          "objective": "masked reconstruction with spatial block masking",
-          "pretraining": "self-supervised learning on 40 subjects with 1s/4s/16s examples"
+          "architecture": "GNN-based encoder with a JEPA-inspired joint-embedding architecture using dual encoders (context and target) and an MLP-Mixer decoder.",
+          "finetuning": "Linear probing and full fine-tuning on eight benchmark fMRI datasets for phenotype and psychiatric classification.",
+          "objective": "Masked reconstruction of latent node representations and adjacency matrices (edges) using a joint-embedding predictive architecture.",
+          "pretraining": "Self-supervised pretraining on the UK Biobank dataset using spatio-temporal block masking."
         },
-        "notes": "{\"chars\": 32925, \"error\": null, \"pages\": 6, \"tool\": \"pypdf\"};input_mode=fulltext;prompt_tokens=9622",
-        "one_liner": "Signal-JEPA introduces a novel spatial block masking strategy for EEG self-supervised learning, enabling effective cross-dataset transfer.",
+        "notes": "{\"chars\": 83288, \"error\": null, \"pages\": 24, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8173;max_tokens=8000",
+        "one_liner": "A self-supervised GNN framework for fMRI that learns high-level semantic representations of dynamic functional connectivity using a joint-embedding masked autoencoder.",
         "open_source": {
           "code_url": null,
           "license": null,
           "weights_url": null
         },
         "paper_type": "new_model",
-        "published_date": "2024-03-18",
+        "published_date": "2024-03-11",
         "tags": {
-          "backbone": [
-            "transformer"
-          ],
+          "backbone": [],
           "objective": [
             "masked-reconstruction"
           ],
           "paper_type": [
             "new-model"
           ],
-          "tokenization": [
-            "time-patch"
-          ],
+          "tokenization": [],
           "topology": [
-            "fixed-montage"
+            "topology-agnostic"
           ]
         },
-        "title": "S-JEPA: towards seamless cross-dataset transfer through dynamic spatial attention",
-        "unique_contribution": "Signal-JEPA introduces a novel spatial block masking strategy for EEG self-supervised learning, enabling effective cross-dataset transfer.",
+        "title": "Joint-Embedding Masked Autoencoder for Self-supervised Learning of Dynamic Functional Connectivity from the Human Brain",
+        "unique_contribution": "Introduces a joint-embedding reconstruction objective for dynamic brain graphs that shifts self-supervised learning from low-level feature reconstruction to high-level latent representation learning.",
         "used_fulltext": true
       },
       "summary_failed_reason": null,
-      "title": "S-JEPA: towards seamless cross-dataset transfer through dynamic spatial attention",
+      "title": "Joint-Embedding Masked Autoencoder for Self-supervised Learning of Dynamic Functional Connectivity from the Human Brain",
       "triage": {
-        "confidence": 0.85,
+        "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
         "reasons": [
-          "Proposes Signal-JEPA for representing EEG recordings using self-supervised learning.",
-          "Explicitly targets seamless cross-dataset transfer.",
-          "Evaluates the learned representations across three distinct BCI paradigms (motor imagery, ERP, and SSVEP)."
+          "Uses large-scale UK Biobank dataset for self-supervised pretraining",
+          "Learned representations are evaluated across eight benchmark fMRI datasets",
+          "Focuses on reusable representation learning to address label-scarce settings"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2403.11207v3",
+      "arxiv_id_base": "2403.11207",
+      "authors": [
+        "Paul S. Scotti",
+        "Mihir Tripathy",
+        "Cesar Kadir Torrico Villanueva",
+        "Reese Kneeland",
+        "Tong Chen",
+        "Ashutosh Narang",
+        "Charan Santhirasegaran",
+        "Jonathan Xu",
+        "Thomas Naselaris",
+        "Kenneth A. Norman",
+        "Tanishq Mathew Abraham"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2403.11207v3",
+        "pdf": "https://arxiv.org/pdf/2403.11207v3"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2024-03-17",
+      "summary": {
+        "arxiv_id_base": "2403.11207",
+        "categories": [
+          "cs.CV",
+          "cs.AI",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 15500.0,
+          "datasets": [
+            "Natural Scenes Dataset (NSD)"
+          ],
+          "eeg_hours": 280.0,
+          "subjects": 8.0
+        },
+        "detailed_summary": "MindEye2 introduces a functional alignment procedure that maps fMRI activity from multiple subjects into a shared latent space using subject-specific linear mappings followed by a shared non-linear MLP. This architecture allows the model to be pretrained across several subjects and then fine-tuned on a new subject with minimal data, significantly reducing the required scanning time. The pipeline integrates a diffusion prior and a fine-tuned Stable Diffusion XL (SDXL) unCLIP model to translate brain-derived CLIP embeddings into high-resolution images, achieving state-of-the-art results on the Natural Scenes Dataset.",
+        "evaluation": {
+          "benchmarks": [
+            "Natural Scenes Dataset (NSD)"
+          ],
+          "headline_results": [
+            "Outperformed Brain Diffuser in the 1-hour data regime.",
+            "Achieved state-of-the-art performance on full-dataset fMRI-to-image reconstruction."
+          ],
+          "tasks": [
+            "Image Retrieval",
+            "Image Reconstruction"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: MindEye2 uses a shared-subject latent space to reconstruct visual perception from brain activity.",
+          "Novel functional alignment: Employs subject-specific linear mappings to a shared space, enabling fine-tuning on a new subject with 40x less data than single-subject models.",
+          "SOTA performance: Achieves state-of-the-art image retrieval and reconstruction metrics on the Natural Scenes Dataset."
+        ],
+        "limitations": [
+          "Requires a large pretraining dataset (NSD) to establish the shared latent space.",
+          "Reconstructions can be 'confidently wrong' due to the naturalistic prior of the refinement step.",
+          "Still requires some subject-specific fine-tuning rather than being completely zero-shot."
+        ],
+        "method": {
+          "architecture": "Residual MLP backbone with subject-specific linear alignment to a shared latent space, mapping to OpenCLIP ViT-bigG/14 embeddings, and image generation via a fine-tuned SDXL unCLIP model.",
+          "finetuning": "Subject-specific fine-tuning of the linear mapping layer using as little as 1 hour of fMRI data.",
+          "objective": "Contrastive learning for retrieval and MSE for latent space alignment.",
+          "pretraining": "Pretrained across 7 subjects using the Natural Scenes Dataset to establish a shared functional latent space."
+        },
+        "notes": "{\"chars\": 97031, \"error\": null, \"pages\": 22, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8021;max_tokens=8000",
+        "one_liner": "A shared-subject fMRI-to-image reconstruction model that enables high-fidelity visual decoding with only one hour of subject-specific training data.",
+        "open_source": {
+          "code_url": "https://github.com/MindEye/MindEye2",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2024-03-17",
+        "tags": {
+          "backbone": [
+            "diffusion"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "MindEye2: Shared-Subject Models Enable fMRI-To-Image With 1 Hour of Data",
+        "unique_contribution": "Introduces a shared-subject functional alignment procedure that allows fMRI-to-image reconstruction to achieve high quality with only 1 hour of subject-specific data via multi-subject pretraining.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "MindEye2: Shared-Subject Models Enable fMRI-To-Image With 1 Hour of Data",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Pretrains a model across multiple subjects to create a shared-subject latent space",
+          "Focuses on out-of-subject generalization and fine-tuning on minimal data from new subjects",
+          "Uses fMRI as the primary brain-recording modality"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 1,
-    "candidates": 9,
-    "summarized": 1
+    "accepted": 3,
+    "candidates": 50,
+    "summarized": 2
   },
   "top_picks": [
-    "2403.11772"
+    "2403.11207",
+    "2403.06432"
   ]
 }

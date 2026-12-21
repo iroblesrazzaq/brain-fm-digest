@@ -28,7 +28,7 @@
       ],
       "published_date": "2024-06-05",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Population Transformer: Learning Population-level Representations of Neural Activity",
       "triage": {
         "confidence": 1.0,
@@ -65,8 +65,83 @@
         "eeg"
       ],
       "published_date": "2024-06-05",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2406.03115",
+        "categories": [
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 16.0,
+          "datasets": [
+            "BCI Competition IV dataset 2b",
+            "EEG Alpha waves dataset"
+          ],
+          "eeg_hours": null,
+          "subjects": 29.0
+        },
+        "detailed_summary": "The paper proposes the Generative EEG Transformer (GET), which employs an encoder-transformer-decoder architecture to generate continuous neural signals from a given context window. Unlike prior BCI generative models that focus on discrete data augmentation, GET applies an NLP-inspired context window approach to maintain temporal and contextual integrity in synthesized signals. The model was validated on motor imagery and alpha wave datasets, demonstrating the ability to faithfully replicate the power spectral density and frequency distributions of ground truth EEG data.",
+        "evaluation": {
+          "benchmarks": [
+            "Fourier spectrum analysis",
+            "Short Time Fourier Transform (STFT)",
+            "Power Spectral Density (PSD)"
+          ],
+          "headline_results": [
+            "Low MSE between PSD of generated and ground truth signals (e.g., 0.0009 for multivariate signals)."
+          ],
+          "tasks": [
+            "Signal synthesis",
+            "Spectral property replication"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: A generative transformer (GET) that synthesizes continuous neural signals based on input prompts.",
+          "Architecture utilizes a latent-space encoder and a multi-head self-attention transformer to capture long-term dependencies in EEG data.",
+          "Empirical results show high fidelity in reproducing the power spectral density (PSD) of both motor imagery and alpha wave signals."
+        ],
+        "limitations": [
+          "Loss of some information during projection to latent space to avoid memory overflow.",
+          "MSE loss function does not explicitly optimize for frequency amplitude.",
+          "Small subject pool (29) compared to large-scale foundation models.",
+          "Evaluation focused on spectral properties rather than downstream BCI task performance."
+        ],
+        "method": {
+          "architecture": "Encoder-Transformer-Decoder: Encoder projects windows to latent space, Transformer (7 layers, 8 heads) processes embeddings, Decoder maps back to signal space.",
+          "finetuning": "Not explicitly detailed as a separate stage; focused on generative pre-training.",
+          "objective": "Mean Squared Error (MSE) loss between generated and ground truth signals.",
+          "pretraining": "Pre-trained on MI-EEG and alpha-EEG datasets using a context-window prompt paradigm."
+        },
+        "notes": "{\"chars\": 50792, \"error\": null, \"pages\": 29, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8188;max_tokens=8000",
+        "one_liner": "A generative transformer model designed to produce continuous, context-aware EEG signals based on input prompts.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2024-06-05",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "autoregressive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "GET: A Generative EEG Transformer for Continuous Context-Based Neural Signals",
+        "unique_contribution": "Introduces a generative transformer pipeline that applies NLP-style context window pre-training to synthesize high-fidelity, continuous EEG signals.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "GET: A Generative EEG Transformer for Continuous Context-Based Neural Signals",
       "triage": {
         "confidence": 0.9,
@@ -207,8 +282,77 @@
         "fmri"
       ],
       "published_date": "2024-06-18",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2406.12179",
+        "categories": [
+          "cs.CV"
+        ],
+        "data_scale": {
+          "channels": 40000.0,
+          "datasets": [
+            "NSD"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes a Universal Brain-Encoder that predicts fMRI responses to images by computing cross-attention between learned voxel-specific embeddings and multi-level deep image features. Unlike previous fMRI-centric models that treat scans as single entities, this approach allows the model to be indifferent to the number of voxels, enabling joint training across different subjects and scanner strengths (e.g., 3T, 7T). The authors demonstrate that this 'crowd of brains' approach improves individual encoding, enables rapid transfer learning with few examples, and produces embeddings that align with known functional brain regions.",
+        "evaluation": {
+          "benchmarks": [
+            "NSD dataset"
+          ],
+          "headline_results": [
+            "Improved individual brain-encoding by combining data from a 'crowd of brains'.",
+            "Effective transfer learning across subjects and scanner strengths (3T to 7T) with few examples."
+          ],
+          "tasks": [
+            "Image-to-fMRI encoding",
+            "Transfer learning",
+            "Brain-to-brain transformation"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: A universal encoder that jointly trains on multiple subjects and datasets using a voxel-centric approach.",
+          "Method novelty: Uses learned voxel-embeddings and cross-attention with deep image features to capture subject-specific and voxel-specific functionality.",
+          "Evidence: Demonstrates improved brain-to-brain transformation and the ability to recover category-selective brain regions via learned embeddings."
+        ],
+        "limitations": [
+          "Reliance on high-quality image features (DINO) for encoding.",
+          "Potential challenges in scaling to extremely high-resolution fMRI data.",
+          "The need for initial training data to optimize voxel-embeddings for new subjects."
+        ],
+        "method": {
+          "architecture": "Voxel-centric architecture consisting of a DINO-adapted feature extraction block, learned voxel-embeddings, and a cross-attention block (spatial attention, MLP, functional attention).",
+          "finetuning": "Transfer learning via few-shot adaptation of voxel-embeddings for new subjects or datasets.",
+          "objective": "Predict the fMRI response of each brain-voxel on any input image.",
+          "pretraining": "Joint training across multiple subjects and datasets using a shared encoder and subject-specific voxel-embeddings."
+        },
+        "notes": "{\"chars\": 72601, \"error\": null, \"pages\": 28, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8057;max_tokens=8000",
+        "one_liner": "A universal fMRI encoder that leverages a voxel-centric architecture to jointly train on diverse subjects and datasets for improved brain-encoding and transfer learning.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2024-06-18",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "The Wisdom of a Crowd of Brains: A Universal Brain Encoder",
+        "unique_contribution": "Introduces a voxel-centric architecture that learns individual voxel-embeddings to enable joint training across diverse fMRI subjects, datasets, and machine resolutions.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "The Wisdom of a Crowd of Brains: A Universal Brain Encoder",
       "triage": {
         "confidence": 0.9,
@@ -245,8 +389,86 @@
         "fmri"
       ],
       "published_date": "2024-06-24",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2406.17086",
+        "categories": [
+          "q-bio.QM",
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "HCP-3T",
+            "HCP-7T",
+            "HCP-Aging",
+            "NSD"
+          ],
+          "eeg_hours": null,
+          "subjects": 1814.0
+        },
+        "detailed_summary": "BrainMAE proposes a masked autoencoder framework to learn representations directly from fMRI time-series data, bypassing the limitations of fixed or dynamic functional connectivity (FC) profiles. It introduces a region-aware graph attention mechanism based on learnable ROI embeddings to capture spatial relationships and a segment-wise ROI masking strategy for pre-training. The model's effectiveness is demonstrated through superior performance on behavior prediction tasks and the ability to recover biologically meaningful brain network structures.",
+        "evaluation": {
+          "benchmarks": [
+            "HCP",
+            "NSD"
+          ],
+          "headline_results": [
+            "Outperforms baselines in gender and cognitive trait prediction",
+            "Recovers Yeo-17 network structures in learned ROI embeddings"
+          ],
+          "tasks": [
+            "Behavior prediction",
+            "Signal reconstruction",
+            "Cortical hierarchy alignment"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: BrainMAE uses a transformer-based masked autoencoder to learn representations directly from ROI time-series data.",
+          "Method novelty: Employs learnable ROI embeddings and region-aware graph attention to capture functional specificity and inter-individual consistency.",
+          "Evidence: Outperforms baseline methods in four downstream behavior prediction tasks and recovers cortical hierarchy in learned embeddings."
+        ],
+        "limitations": [
+          "Relies on the definition of ROIs, which may overlook fine-grained voxel-level dynamics.",
+          "Fixed pre-training hyperparameters (epochs and sample length) may not be optimal for all datasets."
+        ],
+        "method": {
+          "architecture": "Transformer-based encoder-decoder with Transient State Encoders (TSEs) using region-aware graph attention.",
+          "finetuning": "Linear probing or fine-tuning on downstream behavior prediction tasks.",
+          "objective": "Segment-wise ROI masking with Mean Squared Error (MSE) reconstruction loss.",
+          "pretraining": "Pre-trained on large-scale fMRI datasets by masking 70% of ROIs within 15s temporal segments."
+        },
+        "notes": "{\"chars\": 82225, \"error\": null, \"pages\": 27, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8235;max_tokens=8000",
+        "one_liner": "A self-supervised fMRI representation learning framework using region-aware graph attention and masked autoencoding of ROI time-series.",
+        "open_source": {
+          "code_url": "https://anonymous.4open.science/r/fMRI-State-F014",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2024-06-24",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "BrainMAE: A Region-aware Self-supervised Learning Framework for Brain Signals",
+        "unique_contribution": "Introduces a region-aware graph attention mechanism combined with a segment-wise ROI masking pre-training task to learn noise-resilient fMRI representations.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "BrainMAE: A Region-aware Self-supervised Learning Framework for Brain Signals",
       "triage": {
         "confidence": 0.9,
@@ -260,14 +482,132 @@
           "Incorporates a region-aware graph attention mechanism to capture brain ROI relationships"
         ]
       }
+    },
+    {
+      "arxiv_id": "2406.19189v1",
+      "arxiv_id_base": "2406.19189",
+      "authors": [
+        "Luca Benfenati",
+        "Thorir Mar Ingolfsson",
+        "Andrea Cossettini",
+        "Daniele Jahier Pagliari",
+        "Alessio Burrello",
+        "Luca Benini"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2406.19189v1",
+        "pdf": "https://arxiv.org/pdf/2406.19189v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2024-06-27",
+      "summary": {
+        "arxiv_id_base": "2406.19189",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": 20.0,
+          "datasets": [
+            "Temple University Hospital EEG Corpus (TUEG)",
+            "CHB-MIT Scalp EEG Database"
+          ],
+          "eeg_hours": null,
+          "subjects": 10024.0
+        },
+        "detailed_summary": "The paper proposes BISeizuRe, which leverages the BENDR model pre-trained on the large TUEG corpus for seizure detection on the CHB-MIT dataset. It introduces a novel second supervised pre-training phase across subjects before performing subject-specific fine-tuning to improve generalization. The authors demonstrate that this approach, combined with a custom classification head and minPooling post-processing, achieves a record-low 0.23 FP/h, outperforming previous CNN and Transformer baselines.",
+        "evaluation": {
+          "benchmarks": [
+            "CHB-MIT Scalp EEG Database"
+          ],
+          "headline_results": [
+            "Achieved 0.23 FP/h and 72.58% sensitivity",
+            "Outperformed CNN-based SoA (0.58 FP/h) and Transformer-based SoA (1.08 FP/h)"
+          ],
+          "tasks": [
+            "Seizure detection"
+          ]
+        },
+        "key_points": [
+          "New EEG application model: Adapts the BENDR transformer architecture for seizure detection using a multi-stage training pipeline.",
+          "Method novelty: Implements a second supervised pre-training phase on the target dataset before subject-specific fine-tuning to enhance generalization.",
+          "Strong evidence: Achieves 0.23 FP/h on the CHB-MIT dataset, which is 2.5x lower than the best CNN-based state-of-the-art."
+        ],
+        "limitations": [
+          "Lower sensitivity (72.58%) compared to some state-of-the-art CNN models.",
+          "High computational cost of the Transformer architecture for real-time wearable deployment.",
+          "Reliance on a specific channel subset (20 channels) to match pre-training data.",
+          "Lack of artifact detection and removal algorithms in the current pipeline."
+        ],
+        "method": {
+          "architecture": "Convolutional stage followed by a Transformer Encoder and a 4-layer linear classification head.",
+          "finetuning": "Subject-specific fine-tuning using Leave-One-Out Cross-Validation (LOOCV).",
+          "objective": "Contrastive loss for self-supervised pre-training and Sensitivity-Specificity Weighted Cross-Entropy (SSWCE) for supervised phases.",
+          "pretraining": "Two-phase process consisting of self-supervised pre-training on TUEG and a second supervised pre-training on CHB-MIT."
+        },
+        "notes": "{\"chars\": 24127, \"error\": null, \"pages\": 4, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7591",
+        "one_liner": "A BERT-inspired EEG representation learning approach for seizure detection that significantly reduces false positives per hour.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "application",
+        "published_date": "2024-06-27",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive",
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "BISeizuRe: BERT-Inspired Seizure Data Representation to Improve Epilepsy Monitoring",
+        "unique_contribution": "Introduces a second supervised pre-training phase and extensive task-specific optimizations to a BERT-based EEG model to achieve state-of-the-art low false-positive rates in seizure detection.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "BISeizuRe: BERT-Inspired Seizure Data Representation to Improve Epilepsy Monitoring",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Pre-trained on the extensive Temple University Hospital EEG Corpus (TUEG) with over 10,000 subjects to extract common EEG patterns",
+          "Uses a BERT-inspired architecture (BENDR) for reusable representation learning",
+          "Demonstrates transfer from a large-scale pretraining corpus to a specific downstream task (CHB-MIT seizure detection)"
+        ]
+      }
     }
   ],
   "stats": {
-    "accepted": 5,
+    "accepted": 6,
     "candidates": 54,
-    "summarized": 1
+    "summarized": 5
   },
   "top_picks": [
-    "2406.04328"
+    "2406.04328",
+    "2406.19189",
+    "2406.17086",
+    "2406.12179",
+    "2406.03115"
   ]
 }

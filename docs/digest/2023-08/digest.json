@@ -1,11 +1,22 @@
 {
   "featured_paper": null,
   "month": "2023-08",
-  "sections": [],
+  "sections": [
+    {
+      "paper_ids": [
+        "2308.11654",
+        "2308.12495"
+      ],
+      "title": "method"
+    }
+  ],
   "stats": {
-    "accepted": 0,
-    "candidates": 7,
-    "summarized": 0
+    "accepted": 4,
+    "candidates": 53,
+    "summarized": 2
   },
-  "top_picks": []
+  "top_picks": [
+    "2308.12495",
+    "2308.11654"
+  ]
 }

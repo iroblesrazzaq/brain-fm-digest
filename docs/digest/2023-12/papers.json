@@ -1,11 +1,209 @@
 {
   "featured_paper_id": null,
   "month": "2023-12",
-  "papers": [],
+  "papers": [
+    {
+      "arxiv_id": "2401.05405v1",
+      "arxiv_id_base": "2401.05405",
+      "authors": [
+        "Federico Del Pup",
+        "Andrea Zanola",
+        "Louis Fabrice Tshimanga",
+        "Paolo Emilio Mazzon",
+        "Manfredo Atzori"
+      ],
+      "categories": [
+        "eess.SP",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2401.05405v1",
+        "pdf": "https://arxiv.org/pdf/2401.05405v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2023-12-20",
+      "summary": {
+        "arxiv_id_base": "2401.05405",
+        "categories": [
+          "eess.SP",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper introduces SelfEEG, a comprehensive Python library aimed at filling the gap in standardized frameworks for self-supervised learning (SSL) in electroencephalography. It provides a modular pipeline covering data loading with flexible splitting (session, subject, dataset), data augmentation, a variety of deep learning models, and SSL-specific loss functions. The library is designed for high customizability and is compatible with both CPUs and GPUs, extending its utility to other biomedical signals like EMG and ECG.",
+        "evaluation": {
+          "benchmarks": [],
+          "headline_results": [
+            "The library provides a standardized environment for SSL experiments but does not report a specific new benchmark result."
+          ],
+          "tasks": []
+        },
+        "key_points": [
+          "Method for EEG foundation model development: An open-source Python library (SelfEEG) that provides a standardized pipeline for self-supervised learning on EEG data.",
+          "Modular architecture: Includes specialized modules for data loading (with subject/session splits), augmentation, SSL losses, and model design built on PyTorch.",
+          "Broad applicability: Supports both CPU/GPU execution and is compatible with other biomedical signals such as ECG and EMG."
+        ],
+        "limitations": [
+          "Does not propose a new state-of-the-art SSL algorithm, but rather a framework to implement existing ones.",
+          "The paper does not provide extensive empirical benchmarks to demonstrate performance gains over manual implementations."
+        ],
+        "method": {
+          "architecture": "PyTorch-based modular library",
+          "finetuning": "Supports downstream task finetuning",
+          "objective": "General SSL framework support",
+          "pretraining": "Supports various SSL pretraining algorithms"
+        },
+        "notes": "{\"chars\": 8774, \"error\": null, \"pages\": 3, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=3703",
+        "one_liner": "An open-source PyTorch-based Python library designed to streamline the development and execution of self-supervised learning pipelines for EEG and other biomedical signals.",
+        "open_source": {
+          "code_url": "unknown",
+          "license": "CC BY 4.0",
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2023-12-20",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "SelfEEG: A Python library for Self-Supervised Learning in Electroencephalography",
+        "unique_contribution": "Provides a dedicated, modular open-source framework specifically for constructing and reproducing self-supervised learning pipelines for EEG data.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "SelfEEG: A Python library for Self-Supervised Learning in Electroencephalography",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "The library is explicitly designed for Self-Supervised Learning (SSL) on EEG data, which is the primary method for building brain FMs.",
+          "It provides a framework for data splits at session, subject, and dataset levels, facilitating the creation of reusable representations across different cohorts.",
+          "It is a tool for the FM ecosystem, specifically providing the infrastructure for pretraining and executing SSL pipelines for brain recordings."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2312.14204v1",
+      "arxiv_id_base": "2312.14204",
+      "authors": [
+        "Wenhui Cui",
+        "Haleh Akrami",
+        "Ganning Zhao",
+        "Anand A. Joshi",
+        "Richard M. Leahy"
+      ],
+      "categories": [
+        "eess.IV",
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2312.14204v1",
+        "pdf": "https://arxiv.org/pdf/2312.14204v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2023-12-21",
+      "summary": {
+        "arxiv_id_base": "2312.14204",
+        "categories": [
+          "eess.IV",
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper introduces MeTSK, a training strategy for fMRI foundation models that integrates meta-learning with contrastive self-supervised learning. It utilizes a bi-level optimization scheme to learn features from abundant healthy control data that generalize well to limited clinical datasets. The approach is validated through neurological disorder classification and zero-shot prediction of Post-Traumatic Epilepsy (PTE) in TBI patients.",
+        "evaluation": {
+          "benchmarks": [],
+          "headline_results": [
+            "Improved zero-shot prediction performance for PTE on unseen TBI datasets"
+          ],
+          "tasks": [
+            "Neurological disorder classification",
+            "Post-Traumatic Epilepsy (PTE) prediction"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: Employs a Spatio-Temporal Graph Convolutional Network (ST-GCN) trained with a hybrid meta-learning and self-supervised objective.",
+          "Novel training strategy: Uses bi-level optimization to bridge the gap between abundant healthy control data and scarce clinical datasets.",
+          "Clinical application: Demonstrates enhanced generalizability via zero-shot feature extraction for predicting Post-Traumatic Epilepsy (PTE) in TBI patients."
+        ],
+        "limitations": [
+          "Reliance on the availability of some clinical data for the meta-learning inner loop.",
+          "Potential sensitivity to the choice of brain parcellation and graph construction.",
+          "Evaluation performed on a limited number of downstream clinical tasks."
+        ],
+        "method": {
+          "architecture": "Spatio-Temporal Graph Convolutional Network (ST-GCN)",
+          "finetuning": "Zero-shot feature extraction followed by a simple classifier for downstream tasks",
+          "objective": "Contrastive self-supervised learning combined with meta-learning bi-level optimization",
+          "pretraining": "Pre-trained on healthy control and clinical data using a hybrid SSL and meta-learning objective"
+        },
+        "notes": "{\"chars\": 62286, \"error\": null, \"pages\": 15, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8170;max_tokens=8000",
+        "one_liner": "An fMRI foundation model using meta-learning and contrastive self-supervised learning to improve generalization from healthy controls to scarce clinical datasets for PTE prediction.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2023-12-21",
+        "tags": {
+          "backbone": [],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Meta Transfer of Self-Supervised Knowledge: Foundation Model in Action for Post-Traumatic Epilepsy Prediction",
+        "unique_contribution": "Integration of meta-learning with contrastive self-supervised learning to enable fMRI foundation models to generalize from healthy control features to scarce clinical pathology features.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Meta Transfer of Self-Supervised Knowledge: Foundation Model in Action for Post-Traumatic Epilepsy Prediction",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Uses fMRI as the primary brain-recording modality",
+          "Explicitly develops a foundation model using self-supervised learning and meta-learning for generalizability",
+          "Demonstrates transfer to downstream clinical tasks including zero-shot prediction of PTE"
+        ]
+      }
+    }
+  ],
   "stats": {
-    "accepted": 0,
-    "candidates": 4,
-    "summarized": 0
+    "accepted": 2,
+    "candidates": 51,
+    "summarized": 2
   },
-  "top_picks": []
+  "top_picks": [
+    "2401.05405",
+    "2312.14204"
+  ]
 }

@@ -1,7 +1,127 @@
 {
-  "featured_paper_id": null,
+  "featured_paper_id": "2402.17772",
   "month": "2024-02",
   "papers": [
+    {
+      "arxiv_id": "2402.10251v8",
+      "arxiv_id_base": "2402.10251",
+      "authors": [
+        "Zhizhang Yuan",
+        "Fanqi Shen",
+        "Meng Li",
+        "Yuguo Yu",
+        "Fei Wu",
+        "Chenhao Tan",
+        "Yang Yang"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.AI",
+        "cs.LG",
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2402.10251v8",
+        "pdf": "https://arxiv.org/pdf/2402.10251v8"
+      },
+      "modalities": [
+        "eeg",
+        "ieeg"
+      ],
+      "published_date": "2024-02-15",
+      "summary": {
+        "arxiv_id_base": "2402.10251",
+        "categories": [
+          "q-bio.NC",
+          "cs.AI",
+          "cs.LG",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": 40907.0,
+          "subjects": 15997.0
+        },
+        "detailed_summary": "The paper proposes BrainWave, a foundation model designed for both EEG and iEEG recordings to overcome individual variability and data scarcity in clinical settings. It introduces a novel embedding layer that adapts to different temporal resolutions and a channel-count-agnostic architecture to integrate diverse recording modalities. The model was pretrained on 13.79 TB of data and demonstrated state-of-the-art performance across 28 experiments, including zero-shot transfer and few-shot classification for various neurological disorders.",
+        "evaluation": {
+          "benchmarks": [
+            "Cross-subject",
+            "Cross-hospital",
+            "Cross-subtype"
+          ],
+          "headline_results": [
+            "Outperformed LaBraM, BrainBERT, and MOMENT on 28 experiments",
+            "Average relative improvement of 12.61% in AUROC and 16.44% in BACC"
+          ],
+          "tasks": [
+            "Disease diagnosis",
+            "Disease detection",
+            "Few-shot classification"
+          ]
+        },
+        "key_points": [
+          "New EEG and iEEG foundation model: BrainWave is pretrained on 40,907 hours of electrical brain recordings from approximately 16,000 individuals.",
+          "Method novelty: Uses a masked modeling strategy on time-frequency patches with an embedding layer adaptive to varying temporal resolutions and channel counts.",
+          "Strong evidence: Outperforms existing models (LaBraM, BrainBERT, MOMENT) across 28 clinical tasks, showing robust zero-shot and few-shot capabilities."
+        ],
+        "limitations": [
+          "High computational requirements for pretraining on 13.79 TB of data.",
+          "Evaluation is primarily focused on classification and detection tasks.",
+          "Performance may still be influenced by extreme individual variability in brain structure."
+        ],
+        "method": {
+          "architecture": "Transformer encoder with a lightweight decoder",
+          "finetuning": "Cross-subject, cross-hospital, and cross-subtype tasks; few-shot classification using prototypical networks",
+          "objective": "Masked modeling (reconstructing time-frequency representations/spectrograms of masked patches)",
+          "pretraining": "Self-supervised on 13.79 TB of EEG and iEEG data"
+        },
+        "notes": "{\"chars\": 76560, \"error\": null, \"pages\": 34, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8288;max_tokens=8000",
+        "one_liner": "A foundation model for both invasive (iEEG) and non-invasive (EEG) brain recordings pretrained on over 40,000 hours of data.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2024-02-15",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "BrainWave: A Brain Signal Foundation Model for Clinical Applications",
+        "unique_contribution": "The first foundation model to jointly pretrain on both invasive (iEEG) and non-invasive (EEG) neural recordings at a massive scale to learn generalizable representations.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "BrainWave: A Brain Signal Foundation Model for Clinical Applications",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg",
+          "ieeg"
+        ],
+        "reasons": [
+          "Explicitly presents 'BrainWave', described as a foundation model for invasive and non-invasive neural recordings",
+          "Pretrained on a massive scale (40,000 hours, 13.79 TB) from 16,000 individuals",
+          "Demonstrates zero-shot transfer learning and few-shot classification, indicating reusable generalizable representations"
+        ]
+      }
+    },
     {
       "arxiv_id": "2402.17772v2",
       "arxiv_id_base": "2402.17772",
@@ -21,6 +141,9 @@
         "abs": "http://arxiv.org/abs/2402.17772v2",
         "pdf": "https://arxiv.org/pdf/2402.17772v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2024-02-17",
       "summary": {
         "arxiv_id_base": "2402.17772",
@@ -116,6 +239,9 @@
       "triage": {
         "confidence": 0.8,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
           "editorial_override:featured_recovery",
           "EEG is the central modality of the study.",
@@ -125,118 +251,127 @@
       }
     },
     {
-      "arxiv_id": "2402.17433v3",
-      "arxiv_id_base": "2402.17433",
+      "arxiv_id": "2402.18546v3",
+      "arxiv_id_base": "2402.18546",
       "authors": [
-        "Jiaqi Wang",
-        "Zhenxi Song",
-        "Zhengyu Ma",
-        "Xipeng Qiu",
-        "Min Zhang",
-        "Zhiguo Zhang"
+        "Geeling Chau",
+        "Yujin An",
+        "Ahamed Raffey Iqbal",
+        "Soon-Jo Chung",
+        "Yisong Yue",
+        "Sabera Talukder"
       ],
       "categories": [
-        "cs.CL"
+        "cs.LG"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2402.17433v3",
-        "pdf": "https://arxiv.org/pdf/2402.17433v3"
+        "abs": "http://arxiv.org/abs/2402.18546v3",
+        "pdf": "https://arxiv.org/pdf/2402.18546v3"
       },
-      "published_date": "2024-02-27",
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2024-02-28",
       "summary": {
-        "arxiv_id_base": "2402.17433",
+        "arxiv_id_base": "2402.18546",
         "categories": [
-          "cs.CL"
+          "cs.LG"
         ],
         "data_scale": {
-          "channels": null,
+          "channels": 128.0,
           "datasets": [
-            "ZuCo 1.0",
-            "ZuCo 2.0"
+            "Custom EEG Motor Imagery Dataset"
           ],
-          "eeg_hours": null,
-          "subjects": null
+          "eeg_hours": 2.0,
+          "subjects": 2.0
         },
-        "detailed_summary": "The paper proposes CET-MAE, a pre-trained model that aligns EEG and text using a multi-stream encoder with three objectives: masked text modeling, masked EEG reconstruction, and cross-modal contrastive learning. To leverage these representations, the E2T-PTR framework integrates the pre-trained EEG modules with a BART LLM for open-vocabulary text generation. Experiments on the ZuCo dataset demonstrate that this approach significantly improves BLEU and ROUGE scores over previous EEG-to-text baselines.",
+        "detailed_summary": "The paper evaluates the generalizability of EEGNet (CNN) and TOTEM (Tokenizer + Transformer) across sessions, subjects, and varying levels of sensor failure. It proposes that discrete tokenization creates a sensor-agnostic temporal vocabulary that is more robust than the fixed spatial kernels of CNNs. Results on a custom 128-channel EEG dataset show that TOTEM maintains higher decoding accuracy as sensor failure increases and exhibits higher cross-subject transferability.",
         "evaluation": {
           "benchmarks": [
-            "ZuCo dataset"
+            "Within-session",
+            "Cross-session",
+            "Cross-subject",
+            "Sensor failure (0-100% zeroed out)"
           ],
           "headline_results": [
-            "Improved BLEU-4 by 32.21% and ROUGE-1 F1 by 8.34% compared to the baseline."
+            "TOTEM showed significantly slower performance decay under sensor failure compared to EEGNet.",
+            "TOTEM outperformed EEGNet in cross-subject and cross-session generalizability."
           ],
           "tasks": [
-            "EEG-to-Text decoding"
+            "Motor imagery classification (4 directions)"
           ]
         },
         "key_points": [
-          "New EEG foundation model: CET-MAE uses a multi-stream transformer to learn aligned EEG-text representations through combined contrastive and masked autoencoding objectives.",
-          "Method novelty: Incorporates both word-level and sentence-level EEG features to mitigate data corruption caused by missing eye-tracking fixations.",
-          "Strong evidence: E2T-PTR outperforms state-of-the-art methods on the ZuCo dataset, improving BLEU-4 by 32.21% over the baseline."
+          "New EEG Method: compares a discrete tokenizer + transformer (TOTEM) against a CNN (EEGNet) across various generalizability dimensions.",
+          "Evidence of robustness: TOTEM maintains higher classification accuracy under sensor failure (up to 70% loss) and outperforms EEGNet in cross-subject and cross-session tasks.",
+          "Latent space analysis: VQ-VAE codebooks learned across different subjects and sessions show high similarity, suggesting a universal temporal vocabulary for EEG."
         ],
         "limitations": [
-          "Reliance on the ZuCo dataset, which is limited in scale compared to general LLM corpora.",
-          "Dependence on eye-tracking fixations for initial word-level EEG alignment.",
-          "The model is tested on reading tasks, which may not generalize directly to inner speech."
+          "Sensor failure is modeled only as zeroing out data, which may not cover all real-world failure modes.",
+          "The dataset is limited to only two human subjects.",
+          "Interpretability analysis was focused on the codebook rather than the downstream transformer.",
+          "The study was conducted only on EEG data and not yet extended to other modalities."
         ],
         "method": {
-          "architecture": "Multi-stream Transformer encoder for pre-training; BART LLM for decoding.",
-          "finetuning": "E2T-PTR fine-tunes the pre-trained EEG encoder and BART decoder for EEG-to-text generation.",
-          "objective": "Joint optimization of Masked Text Modeling, Masked EEG Modeling, and EEG-Text Contrastive Learning.",
-          "pretraining": "CET-MAE pre-training on EEG-text pairs with a 75% mask ratio."
+          "architecture": "TOTEM architecture consisting of a self-supervised VQ-VAE tokenizer to learn a discrete latent codebook, followed by a transformer classifier.",
+          "finetuning": "Supervised training of the transformer classifier for motor imagery decoding.",
+          "objective": "Self-supervised reconstruction of time series signals to learn the discrete codebook.",
+          "pretraining": "VQ-VAE pretraining to learn the temporal vocabulary."
         },
-        "notes": "{\"chars\": 59150, \"error\": null, \"pages\": 15, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8075;max_tokens=8000",
-        "one_liner": "A multimodal pre-training framework (CET-MAE) that combines contrastive learning and masked autoencoding to improve EEG-to-text decoding via transferable representations.",
+        "notes": "{\"chars\": 22391, \"error\": null, \"pages\": 9, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7013",
+        "one_liner": "Demonstrates that discrete tokenization combined with transformers provides superior robustness to sensor failure and better cross-subject/session generalizability in EEG compared to CNNs.",
         "open_source": {
           "code_url": null,
           "license": null,
           "weights_url": null
         },
-        "paper_type": "new_model",
-        "published_date": "2024-02-27",
+        "paper_type": "method",
+        "published_date": "2024-02-28",
         "tags": {
           "backbone": [
             "transformer"
           ],
           "objective": [
-            "masked-reconstruction",
-            "contrastive"
+            "discrete-code-prediction"
           ],
           "paper_type": [
-            "new-model"
+            "benchmark"
           ],
           "tokenization": [
-            "latent-tokens"
+            "discrete-tokens"
           ],
           "topology": [
-            "fixed-montage"
+            "channel-flexible"
           ]
         },
-        "title": "Enhancing EEG-to-Text Decoding through Transferable Representations from Pre-trained Contrastive EEG-Text Masked Autoencoder",
-        "unique_contribution": "Introduces a hybrid self-supervised learning strategy that integrates cross-modality contrastive alignment with intra-modality masked reconstruction for EEG-text representations.",
+        "title": "Generalizability Under Sensor Failure: Tokenization + Transformers Enable More Robust Latent Spaces",
+        "unique_contribution": "Shows that a discrete temporal codebook learned via VQ-VAE enables EEG representations to remain robust under significant sensor failure and generalize across subjects.",
         "used_fulltext": true
       },
       "summary_failed_reason": null,
-      "title": "Enhancing EEG-to-Text Decoding through Transferable Representations from Pre-trained Contrastive EEG-Text Masked Autoencoder",
+      "title": "Generalizability Under Sensor Failure: Tokenization + Transformers Enable More Robust Latent Spaces",
       "triage": {
         "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Proposes CET-MAE, a pre-trained model using self-supervised learning to create transferable EEG representations.",
-          "Explicitly focuses on 'Transferable Representations' (E2T-PTR) intended for downstream EEG-to-text decoding.",
-          "EEG is a central modality in a multimodal pre-training framework combining EEG and text."
+          "Evaluates TOTEM, a discrete time series tokenizer and transformer model, against EEGNet",
+          "Focuses on generalizability across sessions, subjects, and sensors",
+          "Uses a large-scale EEG dataset to study robust latent space representations"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 2,
-    "candidates": 7,
+    "accepted": 3,
+    "candidates": 54,
     "summarized": 3
   },
   "top_picks": [
-    "2402.17433",
-    "2403.03222",
+    "2402.10251",
+    "2402.18546",
     "2402.17772"
   ]
 }

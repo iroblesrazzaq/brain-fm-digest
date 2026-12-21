@@ -25,7 +25,7 @@
       ],
       "published_date": "2024-08-15",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "SPEED: Scalable Preprocessing of EEG Data for Self-Supervised Learning",
       "triage": {
         "confidence": 0.9,
@@ -65,8 +65,81 @@
         "fmri"
       ],
       "published_date": "2024-08-20",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2408.10567",
+        "categories": [
+          "q-bio.NC",
+          "cs.AI",
+          "cs.CV",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 1024.0,
+          "datasets": [
+            "HCP-A",
+            "ADNI",
+            "UK Biobank"
+          ],
+          "eeg_hours": null,
+          "subjects": 2096.0
+        },
+        "detailed_summary": "The paper proposes Scaffold Prompt Tuning (ScaPT), which employs a hierarchical prompt structure consisting of modular, phenotype, and vertex prompts to transfer knowledge from high-resource fMRI tasks to low-resource ones. It introduces a Deeply-conditioned Input-Prompt (DIP) mapping module that leverages a frozen pre-trained model to project inputs into the prompt space. Evaluation on ADNI and UK Biobank datasets demonstrates that ScaPT outperforms full fine-tuning and other prompt-tuning baselines while updating only 2% of the model parameters, showing particular strength in extremely low-data regimes.",
+        "evaluation": {
+          "benchmarks": [
+            "ADNI",
+            "UK Biobank"
+          ],
+          "headline_results": [
+            "Outperformed full fine-tuning and other prompt-tuning methods (SPoT, MP2, ATTEMPT).",
+            "Maintained high performance with as few as 20 participants per class."
+          ],
+          "tasks": [
+            "CN vs MCI classification",
+            "Amyloid beta classification",
+            "Neuroticism score prediction"
+          ]
+        },
+        "key_points": [
+          "New fMRI adaptation method: Scaffold Prompt Tuning (ScaPT) enables efficient transfer of knowledge from high-resource brain phenotypes to low-resource clinical tasks.",
+          "Hierarchical prompt design: Uses a three-level structure (modular, phenotype, and vertex prompts) combined with a Deeply-conditioned Input-Prompt (DIP) mapping module.",
+          "High efficiency: Outperforms full fine-tuning in neurodegenerative disease diagnosis and personality prediction while updating only 2% of model parameters."
+        ],
+        "limitations": [
+          "Limited to resting-state fMRI data.",
+          "Evaluation performed on a small number of downstream tasks.",
+          "Dependence on the availability of high-resource source datasets for phenotype prompt training."
+        ],
+        "method": {
+          "architecture": "ScaPT framework using a frozen GPT-2 based fMRI pre-trained model.",
+          "finetuning": "Two-stage training: Source Training (ST) on high-resource data and Target Training (TT) on low-resource data.",
+          "objective": "Supervised adaptation via prompt tuning.",
+          "pretraining": "Uses a pre-trained fMRI language model (Thomas et al., 2022)."
+        },
+        "notes": "{\"chars\": 26937, \"error\": null, \"pages\": 10, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8095;max_tokens=8000",
+        "one_liner": "A hierarchical prompt tuning framework (ScaPT) for parameter-efficient adaptation of pre-trained fMRI models to low-resource downstream tasks.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2024-08-20",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Prompt Your Brain: Scaffold Prompt Tuning for Efficient Adaptation of fMRI Pre-trained Model",
+        "unique_contribution": "Introduces a hierarchical prompt structure and a deeply-conditioned mapping module to enable high-performance, parameter-efficient adaptation of fMRI foundation models using knowledge transfer from high-resource phenotypes.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Prompt Your Brain: Scaffold Prompt Tuning for Efficient Adaptation of fMRI Pre-trained Model",
       "triage": {
         "confidence": 1.0,
@@ -346,10 +419,11 @@
   "stats": {
     "accepted": 4,
     "candidates": 48,
-    "summarized": 2
+    "summarized": 3
   },
   "top_picks": [
     "2409.00122",
+    "2408.10567",
     "2409.00101"
   ]
 }

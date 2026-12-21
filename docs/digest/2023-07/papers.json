@@ -21,6 +21,9 @@
         "abs": "http://arxiv.org/abs/2307.12745v2",
         "pdf": "https://arxiv.org/pdf/2307.12745v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2023-07-24",
       "summary": {
         "arxiv_id_base": "2307.12745",
@@ -104,22 +107,133 @@
       "summary_failed_reason": null,
       "title": "Concept-based explainability for an EEG transformer model",
       "triage": {
-        "confidence": 0.95,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Targets BENDR (2021), which is explicitly described as a large-scale transformer model for EEG.",
-          "Focuses on analyzing the representations learned by a deep EEG model using concept-based explainability.",
-          "Fits the EEG-FM ecosystem criteria as an analysis of a foundation model's internal latent space."
+          "The paper focuses on the interpretability and probing of BENDR, which is explicitly described as a large-scale transformer model for EEG",
+          "It applies Concept Activation Vectors (CAVs) to analyze the representations learned by this brain foundation model",
+          "The central data modality used for both the model and the explainability analysis is EEG"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2307.14021v1",
+      "arxiv_id_base": "2307.14021",
+      "authors": [
+        "Huzheng Yang",
+        "Jianbo Shi",
+        "James Gee"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2307.14021v1",
+        "pdf": "https://arxiv.org/pdf/2307.14021v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2023-07-26",
+      "summary": {
+        "arxiv_id_base": "2307.14021",
+        "categories": [
+          "cs.CV"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "NSD",
+            "HCP",
+            "ALG"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes a brain encoding model that predicts voxel-wise responses to images by incorporating biological inductive biases via a RetinaMapper and a LayerSelector. It introduces the 'All-for-One' (AFO) training recipe to handle heterogeneity across subjects, regions, and modalities by aggregating knowledge from multiple small ROI-based models. The model was pre-trained on over one million data points from five datasets spanning fMRI, EEG, and MEG, and demonstrated effectiveness as a vision backbone replacement and for brain decoding.",
+        "evaluation": {
+          "benchmarks": [
+            "NSD",
+            "HCP",
+            "ALG"
+          ],
+          "headline_results": [
+            "Outperforms CLIP-RN50 and DiNOv2-ViTB in linear probing for brain encoding.",
+            "Achieves high accuracy in image retrieval conditioned on early visual ROIs."
+          ],
+          "tasks": [
+            "Brain encoding",
+            "Brain decoding"
+          ]
+        },
+        "key_points": [
+          "New fMRI, EEG, and MEG foundation model: A comprehensive brain encoding model pre-trained on over one million data points across five public datasets.",
+          "Method novelty: Employs a RetinaMapper to map 3D brain coordinates to 2D image grids and an All-for-One recipe to aggregate knowledge across heterogeneous brain regions.",
+          "Evidence: Outperforms standard vision backbones in linear probing for brain encoding and enables effective image retrieval for brain decoding."
+        ],
+        "limitations": [
+          "RetinaMapper and LayerSelector show significantly less benefit in low-SNR datasets compared to high-SNR datasets like NSD.",
+          "Quantitative exploration of the functional roles of the proposed veROIs was not performed.",
+          "Brain decoding results are primarily based on image retrieval from a limited candidate set."
+        ],
+        "method": {
+          "architecture": "Frozen DiNOv2-ViT-B backbone with trainable convolution blocks, a TopyNeck (comprising a RetinaMapper and a LayerSelector), and a linear regression head.",
+          "finetuning": "Linear probing for evaluation; used as a drop-in replacement for vision backbones.",
+          "objective": "Smooth L1 loss for voxel-wise response prediction.",
+          "pretraining": "All-for-One (AFO) multi-stage recipe aggregating knowledge from ROI-specific models using denoising."
+        },
+        "notes": "{\"chars\": 37179, \"error\": null, \"pages\": 12, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8213;max_tokens=8000",
+        "one_liner": "A comprehensive brain encoding model using a retinotopy-inspired architecture and an 'All-for-One' training recipe to unify diverse neuroimaging data.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2023-07-26",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Retinotopy Inspired Brain Encoding Model and the All-for-One Training Recipe",
+        "unique_contribution": "Introduces the All-for-One training recipe and a retinotopy-inspired mapping to create a comprehensive, multi-modal brain encoding model.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Retinotopy Inspired Brain Encoding Model and the All-for-One Training Recipe",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Pre-trained a comprehensive brain encoding model using over one million data points from five public datasets",
+          "Designed as a reusable representation that can serve as a drop-in replacement for vision backbone models",
+          "Addresses diversity across subjects, regions, and imaging modalities to create a generalizable model"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 1,
-    "candidates": 8,
-    "summarized": 1
+    "accepted": 2,
+    "candidates": 38,
+    "summarized": 2
   },
   "top_picks": [
-    "2307.12745"
+    "2307.12745",
+    "2307.14021"
   ]
 }

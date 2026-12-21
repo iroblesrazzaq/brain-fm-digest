@@ -1,11 +1,126 @@
 {
   "featured_paper_id": null,
   "month": "2024-04",
-  "papers": [],
+  "papers": [
+    {
+      "arxiv_id": "2404.09256v2",
+      "arxiv_id_base": "2404.09256",
+      "authors": [
+        "Richard Csaky",
+        "Mats W. J. van Es",
+        "Oiwi Parker Jones",
+        "Mark Woolrich"
+      ],
+      "categories": [
+        "cs.LG",
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2404.09256v2",
+        "pdf": "https://arxiv.org/pdf/2404.09256v2"
+      },
+      "modalities": [
+        "meg"
+      ],
+      "published_date": "2024-04-14",
+      "summary": {
+        "arxiv_id_base": "2404.09256",
+        "categories": [
+          "cs.LG",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes GPT2MEG, a generative model for multichannel MEG that repurposes a GPT-2 architecture for continuous neural time series. It introduces a quantization scheme based on µ-law companding and uniform bins, combined with channel, subject, and task-condition embeddings to enable conditional simulation of task-evoked activity. The model is evaluated on forecasting and long-horizon generation, demonstrating superior reproduction of spectral and temporal statistics compared to WaveNet and linear baselines.",
+        "evaluation": {
+          "benchmarks": [
+            "Spectral metrics",
+            "HMM-derived dynamics",
+            "Task-evoked response simulation"
+          ],
+          "headline_results": [
+            "Outperforms WaveNet and linear AR baselines in reproducing temporal and spectral statistics",
+            "Simulated trials improve downstream decoding performance via transfer learning"
+          ],
+          "tasks": [
+            "One-step forecasting",
+            "Long-horizon generation",
+            "Downstream decoding"
+          ]
+        },
+        "key_points": [
+          "New MEG foundation model: GPT2MEG uses a GPT-2-style Transformer with discrete tokenization to autoregressively generate multichannel MEG time series.",
+          "Method novelty: Employs µ-law companding for quantization and incorporates channel, subject, and task-condition embeddings for conditional generation.",
+          "Evidence: Outperforms WaveNet and linear AR baselines in reproducing spectral and task-evoked statistics, and improves downstream decoding via transfer learning."
+        ],
+        "limitations": [
+          "Experiments are small-scale.",
+          "Generated data is slightly noisier than real MEG data.",
+          "HMM-derived state dynamics show some discrepancies, with additional states appearing in generated data."
+        ],
+        "method": {
+          "architecture": "GPT-2-style Transformer",
+          "finetuning": "Not explicitly detailed as a separate phase, but used for transfer learning in decoding",
+          "objective": "Autoregressive next-step prediction (cross-entropy loss)",
+          "pretraining": "Trained on unlabeled multichannel MEG data using discrete tokens"
+        },
+        "notes": "{\"chars\": 71942, \"error\": null, \"pages\": 20, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8031;max_tokens=8000",
+        "one_liner": "An autoregressive GPT-2-style Transformer for generating realistic multichannel MEG time series using a custom quantization and embedding scheme.",
+        "open_source": {
+          "code_url": "https://github.com/ricsinaruto/MEG-transfer-decoding",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2024-04-14",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "autoregressive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "discrete-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "GPT2MEG: Quantizing MEG for Autoregressive Generation",
+        "unique_contribution": "Introduces a quantization and embedding framework that allows a discrete-token Transformer to autoregressively generate continuous, multichannel MEG signals conditioned on subject and task.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "GPT2MEG: Quantizing MEG for Autoregressive Generation",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "meg"
+        ],
+        "reasons": [
+          "Uses a GPT-2-style Transformer for self-supervised next-step prediction on unlabeled MEG data",
+          "Focuses on creating a generative foundation model for multichannel neural time series",
+          "Evaluates the model on forecasting, generation, and downstream decoding tasks",
+          "Demonstrates scalability across multiple subjects via subject embeddings"
+        ]
+      }
+    }
+  ],
   "stats": {
-    "accepted": 0,
-    "candidates": 9,
-    "summarized": 0
+    "accepted": 1,
+    "candidates": 53,
+    "summarized": 1
   },
-  "top_picks": []
+  "top_picks": [
+    "2404.09256"
+  ]
 }

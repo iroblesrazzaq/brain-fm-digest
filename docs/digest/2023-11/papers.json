@@ -3,6 +3,113 @@
   "month": "2023-11",
   "papers": [
     {
+      "arxiv_id": "2311.00342v1",
+      "arxiv_id_base": "2311.00342",
+      "authors": [
+        "Xuelin Qian",
+        "Yun Wang",
+        "Jingyang Huo",
+        "Jianfeng Feng",
+        "Yanwei Fu"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2311.00342v1",
+        "pdf": "https://arxiv.org/pdf/2311.00342v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2023-11-01",
+      "summary": {
+        "arxiv_id_base": "2311.00342",
+        "categories": [
+          "cs.CV"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "NSD"
+          ],
+          "eeg_hours": null,
+          "subjects": 40000.0
+        },
+        "detailed_summary": "The paper introduces fMRI-PTE, a self-supervised auto-encoder designed to learn universal fMRI representations across multiple subjects. It addresses individual anatomical variability by projecting fMRI signals into a common anatomically aligned group surface space and then into 2D brain activation images. The model is pretrained on over 40,000 subjects and demonstrates effectiveness in both within-subject and cross-subject brain activity decoding tasks, such as reconstructing visual stimuli from brain activity.",
+        "evaluation": {
+          "benchmarks": [
+            "NSD dataset"
+          ],
+          "headline_results": [
+            "Demonstrated ability to decode brain activity across multiple subjects using a universal pretrained encoder"
+          ],
+          "tasks": [
+            "within-subject brain activity decoding",
+            "cross-subject brain activity decoding"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: fMRI-PTE is a pretrained transformer encoder that enables universal brain activity decoding across different subjects.",
+          "Novel data transformation: Projects fMRI signals into unified 2D brain activation images to ensure dimensional consistency across individuals.",
+          "Large-scale pretraining: Utilizes a two-stage auto-encoder reconstruction strategy trained on a dataset of over 40,000 subjects."
+        ],
+        "limitations": [
+          "Potential loss of 3D spatial information when projecting fMRI signals into 2D flatmaps.",
+          "Reliance on the availability of anatomically aligned group surface spaces for data preprocessing."
+        ],
+        "method": {
+          "architecture": "Transformer Encoder",
+          "finetuning": "Downstream brain activity decoding tasks",
+          "objective": "Self-supervised auto-encoder reconstruction",
+          "pretraining": "Two-stage learning focusing on reconstruction and compression of 2D brain activation images"
+        },
+        "notes": "{\"chars\": 49124, \"error\": null, \"pages\": 16, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8051;max_tokens=8000",
+        "one_liner": "A large-scale pretrained transformer encoder for fMRI that transforms brain activity into unified 2D representations to enable cross-subject decoding.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2023-11-01",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "fMRI-PTE: A Large-scale fMRI Pretrained Transformer Encoder for Multi-Subject Brain Activity Decoding",
+        "unique_contribution": "Proposes a method to project fMRI signals into unified 2D brain activation images to facilitate large-scale, cross-subject pretraining of a transformer encoder.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "fMRI-PTE: A Large-scale fMRI Pretrained Transformer Encoder for Multi-Subject Brain Activity Decoding",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Proposes fMRI-PTE, a large-scale pretrained transformer encoder for fMRI data",
+          "Explicitly aims for a universal and adaptable framework to move beyond individual subject analysis",
+          "Designed for pre-training to facilitate various downstream tasks including cross-subject decoding"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2311.03764v4",
       "arxiv_id_base": "2311.03764",
       "authors": [
@@ -22,6 +129,9 @@
         "abs": "http://arxiv.org/abs/2311.03764v4",
         "pdf": "https://arxiv.org/pdf/2311.03764v4"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2023-11-07",
       "summary": {
         "arxiv_id_base": "2311.03764",
@@ -104,20 +214,139 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly proposes 'Neuro-GPT' as a foundation model for EEG",
-          "Uses large-scale self-supervised pretraining via masked EEG segment reconstruction",
-          "Demonstrates generalizability and transferability through fine-tuning on a downstream BCI task"
+          "Explicitly proposes a foundation model ('Neuro-GPT') for EEG data",
+          "Uses large-scale self-supervised pretraining via masked segment reconstruction",
+          "Demonstrates generalizability and transferability by fine-tuning on a downstream BCI task in a low-data regime"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2311.16081v2",
+      "arxiv_id_base": "2311.16081",
+      "authors": [
+        "Weixian Lei",
+        "Yixiao Ge",
+        "Kun Yi",
+        "Jianfeng Zhang",
+        "Difei Gao",
+        "Dylan Sun",
+        "Yuying Ge",
+        "Ying Shan",
+        "Mike Zheng Shou"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2311.16081v2",
+        "pdf": "https://arxiv.org/pdf/2311.16081v2"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2023-11-27",
+      "summary": {
+        "arxiv_id_base": "2311.16081",
+        "categories": [
+          "cs.CV",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Objaverse-LVIS",
+            "IN-EEG"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "ViT-Lens proposes an omni-modal representation learning framework that utilizes a modality-specific 'lens' to project various signals into an intermediate embedding space processed by a frozen pretrained ViT. This approach avoids the need for large-scale data to train models from scratch for rare modalities by aligning their features with a modal-independent space defined by existing foundation models. The authors demonstrate the framework's effectiveness across 11 benchmarks for modalities including EEG, audio, and tactile, achieving state-of-the-art results in zero-shot classification.",
+        "evaluation": {
+          "benchmarks": [
+            "Objaverse-LVIS",
+            "ImageBind benchmarks"
+          ],
+          "headline_results": [
+            "SOTA 3D zero-shot classification (50.1% accuracy on Objaverse-LVIS)",
+            "Outperforms ImageBind on depth and audio modalities"
+          ],
+          "tasks": [
+            "Zero-shot classification",
+            "Linear probing"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: Employs a frozen pretrained ViT as a shared processor for diverse modalities, including EEG, using modality-specific projection lenses.",
+          "Method novelty: Aligns novel modality representations with a modal-independent space from off-the-shelf foundation models to enable data-efficient representation learning.",
+          "Strong evidence: Achieves state-of-the-art performance in 3D zero-shot classification (50.1% on Objaverse-LVIS) and outperforms ImageBind on depth and audio benchmarks."
+        ],
+        "limitations": [
+          "Reliance on the quality and coverage of the pre-defined modal-independent space.",
+          "Performance is constrained by the capacity of the frozen ViT to generalize to non-visual signals."
+        ],
+        "method": {
+          "architecture": "Modality-specific Lens and lightweight embedding module projecting to a frozen pretrained ViT.",
+          "finetuning": "Tuning of the modality-specific projection lens.",
+          "objective": "Alignment with a modal-independent space (anchor data from foundation models).",
+          "pretraining": "Uses a frozen pretrained Vision Transformer (ViT)."
+        },
+        "notes": "{\"chars\": 112246, \"error\": null, \"pages\": 25, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8178;max_tokens=8000",
+        "one_liner": "A framework that leverages a frozen pretrained Vision Transformer (ViT) to learn representations for diverse modalities, including EEG, by aligning them to a pre-defined modal-independent space.",
+        "open_source": {
+          "code_url": "https://github.com/TencentARC/ViT-Lens",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2023-11-27",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "ViT-Lens: Towards Omni-modal Representations",
+        "unique_contribution": "Adapts the inherent knowledge of a frozen pretrained ViT to novel modalities via modality-specific projection lenses and alignment to a pre-defined modal-independent space.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "ViT-Lens: Towards Omni-modal Representations",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "presents a framework for omni-modal representation learning using a pretrained ViT",
+          "explicitly includes EEG as one of the modalities tailored for representation learning",
+          "frames the work as enabling emergent downstream capabilities and integration into Multimodal Foundation Models"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 1,
-    "candidates": 16,
-    "summarized": 1
+    "accepted": 3,
+    "candidates": 59,
+    "summarized": 3
   },
   "top_picks": [
-    "2311.03764"
+    "2311.03764",
+    "2311.16081",
+    "2311.00342"
   ]
 }

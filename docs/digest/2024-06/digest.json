@@ -4,17 +4,30 @@
   "sections": [
     {
       "paper_ids": [
-        "2406.04328"
+        "2406.19189"
+      ],
+      "title": "application"
+    },
+    {
+      "paper_ids": [
+        "2406.03115",
+        "2406.04328",
+        "2406.12179",
+        "2406.17086"
       ],
       "title": "new_model"
     }
   ],
   "stats": {
-    "accepted": 5,
+    "accepted": 6,
     "candidates": 54,
-    "summarized": 1
+    "summarized": 5
   },
   "top_picks": [
-    "2406.04328"
+    "2406.04328",
+    "2406.19189",
+    "2406.17086",
+    "2406.12179",
+    "2406.03115"
   ]
 }

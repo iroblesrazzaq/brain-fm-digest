@@ -10,6 +10,7 @@
     },
     {
       "paper_ids": [
+        "2407.14020",
         "2407.14668"
       ],
       "title": "new_model"
@@ -18,10 +19,11 @@
   "stats": {
     "accepted": 3,
     "candidates": 59,
-    "summarized": 2
+    "summarized": 3
   },
   "top_picks": [
     "2407.14668",
+    "2407.14020",
     "2407.01884"
   ]
 }

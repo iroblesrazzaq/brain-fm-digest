@@ -4,6 +4,12 @@
   "sections": [
     {
       "paper_ids": [
+        "2408.10567"
+      ],
+      "title": "method"
+    },
+    {
+      "paper_ids": [
         "2409.00101",
         "2409.00122"
       ],
@@ -13,10 +19,11 @@
   "stats": {
     "accepted": 4,
     "candidates": 48,
-    "summarized": 2
+    "summarized": 3
   },
   "top_picks": [
     "2409.00122",
+    "2408.10567",
     "2409.00101"
   ]
 }

@@ -740,11 +740,11 @@
       },
       "month": "2024-12",
       "month_label": "December 2024",
-      "month_rev": "8e3174a2442ce2bf",
+      "month_rev": "b84e4385f7df0aa6",
       "stats": {
         "accepted": 6,
         "candidates": 66,
-        "summarized": 4
+        "summarized": 5
       }
     },
     {
@@ -800,7 +800,7 @@
       },
       "month": "2024-10",
       "month_label": "October 2024",
-      "month_rev": "143367d040cf7399",
+      "month_rev": "d97c599d72a5d203",
       "stats": {
         "accepted": 4,
         "candidates": 94,
@@ -822,8 +822,8 @@
       "href": "digest/2024-09/index.html",
       "json_path": "digest/2024-09/papers.json",
       "modality_counts": {
-        "eeg": 4,
-        "fmri": 1,
+        "eeg": 5,
+        "fmri": 2,
         "fnirs": 0,
         "ieeg": 1,
         "meg": 0,
@@ -831,11 +831,11 @@
       },
       "month": "2024-09",
       "month_label": "September 2024",
-      "month_rev": "d81f3da37130974b",
+      "month_rev": "98ec0e278f32c5fb",
       "stats": {
-        "accepted": 4,
+        "accepted": 6,
         "candidates": 72,
-        "summarized": 4
+        "summarized": 6
       }
     },
     {
@@ -861,11 +861,11 @@
       },
       "month": "2024-08",
       "month_label": "August 2024",
-      "month_rev": "6b54f7f8a33046f7",
+      "month_rev": "e3548c1e976ed415",
       "stats": {
         "accepted": 4,
         "candidates": 48,
-        "summarized": 2
+        "summarized": 3
       }
     },
     {
@@ -883,11 +883,11 @@
       },
       "month": "2024-07",
       "month_label": "July 2024",
-      "month_rev": "33e6880b7e610bc9",
+      "month_rev": "ce8e6b287351685c",
       "stats": {
         "accepted": 3,
         "candidates": 59,
-        "summarized": 2
+        "summarized": 3
       }
     },
     {
@@ -896,7 +896,7 @@
       "href": "digest/2024-06/index.html",
       "json_path": "digest/2024-06/papers.json",
       "modality_counts": {
-        "eeg": 1,
+        "eeg": 2,
         "fmri": 2,
         "fnirs": 0,
         "ieeg": 1,
@@ -905,11 +905,11 @@
       },
       "month": "2024-06",
       "month_label": "June 2024",
-      "month_rev": "5b64b9a227a855d0",
+      "month_rev": "bf9b9187d0a4d5bc",
       "stats": {
-        "accepted": 5,
+        "accepted": 6,
         "candidates": 54,
-        "summarized": 1
+        "summarized": 5
       }
     },
     {
@@ -926,8 +926,8 @@
       "href": "digest/2024-05/index.html",
       "json_path": "digest/2024-05/papers.json",
       "modality_counts": {
-        "eeg": 3,
-        "fmri": 1,
+        "eeg": 4,
+        "fmri": 3,
         "fnirs": 0,
         "ieeg": 1,
         "meg": 0,
@@ -935,15 +935,15 @@
       },
       "month": "2024-05",
       "month_label": "May 2024",
-      "month_rev": "5551ac29dce9ff70",
+      "month_rev": "76fbbfaae810d071",
       "stats": {
-        "accepted": 5,
+        "accepted": 8,
         "candidates": 73,
-        "summarized": 2
+        "summarized": 8
       }
     },
     {
-      "empty_state": "no_accepts",
+      "empty_state": "has_papers",
       "featured": null,
       "href": "digest/2024-04/index.html",
       "json_path": "digest/2024-04/papers.json",
@@ -952,34 +952,26 @@
         "fmri": 0,
         "fnirs": 0,
         "ieeg": 0,
-        "meg": 0,
+        "meg": 1,
         "spikes": 0
       },
       "month": "2024-04",
       "month_label": "April 2024",
-      "month_rev": "27624e54cbd6a958",
+      "month_rev": "f8aa330ad44e1e8a",
       "stats": {
-        "accepted": 0,
-        "candidates": 9,
-        "summarized": 0
+        "accepted": 1,
+        "candidates": 53,
+        "summarized": 1
       }
     },
     {
       "empty_state": "has_papers",
-      "featured": {
-        "abs_url": "http://arxiv.org/abs/2403.11772v2",
-        "arxiv_id_base": "2403.11772",
-        "modalities": [
-          "eeg"
-        ],
-        "one_liner": "Signal-JEPA introduces a novel spatial block masking strategy for EEG self-supervised learning, enabling effective cross-dataset transfer.",
-        "title": "S-JEPA: towards seamless cross-dataset transfer through dynamic spatial attention"
-      },
+      "featured": null,
       "href": "digest/2024-03/index.html",
       "json_path": "digest/2024-03/papers.json",
       "modality_counts": {
-        "eeg": 1,
-        "fmri": 0,
+        "eeg": 0,
+        "fmri": 3,
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
@@ -987,38 +979,54 @@
       },
       "month": "2024-03",
       "month_label": "March 2024",
-      "month_rev": "df403c083d39a798",
+      "month_rev": "3d52d6f858babe0e",
       "stats": {
-        "accepted": 1,
-        "candidates": 9,
-        "summarized": 1
+        "accepted": 3,
+        "candidates": 50,
+        "summarized": 2
       }
     },
     {
       "empty_state": "has_papers",
-      "featured": null,
+      "featured": {
+        "abs_url": "http://arxiv.org/abs/2402.17772v2",
+        "arxiv_id_base": "2402.17772",
+        "modalities": [
+          "eeg"
+        ],
+        "one_liner": "EEG2Rep is a self-supervised learning approach for EEG representation learning that uses semantic subsequence preserving masking and latent space reconstruction to generate rich semantic representations.",
+        "title": "EEG2Rep: Enhancing Self-supervised EEG Representation Through Informative Masked Inputs"
+      },
       "href": "digest/2024-02/index.html",
       "json_path": "digest/2024-02/papers.json",
       "modality_counts": {
-        "eeg": 2,
+        "eeg": 3,
         "fmri": 0,
         "fnirs": 0,
-        "ieeg": 0,
+        "ieeg": 1,
         "meg": 0,
         "spikes": 0
       },
       "month": "2024-02",
       "month_label": "February 2024",
-      "month_rev": "b6ae76001ef25a9e",
+      "month_rev": "ba004714a2abbc78",
       "stats": {
-        "accepted": 2,
-        "candidates": 7,
+        "accepted": 3,
+        "candidates": 54,
         "summarized": 3
       }
     },
     {
       "empty_state": "has_papers",
-      "featured": null,
+      "featured": {
+        "abs_url": "http://arxiv.org/abs/2401.10278v1",
+        "arxiv_id_base": "2401.10278",
+        "modalities": [
+          "eeg"
+        ],
+        "one_liner": "EEGFormer is a novel foundation model for EEG that uses vector-quantized pretraining on large-scale unlabeled data to learn universal, transferable, and interpretable representations.",
+        "title": "EEGFormer: Towards Transferable and Interpretable Large-Scale EEG Foundation Model"
+      },
       "href": "digest/2024-01/index.html",
       "json_path": "digest/2024-01/papers.json",
       "modality_counts": {
@@ -1031,21 +1039,21 @@
       },
       "month": "2024-01",
       "month_label": "January 2024",
-      "month_rev": "0c76b3971e746729",
+      "month_rev": "a01ba76419a0e731",
       "stats": {
-        "accepted": 2,
-        "candidates": 12,
+        "accepted": 3,
+        "candidates": 42,
         "summarized": 2
       }
     },
     {
-      "empty_state": "no_accepts",
+      "empty_state": "has_papers",
       "featured": null,
       "href": "digest/2023-12/index.html",
       "json_path": "digest/2023-12/papers.json",
       "modality_counts": {
-        "eeg": 0,
-        "fmri": 0,
+        "eeg": 1,
+        "fmri": 1,
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
@@ -1053,11 +1061,11 @@
       },
       "month": "2023-12",
       "month_label": "December 2023",
-      "month_rev": "34cedb4db09fc4af",
+      "month_rev": "91db529cba732687",
       "stats": {
-        "accepted": 0,
-        "candidates": 4,
-        "summarized": 0
+        "accepted": 2,
+        "candidates": 51,
+        "summarized": 2
       }
     },
     {
@@ -1074,8 +1082,8 @@
       "href": "digest/2023-11/index.html",
       "json_path": "digest/2023-11/papers.json",
       "modality_counts": {
-        "eeg": 1,
-        "fmri": 0,
+        "eeg": 2,
+        "fmri": 1,
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
@@ -1083,15 +1091,15 @@
       },
       "month": "2023-11",
       "month_label": "November 2023",
-      "month_rev": "62dd9242a3d8beb7",
+      "month_rev": "2921c19d5fee3db5",
       "stats": {
-        "accepted": 1,
-        "candidates": 16,
-        "summarized": 1
+        "accepted": 3,
+        "candidates": 59,
+        "summarized": 3
       }
     },
     {
-      "empty_state": "no_accepts",
+      "empty_state": "has_papers",
       "featured": null,
       "href": "digest/2023-10/index.html",
       "json_path": "digest/2023-10/papers.json",
@@ -1101,44 +1109,22 @@
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
-        "spikes": 0
+        "spikes": 2
       },
       "month": "2023-10",
       "month_label": "October 2023",
-      "month_rev": "c230c863a3ada60f",
+      "month_rev": "cf32f9c4cd7f6b08",
       "stats": {
-        "accepted": 0,
-        "candidates": 7,
-        "summarized": 0
-      }
-    },
-    {
-      "empty_state": "has_papers",
-      "featured": null,
-      "href": "digest/2023-09/index.html",
-      "json_path": "digest/2023-09/papers.json",
-      "modality_counts": {
-        "eeg": 1,
-        "fmri": 0,
-        "fnirs": 0,
-        "ieeg": 0,
-        "meg": 0,
-        "spikes": 0
-      },
-      "month": "2023-09",
-      "month_label": "September 2023",
-      "month_rev": "4a20db89a8c41a52",
-      "stats": {
-        "accepted": 1,
-        "candidates": 7,
+        "accepted": 2,
+        "candidates": 62,
         "summarized": 1
       }
     },
     {
       "empty_state": "no_accepts",
       "featured": null,
-      "href": "digest/2023-08/index.html",
-      "json_path": "digest/2023-08/papers.json",
+      "href": "digest/2023-09/index.html",
+      "json_path": "digest/2023-09/papers.json",
       "modality_counts": {
         "eeg": 0,
         "fmri": 0,
@@ -1147,13 +1133,35 @@
         "meg": 0,
         "spikes": 0
       },
-      "month": "2023-08",
-      "month_label": "August 2023",
-      "month_rev": "ee76b9bf371132b6",
+      "month": "2023-09",
+      "month_label": "September 2023",
+      "month_rev": "60b2d29093e19e3d",
       "stats": {
         "accepted": 0,
-        "candidates": 7,
+        "candidates": 61,
         "summarized": 0
+      }
+    },
+    {
+      "empty_state": "has_papers",
+      "featured": null,
+      "href": "digest/2023-08/index.html",
+      "json_path": "digest/2023-08/papers.json",
+      "modality_counts": {
+        "eeg": 2,
+        "fmri": 2,
+        "fnirs": 0,
+        "ieeg": 0,
+        "meg": 0,
+        "spikes": 0
+      },
+      "month": "2023-08",
+      "month_label": "August 2023",
+      "month_rev": "2de20cd35eb9dc78",
+      "stats": {
+        "accepted": 4,
+        "candidates": 53,
+        "summarized": 2
       }
     },
     {
@@ -1163,7 +1171,7 @@
       "json_path": "digest/2023-07/papers.json",
       "modality_counts": {
         "eeg": 1,
-        "fmri": 0,
+        "fmri": 1,
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
@@ -1171,11 +1179,11 @@
       },
       "month": "2023-07",
       "month_label": "July 2023",
-      "month_rev": "11e4d19f2f3fd7e5",
+      "month_rev": "f7f9cf4c5ec9c29e",
       "stats": {
-        "accepted": 1,
-        "candidates": 8,
-        "summarized": 1
+        "accepted": 2,
+        "candidates": 38,
+        "summarized": 2
       }
     },
     {

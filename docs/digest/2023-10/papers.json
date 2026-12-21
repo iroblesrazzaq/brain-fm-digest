@@ -1,11 +1,173 @@
 {
   "featured_paper_id": null,
   "month": "2023-10",
-  "papers": [],
+  "papers": [
+    {
+      "arxiv_id": "2310.16046v1",
+      "arxiv_id_base": "2310.16046",
+      "authors": [
+        "Mehdi Azabou",
+        "Vinam Arora",
+        "Venkataramana Ganesh",
+        "Ximeng Mao",
+        "Santosh Nachimuthu",
+        "Michael J. Mendelson",
+        "Blake Richards",
+        "Matthew G. Perich",
+        "Guillaume Lajoie",
+        "Eva L. Dyer"
+      ],
+      "categories": [
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2310.16046v1",
+        "pdf": "https://arxiv.org/pdf/2310.16046v1"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2023-10-24",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "A Unified, Scalable Framework for Neural Population Decoding",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Introduces a large-scale multi-session model trained on diverse neural recordings from seven nonhuman primates",
+          "Uses a tokenization and PerceiverIO architecture designed for scalability across different animals and sessions",
+          "Demonstrates that the pretrained model can be rapidly adapted to new, unseen sessions for few-shot performance"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2311.00136v4",
+      "arxiv_id_base": "2311.00136",
+      "authors": [
+        "Antonis Antoniades",
+        "Yiyi Yu",
+        "Joseph Canzano",
+        "William Wang",
+        "Spencer LaVere Smith"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.LG",
+        "cs.NE"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2311.00136v4",
+        "pdf": "https://arxiv.org/pdf/2311.00136v4"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2023-10-31",
+      "summary": {
+        "arxiv_id_base": "2311.00136",
+        "categories": [
+          "q-bio.NC",
+          "cs.LG",
+          "cs.NE"
+        ],
+        "data_scale": {
+          "channels": 2022.0,
+          "datasets": [
+            "Simulated spiking networks",
+            "Two-photon calcium imaging (Passive-Stim, Visnav)"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "Neuroformer reframes the analysis of large-scale neuronal population activity as a causally-masked autoregressive generation problem. It employs a transformer architecture that aligns multiple modalities, such as spikes, stimuli, and behavior, using a contrastive module before fusing them for generative decoding. The model's effectiveness is demonstrated through the recovery of ground-truth connectivity in simulated networks and the ability to predict real mouse behavior via few-shot fine-tuning of pretrained neural representations.",
+        "evaluation": {
+          "benchmarks": [
+            "Simulated spiking networks",
+            "Two-photon calcium imaging datasets"
+          ],
+          "headline_results": [
+            "Accurately recovered hub-neuron connectivity in simulated networks",
+            "Achieved R^2 of 0.6357 in speed probing for behavior prediction"
+          ],
+          "tasks": [
+            "Connectivity recovery",
+            "Population simulation",
+            "Behavior prediction"
+          ]
+        },
+        "key_points": [
+          "New spikes foundation model: A multimodal generative transformer (Neuroformer) that treats neuronal population activity as an autoregressive spatiotemporal generation task.",
+          "Method novelty: Integrates a contrastive alignment module with a cross-modal transformer to fuse neural activity, stimuli, and behavioral data.",
+          "Evidence: Successfully recovered hub-neuron connectivity in simulated data and predicted mouse behavior via few-shot fine-tuning."
+        ],
+        "limitations": [
+          "Evaluation on real data is limited to a small number of neurons compared to LLM scales.",
+          "Behavior prediction performance showed challenges in generalization compared to some baselines."
+        ],
+        "method": {
+          "architecture": "Transformer architecture featuring a multimodal contrastive module for alignment, a cross-modal transformer for fusion, and a causally-masked decoder.",
+          "finetuning": "Few-shot fine-tuning for downstream behavioral prediction tasks.",
+          "objective": "Autoregressive generation of neuron ID and time interval tokens, combined with a contrastive objective for modality alignment.",
+          "pretraining": "Generative pretraining on simulated and real neuronal population data using a spatiotemporal autoregressive task."
+        },
+        "notes": "{\"chars\": 68405, \"error\": null, \"pages\": 25, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8132;max_tokens=8000",
+        "one_liner": "A multimodal generative transformer designed for autoregressive spatiotemporal prediction of cellular-resolution neuronal spiking data.",
+        "open_source": {
+          "code_url": "https://github.com/a-antoniades/Neuroformer",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2023-10-31",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "autoregressive",
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "discrete-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Neuroformer: Multimodal and Multitask Generative Pretraining for Brain Data",
+        "unique_contribution": "Reframes population response inference as a spatiotemporal autoregressive generation problem using a multimodal transformer that can intrinsically infer neural circuit connectivity.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Neuroformer: Multimodal and Multitask Generative Pretraining for Brain Data",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Describes a generative pretrained transformer (GPT) model specifically for large-scale cellular-resolution neuronal spiking data",
+          "Explicitly frames the approach as inspired by large pretrained models in vision and language for broad adaptability",
+          "Demonstrates transferability to downstream tasks like behavior prediction via few-shot fine-tuning"
+        ]
+      }
+    }
+  ],
   "stats": {
-    "accepted": 0,
-    "candidates": 7,
-    "summarized": 0
+    "accepted": 2,
+    "candidates": 62,
+    "summarized": 1
   },
-  "top_picks": []
+  "top_picks": [
+    "2311.00136"
+  ]
 }

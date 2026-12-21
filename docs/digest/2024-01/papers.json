@@ -1,7 +1,46 @@
 {
-  "featured_paper_id": null,
+  "featured_paper_id": "2401.10278",
   "month": "2024-01",
   "papers": [
+    {
+      "arxiv_id": "2401.03376v2",
+      "arxiv_id_base": "2401.03376",
+      "authors": [
+        "Greta Tuckute",
+        "Dawn Finzi",
+        "Eshed Margalit",
+        "Joel Zylberberg",
+        "SueYeon Chung",
+        "Alona Fyshe",
+        "Evelina Fedorenko",
+        "Nikolaus Kriegeskorte",
+        "Jacob Yates",
+        "Kalanit Grill-Spector",
+        "Kohitij Kar"
+      ],
+      "categories": [
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2401.03376v2",
+        "pdf": "https://arxiv.org/pdf/2401.03376v2"
+      },
+      "modalities": [],
+      "published_date": "2024-01-07",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "How to optimize neuroscience data utilization and experiment design for advancing brain models of visual and linguistic cognition?",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [],
+        "reasons": [
+          "The paper is a position/roadmap piece discussing the optimization of data utilization for advancing brain models",
+          "It explicitly addresses the development of the 'next generation of models' and the synergy between experimental design and model building",
+          "It focuses on large-scale artificial neural network models of brain activity and behavior"
+        ]
+      }
+    },
     {
       "arxiv_id": "2401.05446v1",
       "arxiv_id_base": "2401.05446",
@@ -23,6 +62,9 @@
         "abs": "http://arxiv.org/abs/2401.05446v1",
         "pdf": "https://arxiv.org/pdf/2401.05446v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2024-01-09",
       "summary": {
         "arxiv_id_base": "2401.05446",
@@ -99,12 +141,15 @@
       "summary_failed_reason": null,
       "title": "Self-supervised Learning for Electroencephalogram: A Systematic Survey",
       "triage": {
-        "confidence": 0.9,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "EEG is the primary modality.",
-          "The paper is a systematic survey of self-supervised learning (SSL) for EEG, which is the core methodology for creating EEG foundation models.",
-          "It explicitly reviews representation learning and adaptation to various downstream tasks."
+          "The paper is a systematic survey of self-supervised learning (SSL) for EEG signals",
+          "It explicitly reviews SSL frameworks for extracting representations from unlabeled EEG data for various downstream tasks",
+          "Surveys and roadmaps about brain FMs are explicitly listed as acceptable ecosystem papers"
         ]
       }
     },
@@ -131,6 +176,9 @@
         "abs": "http://arxiv.org/abs/2401.10278v1",
         "pdf": "https://arxiv.org/pdf/2401.10278v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2024-01-11",
       "summary": {
         "arxiv_id_base": "2401.10278",
@@ -218,17 +266,20 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly identifies as a 'novel EEG foundation model' named EEGFormer.",
-          "Pretrained on 'large-scale compound EEG data' to learn 'universal representations'.",
-          "Demonstrates broad transferability by evaluating on 'various downstream tasks' and 'different transfer settings'."
+          "Explicitly proposes a 'novel EEG foundation model' named EEGFormer",
+          "Pretrained on 'large-scale compound EEG data' to learn 'universal representations'",
+          "Evaluated on 'various downstream tasks' and 'different transfer settings'"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 2,
-    "candidates": 12,
+    "accepted": 3,
+    "candidates": 42,
     "summarized": 2
   },
   "top_picks": [
