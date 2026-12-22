@@ -1,11 +1,132 @@
 {
   "featured_paper_id": null,
   "month": "2021-12",
-  "papers": [],
+  "papers": [
+    {
+      "arxiv_id": "2112.05761v2",
+      "arxiv_id_base": "2112.05761",
+      "authors": [
+        "Itzik Malkiel",
+        "Gony Rosenman",
+        "Lior Wolf",
+        "Talma Hendler"
+      ],
+      "categories": [
+        "eess.IV",
+        "cs.CV",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2112.05761v2",
+        "pdf": "https://arxiv.org/pdf/2112.05761v2"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2021-12-10",
+      "summary": {
+        "arxiv_id_base": "2112.05761",
+        "categories": [
+          "eess.IV",
+          "cs.CV",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "HCP",
+            "COBRE",
+            "CNP"
+          ],
+          "eeg_hours": null,
+          "subjects": 1422.0
+        },
+        "detailed_summary": "The paper proposes TFF, a framework that employs a two-phase self-supervised pre-training strategy using a 3D convolutional encoder-decoder and a transformer to reconstruct fMRI volume data. Unlike prior methods that rely on brain parcellation, TFF processes the entire unparcellated volume to learn general representations. The model is evaluated on age and gender prediction (HCP dataset) and schizophrenia recognition (COBRE and CNP datasets), achieving state-of-the-art performance across these tasks by leveraging a combination of L1, intensity, and perceptual losses.",
+        "evaluation": {
+          "benchmarks": [
+            "HCP",
+            "COBRE",
+            "CNP"
+          ],
+          "headline_results": [
+            "Outperformed ST-GCN and Deep-fMRI in BAC and AUC for schizophrenia",
+            "Achieved lower NMSE for age prediction on HCP dataset"
+          ],
+          "tasks": [
+            "Age prediction",
+            "Gender prediction",
+            "Schizophrenia classification"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: TFF uses a 3D CNN encoder and a transformer to learn representations from raw volumetric fMRI scans via self-supervised reconstruction.",
+          "Avoids parcellation: By operating on the entire volume, the model reduces data loss associated with traditional ROI-based aggregation.",
+          "Strong performance: Outperforms ST-GCN and Deep-fMRI baselines in predicting age, gender, and diagnosing schizophrenia."
+        ],
+        "limitations": [
+          "Pre-training was performed separately on each dataset rather than across all available fMRI data.",
+          "The model's stability required a two-phase training approach rather than a single-step process.",
+          "The perceptual loss relies on a VGG network pre-trained on ImageNet, which may not be perfectly aligned with fMRI data.",
+          "The dataset sizes for schizophrenia (COBRE, CNP) are relatively small."
+        ],
+        "method": {
+          "architecture": "3D Convolutional Encoder, Transformer, and 3D Convolutional Decoder",
+          "finetuning": "Removal of the decoder and addition of a classification/regression head on the CLS token",
+          "objective": "Self-supervised reconstruction using L1, intensity loss (top 20% voxels), and VGG-based perceptual loss",
+          "pretraining": "Two-phase pre-training: first Encoder-Decoder reconstruction, then Encoder-Transformer-Decoder reconstruction"
+        },
+        "notes": "{\"chars\": 49211, \"error\": null, \"pages\": 19, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7893",
+        "one_liner": "TFF is a self-supervised transformer framework for fMRI representation learning that operates on raw 3D volumes without requiring brain parcellation.",
+        "open_source": {
+          "code_url": "https://github.com/GonyRosenman/TFF",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2021-12-10",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Self-Supervised Transformers for fMRI representation",
+        "unique_contribution": "Introduces a self-supervised transformer framework for fMRI that learns representations from raw 3D volumes, eliminating the need for manual brain parcellation.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Self-Supervised Transformers for fMRI representation",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Uses a two-phase training approach with self-supervised pretraining on a collection of fMRI scans",
+          "Pre-trained model is fine-tuned across a variety of downstream tasks (age, gender, schizophrenia)",
+          "Employs a Transformer framework for general fMRI representation learning"
+        ]
+      }
+    }
+  ],
   "stats": {
-    "accepted": 0,
+    "accepted": 1,
     "candidates": 33,
-    "summarized": 0
+    "summarized": 1
   },
-  "top_picks": []
+  "top_picks": [
+    "2112.05761"
+  ]
 }

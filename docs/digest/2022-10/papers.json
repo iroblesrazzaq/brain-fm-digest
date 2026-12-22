@@ -36,8 +36,87 @@
         "fmri"
       ],
       "published_date": "2022-10-17",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2210.09475",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 424.0,
+          "datasets": [
+            "UK Biobank",
+            "Slideseq-V2",
+            "10X Genomics",
+            "SeqFISH",
+            "Mapillary"
+          ],
+          "eeg_hours": null,
+          "subjects": 41986.0
+        },
+        "detailed_summary": "FIMP proposes a Graph Neural Network (GNN) framework that integrates pretrained non-textual foundation models by repurposing their self-attention layers into cross-node attention modules for message creation. Unlike traditional GNNs that use scalar node-level attention, FIMP tokenizes node features into sequences and performs cross-attention between these sequences to pass richer messages between neighbors. The method is validated on fMRI brain activity recordings, spatial transcriptomics, and image networks, demonstrating superior performance over standard GNN baselines in both finetuned and zero-shot settings.",
+        "evaluation": {
+          "benchmarks": [
+            "UK Biobank",
+            "Slideseq-V2",
+            "10X Genomics",
+            "SeqFISH",
+            "Mapillary"
+          ],
+          "headline_results": [
+            "Outperformed traditional GNN baselines including GCN, GraphSAGE, and GAT across all tested modalities."
+          ],
+          "tasks": [
+            "fMRI brain activity reconstruction",
+            "gene expression prediction",
+            "cell type classification",
+            "country classification"
+          ]
+        },
+        "key_points": [
+          "Method for leveraging foundation models in GNNs: Repurposes pretrained attention layers from non-textual foundation models to perform feature-level cross-node message passing.",
+          "Broad applicability: Demonstrated improvements across diverse modalities including fMRI brain activity, spatial transcriptomics, and image networks.",
+          "Zero-shot capability: Shows that pretrained Vision Transformers (ViTs) can generate graph embeddings for image networks that match GNNs trained from scratch."
+        ],
+        "limitations": [
+          "Dependency on the availability of high-quality pretrained foundation models for the specific data modality.",
+          "Increased computational complexity compared to simple scalar-attention GNNs due to feature-sequence cross-attention.",
+          "The effectiveness of zero-shot transfer is demonstrated primarily on image networks and may vary for other modalities."
+        ],
+        "method": {
+          "architecture": "GNN framework using a cross-node attention-based message creation module that tokenizes node features into sequences.",
+          "finetuning": "Supports both full finetuning of the GNN and zero-shot embedding generation.",
+          "objective": "Downstream task prediction (e.g., brain activity reconstruction, cell type classification).",
+          "pretraining": "Leverages pretrained weights from non-textual foundation models like ViT, scGPT, and BrainLM."
+        },
+        "notes": "{\"chars\": 55974, \"error\": null, \"pages\": 16, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7973",
+        "one_liner": "A GNN framework that repurposes pretrained foundation model attention layers for feature-level cross-node message passing.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2022-10-17",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "FIMP: Foundation Model-Informed Message Passing for Graph Neural Networks",
+        "unique_contribution": "Introduces a message-passing framework that leverages the pretrained attention weights of non-textual foundation models to perform feature-level cross-node attention on graphs.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "FIMP: Foundation Model-Informed Message Passing for Graph Neural Networks",
       "triage": {
         "confidence": 0.9,
@@ -166,9 +245,10 @@
   "stats": {
     "accepted": 2,
     "candidates": 49,
-    "summarized": 1
+    "summarized": 2
   },
   "top_picks": [
+    "2210.09475",
     "2211.02625"
   ]
 }
