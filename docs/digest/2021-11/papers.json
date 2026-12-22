@@ -1,10 +1,48 @@
 {
   "featured_paper_id": null,
   "month": "2021-11",
-  "papers": [],
+  "papers": [
+    {
+      "arxiv_id": "2111.01562v1",
+      "arxiv_id_base": "2111.01562",
+      "authors": [
+        "Armin W. Thomas",
+        "Ulman Lindenberger",
+        "Wojciech Samek",
+        "Klaus-Robert Müller"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2111.01562v1",
+        "pdf": "https://arxiv.org/pdf/2111.01562v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2021-11-01",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Evaluating deep transfer learning for whole-brain cognitive decoding",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Pre-trains deep learning architectures on a large public fMRI dataset for reuse across independent tasks and datasets",
+          "Evaluates the ability of pre-trained models to reuse learned features for cognitive decoding",
+          "Focuses on the generalizability and transferability of representations across different fMRI datasets"
+        ]
+      }
+    }
+  ],
   "stats": {
-    "accepted": 0,
-    "candidates": 2,
+    "accepted": 1,
+    "candidates": 29,
     "summarized": 0
   },
   "top_picks": []

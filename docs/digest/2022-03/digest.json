@@ -1,9 +1,10 @@
 {
+  "featured_paper": null,
   "month": "2022-03",
   "sections": [],
   "stats": {
-    "accepted": 0,
-    "candidates": 0,
+    "accepted": 1,
+    "candidates": 31,
     "summarized": 0
   },
   "top_picks": []

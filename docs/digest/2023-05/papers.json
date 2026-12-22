@@ -1,7 +1,226 @@
 {
-  "featured_paper_id": null,
+  "featured_paper_id": "2305.10351",
   "month": "2023-05",
   "papers": [
+    {
+      "arxiv_id": "2305.10351v1",
+      "arxiv_id_base": "2305.10351",
+      "authors": [
+        "Chaoqi Yang",
+        "M. Brandon Westover",
+        "Jimeng Sun"
+      ],
+      "categories": [
+        "eess.SP",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2305.10351v1",
+        "pdf": "https://arxiv.org/pdf/2305.10351v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2023-05-10",
+      "summary": {
+        "arxiv_id_base": "2305.10351",
+        "categories": [
+          "eess.SP",
+          "cs.AI",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 0.0,
+          "datasets": [
+            "CHB-MIT",
+            "PTB-XL",
+            "HAR",
+            "TUAB",
+            "TUEV",
+            "Other datasets"
+          ],
+          "eeg_hours": 0.0,
+          "subjects": 0.0
+        },
+        "detailed_summary": "BIOT addresses the challenge of training deep learning models on heterogeneous biosignal datasets by introducing a novel tokenization strategy that converts diverse biosignals into unified \"biosignal sentences.\" The model uses a linear transformer architecture to capture complex token interactions while maintaining computational efficiency. Comprehensive evaluations on EEG, ECG, and human activity sensory signals demonstrate that BIOT outperforms strong baselines in standard supervised learning settings and shows particular robustness when handling missing channels or segments. The model also enables effective knowledge transfer through both unsupervised and supervised pre-training across different data sources.",
+        "evaluation": {
+          "benchmarks": [
+            "CHB-MIT",
+            "PTB-XL",
+            "HAR",
+            "TUAB",
+            "TUEV"
+          ],
+          "headline_results": [
+            "CHB-MIT seizure detection: 3% improvement in balanced accuracy over baselines",
+            "Pre-trained models: Up to 4% additional improvements on downstream tasks"
+          ],
+          "tasks": [
+            "EEG seizure detection",
+            "ECG arrhythmia detection",
+            "Human activity recognition",
+            "Multi-class seizure type classification",
+            "Abnormal EEG detection"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: BIOT enables cross-data learning with mismatched channels, variable lengths, and missing values through unified biosignal tokenization.",
+          "Strong empirical performance: Outperforms baselines on EEG seizure detection (3% improvement) and other biosignal tasks, with pre-training bringing up to 4% additional gains.",
+          "Versatile applications: Supports supervised learning, learning with missing data, and both unsupervised and supervised pre-training across diverse biosignal datasets."
+        ],
+        "limitations": [
+          "Requires careful hyperparameter tuning for sampling rate, token length, and overlap",
+          "Performance sensitive to frequency band requirements of specific tasks",
+          "Linear attention approximation may lose some modeling capacity compared to full attention"
+        ],
+        "method": {
+          "architecture": "Transformer with linear attention",
+          "finetuning": "Fine-tuning on downstream tasks with different formats",
+          "objective": "Masked reconstruction (unsupervised), supervised classification",
+          "pretraining": "Joint pre-training on multiple unlabeled biosignal datasets"
+        },
+        "notes": "{\"chars\": 65859, \"error\": null, \"pages\": 19, \"tool\": \"pypdf\"};input_mode=fulltext;prompt_tokens=18056",
+        "one_liner": "BIOT is a foundational transformer model for biosignals that enables cross-data learning with mismatched channels, variable lengths, and missing values.",
+        "open_source": {
+          "code_url": "https://github.com/ycq091044/BIOT",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2023-05-10",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "BIOT: Cross-data Biosignal Learning in the Wild",
+        "unique_contribution": "First biosignal transformer model that can handle mismatched channels, variable lengths, and missing values through a unified tokenization approach enabling cross-data learning.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "BIOT: Cross-data Biosignal Learning in the Wild",
+      "triage": {
+        "confidence": 0.95,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Explicitly aims to develop foundational models trained from multiple data sources for broad applicability across downstream tasks",
+          "Proposes a Biosignal Transformer (BIOT) to enable cross-data learning and joint pre-training",
+          "Evaluates the model on EEG data and demonstrates the utility of pre-trained models optimized from other data sources"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2305.09057v1",
+      "arxiv_id_base": "2305.09057",
+      "authors": [
+        "Sean Paulsen",
+        "Michael Casey"
+      ],
+      "categories": [
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2305.09057v1",
+        "pdf": "https://arxiv.org/pdf/2305.09057v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2023-05-15",
+      "summary": {
+        "arxiv_id_base": "2305.09057",
+        "categories": [
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes a transformer-based framework that uses two simultaneous self-supervised pretraining tasks to learn the temporal and spatial dynamics of the human auditory cortex. This multitask approach is novel in the context of fMRI and is shown to be synergistic, providing better general representations than single-task pretraining. The authors demonstrate that finetuning these pretrained models on a supervised classification task leads to significantly higher accuracy on held-out runs compared to training from scratch.",
+        "evaluation": {
+          "benchmarks": [],
+          "headline_results": [
+            "Finetuned models show significantly improved accuracy on held-out runs compared to models trained from scratch."
+          ],
+          "tasks": [
+            "Supervised fMRI classification"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: A transformer-based framework utilizing multitask self-supervised pretraining to capture spatio-temporal brain dynamics.",
+          "Demonstrates that simultaneous training on two self-supervised tasks outperforms single-task pretraining.",
+          "Shows significant improvements in transfer learning for supervised brain decoding tasks on held-out fMRI runs."
+        ],
+        "limitations": [
+          "The work serves primarily as a proof of concept.",
+          "The study is focused specifically on the auditory cortex during music listening.",
+          "The provided text does not detail the scale or diversity of the datasets used."
+        ],
+        "method": {
+          "architecture": "Transformer",
+          "finetuning": "Supervised classification for brain decoding",
+          "objective": "Multitask self-supervised pretraining on paired sequences",
+          "pretraining": "Simultaneous training on two self-supervised tasks"
+        },
+        "notes": "{\"chars\": 52569, \"error\": null, \"pages\": 10, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8028;max_tokens=8000",
+        "one_liner": "A self-supervised multitask pretraining framework for transformers on fMRI data to improve downstream brain decoding.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2023-05-15",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Self-Supervised Pretraining on Paired Sequences of fMRI Data for Transfer Learning to Brain Decoding Tasks",
+        "unique_contribution": "Introduces a multitask self-supervised pretraining framework for fMRI transformers, providing the first evidence of synergistic benefits from simultaneous pretraining tasks for brain decoding.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Self-Supervised Pretraining on Paired Sequences of fMRI Data for Transfer Learning to Brain Decoding Tasks",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Introduces a self-supervised pretraining framework for transformers on fMRI data",
+          "Explicitly focuses on transfer learning to downstream brain decoding tasks",
+          "Aims to teach the model a general understanding of temporal and spatial dynamics for reuse"
+        ]
+      }
+    },
     {
       "arxiv_id": "2305.13226v1",
       "arxiv_id_base": "2305.13226",
@@ -21,8 +240,75 @@
         "fmri"
       ],
       "published_date": "2023-05-22",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2305.13226",
+        "categories": [
+          "q-bio.QM",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Auditory Imagery dataset"
+          ],
+          "eeg_hours": null,
+          "subjects": 17.0
+        },
+        "detailed_summary": "The paper proposes a two-phase transformer-based framework for fMRI decoding. It first pre-trains a stacked-encoder transformer on a self-supervised 'Next Thought Prediction' task to learn general spatio-temporal neural dynamics. This pre-trained model is then fine-tuned on a supervised task to decode whether two fMRI sequences correspond to the same musical timbre, demonstrating improved accuracy and faster convergence compared to training from scratch.",
+        "evaluation": {
+          "benchmarks": [
+            "Auditory Imagery dataset"
+          ],
+          "headline_results": [
+            "Pre-trained models achieve higher accuracy and shorter training times than models trained from scratch."
+          ],
+          "tasks": [
+            "Timbre decoding"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: A stacked-encoder transformer using a sequential transfer learning framework.",
+          "Novel self-supervised pre-training: Employs 'Next Thought Prediction' to learn general brain activity dynamics before fine-tuning.",
+          "Evidence: Demonstrates superior accuracy and training efficiency in decoding musical timbre compared to models trained from scratch."
+        ],
+        "limitations": [
+          "Small subject sample size (17 participants).",
+          "Evaluation is limited to a single downstream task (timbre decoding).",
+          "Dependence on standardized geographical brain space."
+        ],
+        "method": {
+          "architecture": "Stacked-encoder transformer",
+          "finetuning": "Supervised timbre decoding",
+          "objective": "Next Thought Prediction (self-supervised binary classification of sequence order)",
+          "pretraining": "Self-supervised pre-training on general fMRI sequence order"
+        },
+        "notes": "{\"chars\": 47081, \"error\": null, \"pages\": 13, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8049;max_tokens=8000",
+        "one_liner": "A sequential transfer learning framework using a transformer pre-trained on a 'Next Thought Prediction' task to decode musical timbre from fMRI data.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2023-05-22",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Sequential Transfer Learning to Decode Heard and Imagined Timbre from fMRI Data",
+        "unique_contribution": "Introduces a self-supervised 'Next Thought Prediction' pre-training task for fMRI transformers and demonstrates the first explicit decoding of instrumental timbre.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Sequential Transfer Learning to Decode Heard and Imagined Timbre from fMRI Data",
       "triage": {
         "confidence": 0.9,
@@ -39,9 +325,13 @@
     }
   ],
   "stats": {
-    "accepted": 1,
+    "accepted": 3,
     "candidates": 49,
-    "summarized": 0
+    "summarized": 3
   },
-  "top_picks": []
+  "top_picks": [
+    "2305.10351",
+    "2305.13226",
+    "2305.09057"
+  ]
 }

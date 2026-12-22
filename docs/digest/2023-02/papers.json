@@ -1,9 +1,51 @@
 {
   "featured_paper_id": null,
   "month": "2023-02",
-  "papers": [],
+  "papers": [
+    {
+      "arxiv_id": "2302.14367v1",
+      "arxiv_id_base": "2302.14367",
+      "authors": [
+        "Christopher Wang",
+        "Vighnesh Subramaniam",
+        "Adam Uri Yaari",
+        "Gabriel Kreiman",
+        "Boris Katz",
+        "Ignacio Cases",
+        "Andrei Barbu"
+      ],
+      "categories": [
+        "cs.LG",
+        "eess.SP",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2302.14367v1",
+        "pdf": "https://arxiv.org/pdf/2302.14367v1"
+      },
+      "modalities": [
+        "ieeg"
+      ],
+      "published_date": "2023-02-28",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "BrainBERT: Self-supervised representation learning for intracranial recordings",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "ieeg"
+        ],
+        "reasons": [
+          "Introduces BrainBERT, a reusable Transformer pretrained in an unsupervised manner on a large corpus of unannotated neural recordings",
+          "Explicitly claims generalization to new subjects, electrode positions, and unrelated tasks",
+          "Frames the model as a foundation-style approach analogous to NLP language models for neuroscience"
+        ]
+      }
+    }
+  ],
   "stats": {
-    "accepted": 0,
+    "accepted": 1,
     "candidates": 26,
     "summarized": 0
   },

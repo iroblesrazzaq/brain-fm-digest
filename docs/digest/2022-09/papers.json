@@ -22,8 +22,79 @@
         "fmri"
       ],
       "published_date": "2022-09-19",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2209.10099",
+        "categories": [
+          "cs.NE",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "NeuroVault",
+            "HCP",
+            "BrainPedia"
+          ],
+          "eeg_hours": null,
+          "subjects": 1613.0
+        },
+        "detailed_summary": "The paper proposes a self-taught learning framework where a 3D convolutional autoencoder (CAE) is first trained to reconstruct fMRI statistic maps from the large-scale NeuroVault database. The resulting encoder is then used to initialize a supervised 3D convolutional neural network (CNN) for classifying cognitive processes and tasks in unseen datasets. Evaluation on the HCP and BrainPedia datasets demonstrates that this pre-training consistently improves classification accuracy and reduces sensitivity to individual differences compared to random initialization.",
+        "evaluation": {
+          "benchmarks": [
+            "HCP (Human Connectome Project)",
+            "BrainPedia"
+          ],
+          "headline_results": [
+            "Self-taught learning consistently improves classifier performance across both HCP and BrainPedia datasets.",
+            "Pre-trained models exhibit better generalizability and are less sensitive to individual differences."
+          ],
+          "tasks": [
+            "Cognitive process classification",
+            "Task decoding"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model approach: Uses a self-taught learning framework with a 3D convolutional autoencoder pre-trained on thousands of public statistic maps.",
+          "Method novelty: Leverages the diversity of the NeuroVault database to learn generalizable latent representations without requiring labels during pre-training.",
+          "Evidence: Shows consistent performance gains in decoding tasks across HCP and BrainPedia datasets compared to default initialization."
+        ],
+        "limitations": [
+          "Performance gains are highly dependent on the number of samples available for pre-training and finetuning.",
+          "The magnitude of benefit varies based on the complexity of the downstream task.",
+          "Reliance on statistic maps rather than raw fMRI time-series data.",
+          "Limited to 3D convolutional architectures without exploring more modern backbones like Transformers."
+        ],
+        "method": {
+          "architecture": "3D Convolutional Autoencoder (CAE) for pre-training; 3D CNN for finetuning.",
+          "finetuning": "Supervised classification of cognitive tasks using the pre-trained encoder as a weight initializer.",
+          "objective": "Mean Squared Error (MSE) for reconstruction pre-training; Softmax cross-entropy for supervised classification.",
+          "pretraining": "Unsupervised reconstruction of fMRI statistic maps from the NeuroVault database."
+        },
+        "notes": "{\"chars\": 87579, \"error\": null, \"pages\": 25, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7975",
+        "one_liner": "A self-taught learning framework using a 3D convolutional autoencoder pre-trained on NeuroVault fMRI statistic maps to improve downstream brain decoding.",
+        "open_source": {
+          "code_url": "Software Heritage",
+          "license": "unknown",
+          "weights_url": "Zenodo"
+        },
+        "paper_type": "method",
+        "published_date": "2022-09-19",
+        "tags": {
+          "backbone": [],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "On the benefits of self-taught learning for brain decoding",
+        "unique_contribution": "Demonstrates that unsupervised pre-training on a large, diverse collection of public fMRI statistic maps improves the generalizability and performance of brain decoding classifiers.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "On the benefits of self-taught learning for brain decoding",
       "triage": {
         "confidence": 0.9,
@@ -43,7 +114,9 @@
   "stats": {
     "accepted": 1,
     "candidates": 29,
-    "summarized": 0
+    "summarized": 1
   },
-  "top_picks": []
+  "top_picks": [
+    "2209.10099"
+  ]
 }

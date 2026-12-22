@@ -22,6 +22,9 @@
         "abs": "http://arxiv.org/abs/2204.03272v1",
         "pdf": "https://arxiv.org/pdf/2204.03272v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2022-04-07",
       "summary": {
         "arxiv_id_base": "2204.03272",
@@ -102,6 +105,9 @@
       "triage": {
         "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
           "editorial_override:featured_recovery",
           "Focuses specifically on sleep-staging tasks rather than broad, general-purpose transfer",
@@ -113,7 +119,7 @@
   ],
   "stats": {
     "accepted": 1,
-    "candidates": 4,
+    "candidates": 29,
     "summarized": 1
   },
   "top_picks": [

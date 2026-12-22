@@ -371,8 +371,78 @@
         "fmri"
       ],
       "published_date": "2024-10-30",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2410.23515",
+        "categories": [
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 53.0,
+          "datasets": [
+            "ADNI"
+          ],
+          "eeg_hours": null,
+          "subjects": 506.0
+        },
+        "detailed_summary": "The paper proposes using generative forecasting as a data augmentation strategy for rs-fMRI-based Alzheimer's Disease (AD) classification. It compares a conventional stateless LSTM with the Transformer-based BrainLM foundation model to forecast future brain states of independent component networks (ICNs). Results on the ADNI dataset demonstrate that BrainLM-based augmentation, especially when combined with sequence replication, significantly improves classification AUC (up to 0.762) and allows for the identification of class-specific sensitive brain networks through perturbation-based analysis.",
+        "evaluation": {
+          "benchmarks": [
+            "ADNI dataset"
+          ],
+          "headline_results": [
+            "BrainLM + replication achieved 0.762 AUC, outperforming the baseline of 0.67."
+          ],
+          "tasks": [
+            "Binary classification of Alzheimer's Disease (AD) vs Cognitively Normal (CN)"
+          ]
+        },
+        "key_points": [
+          "Application of a foundation model for fMRI: Uses BrainLM to perform generative forecasting of rs-fMRI independent component networks for data augmentation in AD classification.",
+          "Performance gain: BrainLM-based forecasting combined with sequence replication achieved the highest classification AUC (0.762) compared to the baseline (0.67).",
+          "Interpretability: Employs perturbation-based analysis to reveal class-specific brain network sensitivities, identifying potential biomarkers for AD."
+        ],
+        "limitations": [
+          "Small sample size for the AD group (95 subjects) compared to the CN group.",
+          "Reliance on a specific preprocessing pipeline (GICA) for independent component extraction.",
+          "Use of simple sequence replication for length standardization may introduce artifacts.",
+          "Removal of spatial input from BrainLM may lose important contextual information."
+        ],
+        "method": {
+          "architecture": "Modified BrainLM (Transformer encoder-decoder) and Stateless LSTM for forecasting; TA-LSTM for downstream classification.",
+          "finetuning": "Forecasting models trained on 80% of segmented time series; TA-LSTM trained on original, replicated, and augmented data.",
+          "objective": "Mean Squared Error (MSE) for forecasting time series of independent component networks.",
+          "pretraining": "Utilizes the pretrained BrainLM foundation model."
+        },
+        "notes": "{\"chars\": 17541, \"error\": null, \"pages\": 4, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=5824",
+        "one_liner": "Generative forecasting of rs-fMRI independent component networks using BrainLM improves Alzheimer's Disease classification and enables brain network sensitivity interpretation.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "application",
+        "published_date": "2024-10-30",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Generative forecasting of brain activity enhances Alzheimer's classification and interpretation",
+        "unique_contribution": "Utilizes the BrainLM foundation model for generative forecasting of rs-fMRI time series to enhance AD classification performance and provide post-hoc interpretability via network sensitivity.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Generative forecasting of brain activity enhances Alzheimer's classification and interpretation",
       "triage": {
         "confidence": 0.9,
@@ -391,10 +461,11 @@
   "stats": {
     "accepted": 4,
     "candidates": 94,
-    "summarized": 3
+    "summarized": 4
   },
   "top_picks": [
     "2410.19779",
+    "2410.23515",
     "2410.19842",
     "2410.09230"
   ]

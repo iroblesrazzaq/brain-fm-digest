@@ -1,11 +1,437 @@
 {
   "featured_paper_id": null,
   "month": "2022-06",
-  "papers": [],
+  "papers": [
+    {
+      "arxiv_id": "2206.04727v1",
+      "arxiv_id_base": "2206.04727",
+      "authors": [
+        "Trung Le",
+        "Eli Shlizerman"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2206.04727v1",
+        "pdf": "https://arxiv.org/pdf/2206.04727v1"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2022-06-09",
+      "summary": {
+        "arxiv_id_base": "2206.04727",
+        "categories": [
+          "q-bio.NC",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "MC_Maze",
+            "MC_RTT",
+            "Area2_Bump",
+            "DMFC_RSG"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes the SpatioTemporal Neural Data Transformer (STNDT), which extends the Neural Data Transformer (NDT) by adding a dedicated spatial attention mechanism to capture inter-neuron dependencies. It employs an unsupervised mask-modeling objective combined with a contrastive learning loss during fine-tuning to enhance robustness to trial-to-trial variability. The model achieves state-of-the-art performance across four neural population datasets from the Neural Latents Benchmark, demonstrating effectiveness in capturing both autonomous and non-autonomous dynamics.",
+        "evaluation": {
+          "benchmarks": [
+            "Neural Latents Benchmark"
+          ],
+          "headline_results": [
+            "Achieved state-of-the-art ensemble performance on co-bps, fp-bps, and behavior decoding (vel R2) across four datasets."
+          ],
+          "tasks": [
+            "Co-smoothing",
+            "Behavior decoding",
+            "Forward prediction"
+          ]
+        },
+        "key_points": [
+          "New spiking population foundation model: STNDT uses separate temporal and spatial attention blocks to uncover underlying firing rates from noisy single-trial spiking data.",
+          "Combines a masked-reconstruction objective with a contrastive loss to improve predictive performance and robustness against neural firing variability.",
+          "Achieves state-of-the-art results on the Neural Latents Benchmark across four datasets, providing interpretability via spatial attention maps."
+        ],
+        "limitations": [
+          "Relies on ensemble methods to achieve state-of-the-art performance.",
+          "Requires Bayesian hyperparameter optimization, which may be computationally expensive.",
+          "Performance is evaluated on a specific benchmark suite which may not cover all types of neural dynamics."
+        ],
+        "method": {
+          "architecture": "Transformer with separate multihead attention blocks for temporal progression and spatial covariation.",
+          "finetuning": "Contrastive learning to improve robustness against trial-to-trial variability.",
+          "objective": "Masked reconstruction (Poisson negative log likelihood) and contrastive loss (NT-XEnt).",
+          "pretraining": "Unsupervised mask-modeling on neural population activity."
+        },
+        "notes": "{\"chars\": 37595, \"error\": null, \"pages\": 12, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8108;max_tokens=8000",
+        "one_liner": "A spatiotemporal transformer that explicitly models both temporal dynamics and spatial covariation among neurons to estimate underlying firing rates from spiking activity.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2022-06-09",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction",
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "STNDT: Modeling Neural Population Activity with a Spatiotemporal Transformer",
+        "unique_contribution": "Introduces a dual-attention transformer architecture that explicitly models spatial covariation between neurons alongside temporal progression, augmented by a contrastive learning objective.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "STNDT: Modeling Neural Population Activity with a Spatiotemporal Transformer",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Based on Neural Data Transformers (NDT), which is a known brain-FM framework",
+          "Trained on four different neural datasets to capture dynamics agnostic to specific behaviors",
+          "Uses mask modeling and contrastive learning for general representation of neural population activity"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2206.06131v2",
+      "arxiv_id_base": "2206.06131",
+      "authors": [
+        "Ran Liu",
+        "Mehdi Azabou",
+        "Max Dabagia",
+        "Jingyun Xiao",
+        "Eva L. Dyer"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2206.06131v2",
+        "pdf": "https://arxiv.org/pdf/2206.06131v2"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2022-06-10",
+      "summary": {
+        "arxiv_id_base": "2206.06131",
+        "categories": [
+          "q-bio.NC",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Synthetic many-body systems",
+            "Rhesus macaque motor cortex spikes"
+          ],
+          "eeg_hours": null,
+          "subjects": 2.0
+        },
+        "detailed_summary": "The paper proposes the Embedded Interaction Transformer (EIT), which uses a separable architecture consisting of an individual transformer for channel-wise dynamics and an interaction transformer for population-level representations. This design induces permutation invariance, allowing the model to generalize across datasets with different numbers of channels or different channel orderings. The authors demonstrate the model's effectiveness on synthetic many-body systems and neural spike recordings from rhesus macaques, showing that pre-trained individual representations can be transferred across animals using a simple linear readout.",
+        "evaluation": {
+          "benchmarks": [
+            "Across-animal transfer"
+          ],
+          "headline_results": [
+            "Successful transfer across animals using only a linear readout on frozen individual embeddings"
+          ],
+          "tasks": [
+            "Decoding of synthetic many-body systems",
+            "Decoding of center-out reaching task"
+          ]
+        },
+        "key_points": [
+          "New spiking foundation model: The Embedded Interaction Transformer (EIT) decomposes neural activity into individual channel dynamics and collective population interactions.",
+          "Architecture novelty: Uses a two-stage transformer approach to achieve channel-level permutation invariance, allowing transfer across different recording sizes.",
+          "Strong evidence: Demonstrates successful across-animal transfer in motor cortex recordings using only a linear readout on frozen individual embeddings."
+        ],
+        "limitations": [
+          "Relies on supervised labels for the primary training objective",
+          "Evaluation on neural data is limited to a specific motor task in macaques",
+          "Does not explore larger-scale pre-training on diverse datasets beyond the provided examples"
+        ],
+        "method": {
+          "architecture": "Two-stage transformer (individual encoder followed by interaction encoder)",
+          "finetuning": "Linear probing of frozen individual embeddings for transfer",
+          "objective": "Multi-stage supervised loss combining individual and population-level predictions",
+          "pretraining": "Supervised training on synthetic and neural data"
+        },
+        "notes": "{\"chars\": 72381, \"error\": null, \"pages\": 20, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8097;max_tokens=8000",
+        "one_liner": "A two-stage transformer architecture (EIT) that disentangles individual channel dynamics from population-level interactions to enable transfer across neural recordings of different sizes.",
+        "open_source": {
+          "code_url": "https://nerdslab.github.io/EIT/",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2022-06-10",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "channel-flexible",
+            "topology-agnostic"
+          ]
+        },
+        "title": "Seeing the forest and the tree: Building representations of both individual and collective dynamics with transformers",
+        "unique_contribution": "Introduces a separable two-stage transformer architecture that enables permutation-invariant neural decoding and transfer across populations of different sizes.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Seeing the forest and the tree: Building representations of both individual and collective dynamics with transformers",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Explicitly aims to create a foundation model for neural decoding",
+          "Demonstrates transfer across recordings of different animals without neuron-level correspondence",
+          "Uses a transformer architecture for learning representations from populations of neurons",
+          "Enables flexible pre-training transferable to neural recordings of different size and order"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2206.08496v3",
+      "arxiv_id_base": "2206.08496",
+      "authors": [
+        "Xiang Zhang",
+        "Ziyuan Zhao",
+        "Theodoros Tsiligkaridis",
+        "Marinka Zitnik"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2206.08496v3",
+        "pdf": "https://arxiv.org/pdf/2206.08496v3"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2022-06-17",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Self-Supervised Contrastive Pre-Training For Time Series via Time-Frequency Consistency",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Proposes a self-supervised pre-training model for time series designed for broad transfer across domains",
+          "Explicitly evaluates the model as a foundation-style representation by fine-tuning an EEG-pretrained model on diverse target domains (EMG, mechanical fault prediction)",
+          "Uses EEG as a primary pre-training modality to demonstrate generalizability"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2206.08666v1",
+      "arxiv_id_base": "2206.08666",
+      "authors": [
+        "Konstantin F. Willeke",
+        "Paul G. Fahey",
+        "Mohammad Bashiri",
+        "Laura Pede",
+        "Max F. Burg",
+        "Christoph Blessing",
+        "Santiago A. Cadena",
+        "Zhiwei Ding",
+        "Konstantin-Klemens Lurz",
+        "Kayla Ponder",
+        "Taliah Muhammad",
+        "Saumil S. Patel",
+        "Alexander S. Ecker",
+        "Andreas S. Tolias",
+        "Fabian H. Sinz"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2206.08666v1",
+        "pdf": "https://arxiv.org/pdf/2206.08666v1"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2022-06-17",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "The Sensorium competition on predicting large-scale mouse primary visual cortex activity",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "presents a large-scale benchmark competition for predicting neural responses of 28,000+ neurons",
+          "provides a curated large-scale dataset and pre-trained baseline models for neural system identification",
+          "frames the challenge as a standard tool for measuring progress in large-scale models of the visual system"
+        ]
+      }
+    },
+    {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
+      "arxiv_id": "2206.11417v3",
+      "arxiv_id_base": "2206.11417",
+      "authors": [
+        "Armin W. Thomas",
+        "Christopher Ré",
+        "Russell A. Poldrack"
+      ],
+      "categories": [
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2206.11417v3",
+        "pdf": "https://arxiv.org/pdf/2206.11417v3"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2022-06-22",
+      "summary": {
+        "arxiv_id_base": "2206.11417",
+        "categories": [
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 1024.0,
+          "datasets": [
+            "Broad neuroimaging data (34 datasets)"
+          ],
+          "eeg_hours": null,
+          "subjects": 1726.0
+        },
+        "detailed_summary": "The paper proposes three self-supervised learning frameworks (autoencoding, causal language modeling, and masked language modeling) to learn general brain dynamics from large-scale fMRI data. By representing BOLD signals through functional parcellation (DiFuMo) as sequences of vectors, the models can be pre-trained on diverse datasets and then adapted for specific mental state decoding tasks. Evidence shows that pre-trained models, particularly those using causal language modeling, significantly outperform baselines trained from scratch on benchmark decoding datasets.",
+        "evaluation": {
+          "benchmarks": [
+            "Benchmark mental state decoding datasets"
+          ],
+          "headline_results": [
+            "Pre-trained models outperform models trained from scratch.",
+            "Causal Language Modeling (CLM) achieved the best performance among SSL objectives."
+          ],
+          "tasks": [
+            "Mental state decoding"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: Pre-trains on a broad dataset of 1,726 individuals across 34 datasets using NLP-inspired self-supervised objectives.",
+          "Method novelty: Uses DiFuMo functional parcellation to convert BOLD volumes into sequence vectors and incorporates learnable TR embeddings to handle varying sampling frequencies.",
+          "Evidence: Causal language modeling pre-training consistently outperforms other SSL objectives and scratch-trained baselines in mental state decoding."
+        ],
+        "limitations": [
+          "Dependence on the DiFuMo functional parcellation for input representation.",
+          "Pre-training data scale is significantly smaller than typical NLP foundation models.",
+          "Evaluation is focused primarily on mental state decoding tasks."
+        ],
+        "method": {
+          "architecture": "Transformer-based architecture using linear projections and learnable TR embeddings.",
+          "finetuning": "Downstream adaptation to specific mental state decoding tasks.",
+          "objective": "Causal Language Modeling (CLM), Masked Language Modeling (MLM), and sequence-to-sequence autoencoding.",
+          "pretraining": "Pre-trained on 11,980 experimental runs from 1,726 individuals across 34 datasets."
+        },
+        "notes": "{\"chars\": 76150, \"error\": null, \"pages\": 25, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8023;max_tokens=8000",
+        "one_liner": "A self-supervised learning framework for fMRI that treats brain activity sequences like text to improve mental state decoding.",
+        "open_source": {
+          "code_url": "available",
+          "license": "unknown",
+          "weights_url": "available"
+        },
+        "paper_type": "new_model",
+        "published_date": "2022-06-22",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "autoregressive",
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Self-Supervised Learning of Brain Dynamics from Broad Neuroimaging Data",
+        "unique_contribution": "Adapts NLP-inspired self-supervised learning objectives to fMRI data by representing brain activity as sequences of functional network activations.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Self-Supervised Learning of Brain Dynamics from Broad Neuroimaging Data",
+      "triage": {
+        "confidence": 0.95,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Pre-trains models on a broad neuroimaging dataset spanning 34 datasets and 1,726 individuals",
+          "Uses self-supervised learning frameworks inspired by NLP to learn general brain dynamics",
+          "Evaluates transferability by adapting pre-trained models to benchmark mental state decoding datasets"
+        ]
+      }
+    }
+  ],
   "stats": {
-    "accepted": 0,
-    "candidates": 5,
-    "summarized": 0
+    "accepted": 5,
+    "candidates": 43,
+    "summarized": 3
   },
-  "top_picks": []
+  "top_picks": [
+    "2206.11417",
+    "2206.06131",
+    "2206.04727"
+  ]
 }

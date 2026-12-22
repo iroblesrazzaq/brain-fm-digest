@@ -1,9 +1,48 @@
 {
+  "featured_paper_id": null,
   "month": "2022-03",
-  "papers": [],
+  "papers": [
+    {
+      "arxiv_id": "2203.02552v2",
+      "arxiv_id_base": "2203.02552",
+      "authors": [
+        "Dung Truong",
+        "Manisha Sinha",
+        "Kannan Umadevi Venkataraju",
+        "Michael Milham",
+        "Arnaud Delorme"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2203.02552v2",
+        "pdf": "https://arxiv.org/pdf/2203.02552v2"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2022-03-04",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "A streamable large-scale clinical EEG dataset for Deep Learning",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Provides a large-scale clinical EEG dataset explicitly designed for Deep Learning",
+          "Frames the dataset as critical infrastructure for the community to enable large-scale experimentation",
+          "Fits the 'pretraining corpora/data curation' category for brain-FM ecosystem papers"
+        ]
+      }
+    }
+  ],
   "stats": {
-    "accepted": 0,
-    "candidates": 0,
+    "accepted": 1,
+    "candidates": 31,
     "summarized": 0
   },
   "top_picks": []

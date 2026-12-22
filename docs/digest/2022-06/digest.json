@@ -1,11 +1,24 @@
 {
   "featured_paper": null,
   "month": "2022-06",
-  "sections": [],
+  "sections": [
+    {
+      "paper_ids": [
+        "2206.04727",
+        "2206.06131",
+        "2206.11417"
+      ],
+      "title": "new_model"
+    }
+  ],
   "stats": {
-    "accepted": 0,
-    "candidates": 5,
-    "summarized": 0
+    "accepted": 5,
+    "candidates": 43,
+    "summarized": 3
   },
-  "top_picks": []
+  "top_picks": [
+    "2206.11417",
+    "2206.06131",
+    "2206.04727"
+  ]
 }

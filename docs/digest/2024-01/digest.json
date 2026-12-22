@@ -10,6 +10,7 @@
     },
     {
       "paper_ids": [
+        "2401.03376",
         "2401.05446"
       ],
       "title": "survey"
@@ -18,10 +19,11 @@
   "stats": {
     "accepted": 3,
     "candidates": 42,
-    "summarized": 2
+    "summarized": 3
   },
   "top_picks": [
     "2401.10278",
-    "2401.05446"
+    "2401.05446",
+    "2401.03376"
   ]
 }

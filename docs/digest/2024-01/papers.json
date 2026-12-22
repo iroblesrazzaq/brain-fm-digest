@@ -27,8 +27,62 @@
       },
       "modalities": [],
       "published_date": "2024-01-07",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2401.03376",
+        "categories": [
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper explores the synergy between experimental design and the development of large-scale artificial neural network (ANN) models of the brain. It specifically analyzes the trade-offs between using qualitative empirical insights versus raw data for model training, and between intuition-based versus model-driven stimulus selection. The authors propose a framework for more productive interaction between experimentalists and modelers to advance the mechanistic understanding of vision and language.",
+        "evaluation": {
+          "benchmarks": [],
+          "headline_results": [],
+          "tasks": []
+        },
+        "key_points": [
+          "Survey and position paper: Discusses the optimization of data utilization and experimental design for advancing ANN models of visual and linguistic cognition.",
+          "Analyzes the tension between using qualitative domain knowledge versus direct raw-data fitting for model optimization.",
+          "Advocates for a synergistic approach where ANN models guide the selection of 'optimal' or 'controversial' stimuli for future experiments."
+        ],
+        "limitations": [
+          "Does not provide a concrete empirical implementation of the proposed synergistic framework.",
+          "Focuses primarily on vision and language, potentially limiting generalizability to other cognitive domains.",
+          "Relies on qualitative arguments and poll results rather than quantitative benchmarks."
+        ],
+        "method": {
+          "architecture": null,
+          "finetuning": null,
+          "objective": null,
+          "pretraining": null
+        },
+        "notes": "{\"chars\": 99935, \"error\": null, \"pages\": 26, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7997",
+        "one_liner": "A position paper discussing strategies for optimizing neuroscience data collection and utilization to improve artificial neural network models of visual and linguistic cognition.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "survey",
+        "published_date": "2024-01-07",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "survey"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "How to optimize neuroscience data utilization and experiment design for advancing brain models of visual and linguistic cognition?",
+        "unique_contribution": "Proposes a roadmap for optimizing the interaction between experimental design and ANN model development through two 'controversial axes' of data utilization and stimulus selection.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "How to optimize neuroscience data utilization and experiment design for advancing brain models of visual and linguistic cognition?",
       "triage": {
         "confidence": 0.9,
@@ -280,10 +334,11 @@
   "stats": {
     "accepted": 3,
     "candidates": 42,
-    "summarized": 2
+    "summarized": 3
   },
   "top_picks": [
     "2401.10278",
-    "2401.05446"
+    "2401.05446",
+    "2401.03376"
   ]
 }
