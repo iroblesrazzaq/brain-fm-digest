@@ -23,8 +23,73 @@
         "eeg"
       ],
       "published_date": "2022-03-04",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2203.02552",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 128.0,
+          "datasets": [
+            "Healthy Brain Network (HBN)"
+          ],
+          "eeg_hours": 74.3,
+          "subjects": 1574.0
+        },
+        "detailed_summary": "The paper introduces a large-scale clinical EEG dataset derived from the Healthy Brain Network, featuring resting-state data from 1,574 juvenile participants. It proposes a streamable infrastructure using AWS S3, PyTorch WebDataset, and MATLAB imageDatastore to eliminate the need for local data downloads. The utility of the dataset is demonstrated through a biological sex classification task using a modified VGG-16 model, achieving 87% accuracy.",
+        "evaluation": {
+          "benchmarks": [
+            "HBN-rest-DL"
+          ],
+          "headline_results": [
+            "87% per-subject accuracy"
+          ],
+          "tasks": [
+            "Biological sex classification"
+          ]
+        },
+        "key_points": [
+          "Benchmark for EEG foundation models: A large-scale clinical EEG dataset of 1,574 juvenile participants provided in a deep-learning-ready format.",
+          "Cloud-native streaming: Implements a framework using AWS S3 and PyTorch WebDataset/MATLAB imageDatastore to allow direct streaming of data during training.",
+          "Baseline performance: Demonstrates a biological sex classification accuracy of 87% using a modified VGG-16 architecture."
+        ],
+        "limitations": [
+          "Data is limited to eyes-closed resting state.",
+          "Restricted to a juvenile population (ages 5-21).",
+          "Streaming data from cloud storage is slower than local loading.",
+          "Clinical phenotypes require a separate Data Usage Agreement (DUA)."
+        ],
+        "method": {
+          "architecture": "Modified VGG-16",
+          "finetuning": null,
+          "objective": "Biological sex classification",
+          "pretraining": null
+        },
+        "notes": "{\"chars\": 22999, \"error\": null, \"pages\": 4, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7196",
+        "one_liner": "A large-scale, streamable clinical EEG dataset of 1,574 juvenile participants designed for deep learning.",
+        "open_source": {
+          "code_url": "https://github.com/sccn/HBN-rest-DL",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2022-03-04",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "A streamable large-scale clinical EEG dataset for Deep Learning",
+        "unique_contribution": "Provides the first large-scale clinical EEG dataset formatted for deep learning with a cloud-based streaming infrastructure to simplify data access.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "A streamable large-scale clinical EEG dataset for Deep Learning",
       "triage": {
         "confidence": 0.9,
@@ -43,7 +108,9 @@
   "stats": {
     "accepted": 1,
     "candidates": 31,
-    "summarized": 0
+    "summarized": 1
   },
-  "top_picks": []
+  "top_picks": [
+    "2203.02552"
+  ]
 }

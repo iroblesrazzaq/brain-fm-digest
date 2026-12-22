@@ -27,8 +27,85 @@
         "ieeg"
       ],
       "published_date": "2023-02-28",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2302.14367",
+        "categories": [
+          "cs.LG",
+          "eess.SP",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "iEEG/SEEG recordings"
+          ],
+          "eeg_hours": 43.7,
+          "subjects": 10.0
+        },
+        "detailed_summary": "BrainBERT is a Transformer encoder pretrained on unannotated intracranial recordings using a masked reconstruction objective applied to time-frequency representations. It utilizes super-resolution spectrograms (superlets) and a content-aware loss to better capture sparse and scale-free neural activity. The model demonstrates superior performance in decoding perceptual and cognitive tasks compared to linear baselines, while maintaining the explainability of linear probes.",
+        "evaluation": {
+          "benchmarks": [
+            "ROC-AUC"
+          ],
+          "headline_results": [
+            "Significantly outperforms linear baselines across all tasks",
+            "Generalizes to unseen subjects and electrode locations"
+          ],
+          "tasks": [
+            "Audio volume decoding",
+            "Speech/non-speech detection",
+            "Pitch decoding",
+            "Sentence onset detection"
+          ]
+        },
+        "key_points": [
+          "New iEEG foundation model: BrainBERT uses a Transformer encoder pretrained on masked spectrograms to learn reusable neural representations.",
+          "Method novelty: Employs super-resolution superlet transforms and a content-aware loss to handle the fractal and sparse nature of intracranial signals.",
+          "Evidence: Outperforms linear decoders across multiple tasks (e.g., speech detection, pitch) and generalizes to unseen subjects and electrode locations."
+        ],
+        "limitations": [
+          "Small dataset size (43.7 hours) compared to typical foundation models",
+          "Dependence on time-frequency representations rather than raw waveforms",
+          "Evaluation performed on a subset of the best-performing electrodes",
+          "Limited number of subjects (10)"
+        ],
+        "method": {
+          "architecture": "Transformer encoder",
+          "finetuning": "Linear probing or fine-tuning for downstream decoding tasks",
+          "objective": "Masked spectrogram reconstruction",
+          "pretraining": "Self-supervised pretraining on masked superlet/STFT spectrograms with content-aware loss"
+        },
+        "notes": "{\"chars\": 69806, \"error\": null, \"pages\": 22, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8068;max_tokens=8000",
+        "one_liner": "A self-supervised Transformer model for iEEG that learns general-purpose representations via masked spectrogram reconstruction.",
+        "open_source": {
+          "code_url": "https://github.com/czlwang/BrainBERT",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2023-02-28",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "BrainBERT: Self-supervised representation learning for intracranial recordings",
+        "unique_contribution": "Introduces a subject- and electrode-agnostic Transformer pretrained on masked intracranial spectrograms to improve sample-efficient neural decoding.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "BrainBERT: Self-supervised representation learning for intracranial recordings",
       "triage": {
         "confidence": 1.0,
@@ -47,7 +124,9 @@
   "stats": {
     "accepted": 1,
     "candidates": 26,
-    "summarized": 0
+    "summarized": 1
   },
-  "top_picks": []
+  "top_picks": [
+    "2302.14367"
+  ]
 }

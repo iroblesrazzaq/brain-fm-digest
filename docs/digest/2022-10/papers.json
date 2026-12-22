@@ -37,7 +37,7 @@
       ],
       "published_date": "2022-10-17",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "FIMP: Foundation Model-Informed Message Passing for Graph Neural Networks",
       "triage": {
         "confidence": 0.9,

@@ -244,8 +244,80 @@
         "eeg"
       ],
       "published_date": "2022-06-17",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2206.08496",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": 9.0,
+          "datasets": [
+            "EEG",
+            "EMG",
+            "ECG",
+            "Acceleration",
+            "Vibration"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes Time-Frequency Consistency (TF-C), a self-supervised pre-training method that aligns time-based and frequency-based embeddings of the same time series sample. By introducing frequency-based contrastive augmentations and a consistency loss, the model captures both temporal dynamics and spectral information. The method was evaluated across eight diverse time series datasets, including EEG and EMG, demonstrating significant performance gains in cross-domain transfer tasks compared to existing baselines.",
+        "evaluation": {
+          "benchmarks": [
+            "8 diverse time series datasets"
+          ],
+          "headline_results": [
+            "15.4% average F1 improvement in one-to-one transfer",
+            "8.4% average precision improvement in one-to-many transfer"
+          ],
+          "tasks": [
+            "One-to-one transfer",
+            "One-to-many transfer"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: A self-supervised pre-training framework (TF-C) that enforces consistency between time-based and frequency-based latent representations.",
+          "Method novelty: Employs dual contrastive encoders and novel frequency-spectrum augmentations to capture a broader range of temporal and spectral dynamics.",
+          "Evidence: Outperforms 8 baselines by 15.4% (F1) on average in one-to-one transfer and 8.4% (precision) in one-to-many transfer across diverse signals."
+        ],
+        "limitations": [
+          "Performance may depend heavily on the choice of frequency-based augmentations.",
+          "The effectiveness of transfer is limited by the spectral overlap between pre-training and target domains."
+        ],
+        "method": {
+          "architecture": "Dual-encoder system consisting of a time-domain contrastive encoder and a frequency-domain contrastive encoder.",
+          "finetuning": "Supervised fine-tuning on target downstream tasks using a small amount of labeled data.",
+          "objective": "A combination of contrastive instance discrimination for each encoder and a consistency loss to minimize the distance between the two embeddings.",
+          "pretraining": "Self-supervised pre-training using time-frequency consistency on large-scale unlabeled time series data."
+        },
+        "notes": "{\"chars\": 127853, \"error\": null, \"pages\": 32, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8201;max_tokens=8000",
+        "one_liner": "A self-supervised pre-training framework for time series that leverages consistency between time-domain and frequency-domain representations to improve cross-domain transfer.",
+        "open_source": {
+          "code_url": "https://github.com/mims-harvard/TFC-pretraining",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2022-06-17",
+        "tags": {
+          "backbone": [],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Self-Supervised Contrastive Pre-Training For Time Series via Time-Frequency Consistency",
+        "unique_contribution": "Introduces a self-supervised pre-training objective based on the consistency between time-domain and frequency-domain representations to improve generalizability across diverse time series domains.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Self-Supervised Contrastive Pre-Training For Time Series via Time-Frequency Consistency",
       "triage": {
         "confidence": 0.9,
@@ -294,7 +366,7 @@
       ],
       "published_date": "2022-06-17",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "The Sensorium competition on predicting large-scale mouse primary visual cortex activity",
       "triage": {
         "confidence": 0.9,
@@ -427,10 +499,11 @@
   "stats": {
     "accepted": 5,
     "candidates": 43,
-    "summarized": 3
+    "summarized": 4
   },
   "top_picks": [
     "2206.11417",
+    "2206.08496",
     "2206.06131",
     "2206.04727"
   ]

@@ -23,8 +23,75 @@
         "fmri"
       ],
       "published_date": "2021-11-01",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2111.01562",
+        "categories": [
+          "q-bio.NC",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Human Connectome Project (HCP)"
+          ],
+          "eeg_hours": null,
+          "subjects": 450.0
+        },
+        "detailed_summary": "The paper proposes a transfer learning framework using two architectures, 2D-DeepLight and 3D-DeepLight, pre-trained on the Human Connectome Project (HCP) dataset. The authors demonstrate that pre-training on a large-scale public dataset allows models to achieve higher decoding accuracy and faster convergence when transferred to independent cognitive tasks and fully independent fMRI datasets. Using Layer-wise Relevance Propagation (LRP), the study reveals that pre-trained models utilize complex combinations of both positively and negatively associated brain regions to decode cognitive states, offering a more nuanced representation than standard General Linear Models (GLM).",
+        "evaluation": {
+          "benchmarks": [
+            "HCP-WM (Working Memory)",
+            "Independent fMRI dataset"
+          ],
+          "headline_results": [
+            "Pre-trained models achieved higher accuracy (82-83%) on HCP-WM compared to non-pre-trained models (80-82%)",
+            "Significant performance gains observed when training data was limited to 1%-80% of the available set"
+          ],
+          "tasks": [
+            "Cognitive state decoding",
+            "Cross-dataset transfer"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model approach: Pre-trains 2D and 3D convolutional architectures on the HCP dataset to enable transfer learning for cognitive decoding.",
+          "Shows that pre-trained models consistently outperform models trained from scratch, particularly in low-data regimes, across held-out tasks and independent datasets.",
+          "Utilizes XAI (LRP) to show that pre-trained models leverage both positive and negative brain activity patterns to identify cognitive states."
+        ],
+        "limitations": [
+          "Pre-trained models may utilize fMRI data in counterintuitive ways that are difficult to interpret",
+          "Performance gains vary across different cognitive tasks, with some tasks showing less improvement",
+          "Heavy reliance on the availability of large-scale public datasets like HCP for pre-training",
+          "The 2D architecture requires slicing the brain, which potentially loses 3D spatial context"
+        ],
+        "method": {
+          "architecture": "2D-DeepLight (2D-CNN + Bi-LSTM) and 3D-DeepLight (3D-CNN + 1D-CNN + Global Average Pooling)",
+          "finetuning": "Weights are updated during transfer to a 7th HCP task (HCP-WM) and an independent fMRI dataset",
+          "objective": "Supervised classification of 16 cognitive states",
+          "pretraining": "Supervised training on 6 HCP experimental tasks using 400 subjects for training and 50 for validation"
+        },
+        "notes": "{\"chars\": 140660, \"error\": null, \"pages\": 44, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8050;max_tokens=8000",
+        "one_liner": "Evaluates the efficacy of deep transfer learning for whole-brain fMRI cognitive decoding using pre-training on the Human Connectome Project dataset.",
+        "open_source": {
+          "code_url": null,
+          "license": "unknown",
+          "weights_url": "Available upon request/publicly mentioned"
+        },
+        "paper_type": "method",
+        "published_date": "2021-11-01",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Evaluating deep transfer learning for whole-brain cognitive decoding",
+        "unique_contribution": "Systematically demonstrates that pre-training deep learning models on large-scale fMRI data significantly improves cognitive decoding performance and data efficiency on independent datasets.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Evaluating deep transfer learning for whole-brain cognitive decoding",
       "triage": {
         "confidence": 0.9,
@@ -43,7 +110,9 @@
   "stats": {
     "accepted": 1,
     "candidates": 29,
-    "summarized": 0
+    "summarized": 1
   },
-  "top_picks": []
+  "top_picks": [
+    "2111.01562"
+  ]
 }

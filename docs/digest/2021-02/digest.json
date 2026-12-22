@@ -1,11 +1,20 @@
 {
   "featured_paper": null,
   "month": "2021-02",
-  "sections": [],
+  "sections": [
+    {
+      "paper_ids": [
+        "2102.10106"
+      ],
+      "title": "method"
+    }
+  ],
   "stats": {
     "accepted": 1,
     "candidates": 40,
-    "summarized": 0
+    "summarized": 1
   },
-  "top_picks": []
+  "top_picks": [
+    "2102.10106"
+  ]
 }

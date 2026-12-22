@@ -22,7 +22,7 @@
       ],
       "published_date": "2023-08-01",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "ViT2EEG: Leveraging Hybrid Pretrained Vision Transformers for EEG Data",
       "triage": {
         "confidence": 0.9,

@@ -32,8 +32,79 @@
         "spikes"
       ],
       "published_date": "2021-02-19",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2102.10106",
+        "categories": [
+          "cs.LG",
+          "stat.ML"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Multi-unit neural recordings (Primates)",
+            "Multi-unit neural recordings (Rodents)"
+          ],
+          "eeg_hours": null,
+          "subjects": 4.0
+        },
+        "detailed_summary": "The paper proposes Mine Your Own vieW (MYOW), an SSL framework that extends the BYOL architecture by predicting representations of mined nearest-neighbor samples in addition to augmented views. This approach allows the model to leverage the inherent diversity of the dataset to build richer representations, especially in domains where effective augmentations are unknown. The method was validated on computer vision benchmarks and multi-unit neural recordings from primates and rodents, where it outperformed other SSL methods and sometimes supervised baselines in decoding movement and sleep stages.",
+        "evaluation": {
+          "benchmarks": [
+            "Neural decoding accuracy"
+          ],
+          "headline_results": [
+            "Outperformed other SSL approaches by over 10% in some cases",
+            "Surpassed supervised baselines on certain neural datasets"
+          ],
+          "tasks": [
+            "Movement prediction from motor cortex",
+            "Sleep stage prediction from V1 and hippocampus"
+          ]
+        },
+        "key_points": [
+          "New spiking population foundation model method: Uses across-sample prediction to mine similar neural states as positive views for self-supervision.",
+          "Employs a cascaded dual projector architecture to integrate both traditional augmentations and mined dataset neighbors.",
+          "Demonstrates superior performance in decoding motor cortex movement and V1/hippocampus sleep stages compared to BYOL and SimCLR."
+        ],
+        "limitations": [
+          "Reliance on the quality of the initial representation space for effective nearest-neighbor mining.",
+          "Computational overhead of performing k-nearest neighbor searches during training.",
+          "Potential for representation collapse if the mining process selects samples that are too similar.",
+          "Sensitivity to the choice of the weight lambda for the mining loss."
+        ],
+        "method": {
+          "architecture": "Cascaded dual projector based on BYOL (online and target networks)",
+          "finetuning": "Linear readouts for downstream decoding tasks",
+          "objective": "Minimize distance between augmented views and mined nearest-neighbor views",
+          "pretraining": "Self-supervised pretraining on CV and neural datasets"
+        },
+        "notes": "{\"chars\": 67490, \"error\": null, \"pages\": 22, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8077;max_tokens=8000",
+        "one_liner": "A self-supervised learning method that mines similar samples from the dataset to serve as diverse positive views for representation learning.",
+        "open_source": {
+          "code_url": "https://nerdslab.github.io/myow/",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2021-02-19",
+        "tags": {
+          "backbone": [],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Mine Your Own vieW: Self-Supervised Learning Through Across-Sample Prediction",
+        "unique_contribution": "Introduces a cascaded dual projector architecture that adaptively mines nearest-neighbor samples in the latent space to act as positive examples, reducing reliance on manual augmentations.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Mine Your Own vieW: Self-Supervised Learning Through Across-Sample Prediction",
       "triage": {
         "confidence": 0.9,
@@ -52,7 +123,9 @@
   "stats": {
     "accepted": 1,
     "candidates": 40,
-    "summarized": 0
+    "summarized": 1
   },
-  "top_picks": []
+  "top_picks": [
+    "2102.10106"
+  ]
 }

@@ -7,8 +7,8 @@
       "href": "digest/2026-12/index.html",
       "json_path": "digest/2026-12/papers.json",
       "modality_counts": {
-        "eeg": 11,
-        "fmri": 0,
+        "eeg": 10,
+        "fmri": 2,
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
@@ -16,11 +16,11 @@
       },
       "month": "2026-12",
       "month_label": "December 2026",
-      "month_rev": "310325f86b7be5e9",
+      "month_rev": "5c260ebab3c4166c",
       "stats": {
-        "accepted": 11,
-        "candidates": 35,
-        "summarized": 11
+        "accepted": 12,
+        "candidates": 128,
+        "summarized": 6
       }
     },
     {
@@ -1157,7 +1157,7 @@
       },
       "month": "2023-08",
       "month_label": "August 2023",
-      "month_rev": "2de20cd35eb9dc78",
+      "month_rev": "7dfce08f86bc597c",
       "stats": {
         "accepted": 4,
         "candidates": 53,
@@ -1283,7 +1283,7 @@
       }
     },
     {
-      "empty_state": "no_summaries",
+      "empty_state": "has_papers",
       "featured": null,
       "href": "digest/2023-02/index.html",
       "json_path": "digest/2023-02/papers.json",
@@ -1297,11 +1297,11 @@
       },
       "month": "2023-02",
       "month_label": "February 2023",
-      "month_rev": "69eec85081088eb2",
+      "month_rev": "a2a47330880361dd",
       "stats": {
         "accepted": 1,
         "candidates": 26,
-        "summarized": 0
+        "summarized": 1
       }
     },
     {
@@ -1393,7 +1393,7 @@
       },
       "month": "2022-10",
       "month_label": "October 2022",
-      "month_rev": "d617e2e720cbc5ec",
+      "month_rev": "74f6ae284971616a",
       "stats": {
         "accepted": 2,
         "candidates": 49,
@@ -1481,11 +1481,11 @@
       },
       "month": "2022-06",
       "month_label": "June 2022",
-      "month_rev": "8d37cc24da9b82b8",
+      "month_rev": "d61238e3d9185b05",
       "stats": {
         "accepted": 5,
         "candidates": 43,
-        "summarized": 3
+        "summarized": 4
       }
     },
     {
@@ -1541,7 +1541,7 @@
       }
     },
     {
-      "empty_state": "no_summaries",
+      "empty_state": "has_papers",
       "featured": null,
       "href": "digest/2022-03/index.html",
       "json_path": "digest/2022-03/papers.json",
@@ -1555,11 +1555,11 @@
       },
       "month": "2022-03",
       "month_label": "March 2022",
-      "month_rev": "43ce386ff0a60a11",
+      "month_rev": "e8e62056145b155d",
       "stats": {
         "accepted": 1,
         "candidates": 31,
-        "summarized": 0
+        "summarized": 1
       }
     },
     {
@@ -1629,7 +1629,7 @@
       }
     },
     {
-      "empty_state": "no_summaries",
+      "empty_state": "has_papers",
       "featured": null,
       "href": "digest/2021-11/index.html",
       "json_path": "digest/2021-11/papers.json",
@@ -1643,11 +1643,11 @@
       },
       "month": "2021-11",
       "month_label": "November 2021",
-      "month_rev": "3569e95c1283ab53",
+      "month_rev": "64c06e961ee4afb2",
       "stats": {
         "accepted": 1,
         "candidates": 29,
-        "summarized": 0
+        "summarized": 1
       }
     },
     {
@@ -1827,7 +1827,7 @@
       }
     },
     {
-      "empty_state": "no_summaries",
+      "empty_state": "has_papers",
       "featured": null,
       "href": "digest/2021-02/index.html",
       "json_path": "digest/2021-02/papers.json",
@@ -1841,11 +1841,11 @@
       },
       "month": "2021-02",
       "month_label": "February 2021",
-      "month_rev": "1a7b2e865c9890a8",
+      "month_rev": "cc3daad499e6fda5",
       "stats": {
         "accepted": 1,
         "candidates": 40,
-        "summarized": 0
+        "summarized": 1
       }
     },
     {
