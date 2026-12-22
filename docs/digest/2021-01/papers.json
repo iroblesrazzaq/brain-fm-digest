@@ -3,6 +3,13 @@
   "month": "2021-01",
   "papers": [
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
       "arxiv_id": "2101.12037v1",
       "arxiv_id_base": "2101.12037",
       "authors": [
@@ -19,6 +26,9 @@
         "abs": "http://arxiv.org/abs/2101.12037v1",
         "pdf": "https://arxiv.org/pdf/2101.12037v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2021-01-28",
       "summary": {
         "arxiv_id_base": "2101.12037",
@@ -109,17 +119,21 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Uses massive EEG datasets to develop a single pre-trained model for general encephalography modelling.",
-          "Explicitly demonstrates transferability across different hardware, subjects, and tasks.",
-          "Provides reusable representations intended for fine-tuning across a variety of downstream BCI and EEG classification tasks."
+          "Uses contrastive self-supervised learning on massive EEG datasets to learn general representations",
+          "Explicitly adapts language modeling (LM) paradigms to create encephalography modelling (EM)",
+          "Demonstrates a single pre-trained model capable of generalizing across novel hardware, subjects, and tasks",
+          "Shows the model can be fine-tuned for a variety of downstream BCI and EEG classification tasks"
         ]
       }
     }
   ],
   "stats": {
     "accepted": 1,
-    "candidates": 1,
+    "candidates": 26,
     "summarized": 1
   },
   "top_picks": [

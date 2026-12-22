@@ -1297,7 +1297,7 @@
       },
       "month": "2023-02",
       "month_label": "February 2023",
-      "month_rev": "56b1c1e9ab3e122e",
+      "month_rev": "69eec85081088eb2",
       "stats": {
         "accepted": 1,
         "candidates": 26,
@@ -1393,7 +1393,7 @@
       },
       "month": "2022-10",
       "month_label": "October 2022",
-      "month_rev": "74f6ae284971616a",
+      "month_rev": "d617e2e720cbc5ec",
       "stats": {
         "accepted": 2,
         "candidates": 49,
@@ -1481,7 +1481,7 @@
       },
       "month": "2022-06",
       "month_label": "June 2022",
-      "month_rev": "f6d2f0a237d285b4",
+      "month_rev": "8d37cc24da9b82b8",
       "stats": {
         "accepted": 5,
         "candidates": 43,
@@ -1643,7 +1643,7 @@
       },
       "month": "2021-11",
       "month_label": "November 2021",
-      "month_rev": "4d2718ddd202f3dc",
+      "month_rev": "3569e95c1283ab53",
       "stats": {
         "accepted": 1,
         "candidates": 29,
@@ -1797,10 +1797,10 @@
       },
       "month": "2021-04",
       "month_label": "April 2021",
-      "month_rev": "4591dd69f606319e",
+      "month_rev": "d6ce5094ce873ffa",
       "stats": {
         "accepted": 0,
-        "candidates": 2,
+        "candidates": 21,
         "summarized": 0
       }
     },
@@ -1819,15 +1819,15 @@
       },
       "month": "2021-03",
       "month_label": "March 2021",
-      "month_rev": "156f6048a82258be",
+      "month_rev": "b0dfa84b7647f33b",
       "stats": {
         "accepted": 0,
-        "candidates": 2,
+        "candidates": 24,
         "summarized": 0
       }
     },
     {
-      "empty_state": "no_accepts",
+      "empty_state": "no_summaries",
       "featured": null,
       "href": "digest/2021-02/index.html",
       "json_path": "digest/2021-02/papers.json",
@@ -1837,14 +1837,14 @@
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
-        "spikes": 0
+        "spikes": 1
       },
       "month": "2021-02",
       "month_label": "February 2021",
-      "month_rev": "4d4092c73aef5f00",
+      "month_rev": "1a7b2e865c9890a8",
       "stats": {
-        "accepted": 0,
-        "candidates": 4,
+        "accepted": 1,
+        "candidates": 40,
         "summarized": 0
       }
     },
@@ -1871,10 +1871,10 @@
       },
       "month": "2021-01",
       "month_label": "January 2021",
-      "month_rev": "79652b4ba5fcf3bf",
+      "month_rev": "74bcbb394ef0cd1f",
       "stats": {
         "accepted": 1,
-        "candidates": 1,
+        "candidates": 26,
         "summarized": 1
       }
     }

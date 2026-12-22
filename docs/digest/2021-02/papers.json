@@ -1,10 +1,57 @@
 {
   "featured_paper_id": null,
   "month": "2021-02",
-  "papers": [],
+  "papers": [
+    {
+      "arxiv_id": "2102.10106v3",
+      "arxiv_id_base": "2102.10106",
+      "authors": [
+        "Mehdi Azabou",
+        "Mohammad Gheshlaghi Azar",
+        "Ran Liu",
+        "Chi-Heng Lin",
+        "Erik C. Johnson",
+        "Kiran Bhaskaran-Nair",
+        "Max Dabagia",
+        "Bernardo Avila-Pires",
+        "Lindsey Kitchell",
+        "Keith B. Hengen",
+        "William Gray-Roncal",
+        "Michal Valko",
+        "Eva L. Dyer"
+      ],
+      "categories": [
+        "cs.LG",
+        "stat.ML"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2102.10106v3",
+        "pdf": "https://arxiv.org/pdf/2102.10106v3"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2021-02-19",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "Mine Your Own vieW: Self-Supervised Learning Through Across-Sample Prediction",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Introduces a self-supervised learning (SSL) approach (MYOW) for building rich representations.",
+          "Applied to multi-unit neural recordings to build representations where augmentations are limited.",
+          "Outperforms other SSL approaches and supervised baselines on neuroscience data."
+        ]
+      }
+    }
+  ],
   "stats": {
-    "accepted": 0,
-    "candidates": 4,
+    "accepted": 1,
+    "candidates": 40,
     "summarized": 0
   },
   "top_picks": []

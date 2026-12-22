@@ -28,7 +28,7 @@
       ],
       "published_date": "2023-02-28",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "BrainBERT: Self-supervised representation learning for intracranial recordings",
       "triage": {
         "confidence": 1.0,
