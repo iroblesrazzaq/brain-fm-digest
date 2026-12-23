@@ -115,10 +115,48 @@
           "Describes a specific self-supervised representation learning method without evidence of foundation-model scale or scope"
         ]
       }
+    },
+    {
+      "arxiv_id": "2204.12440v2",
+      "arxiv_id_base": "2204.12440",
+      "authors": [
+        "Di Wu",
+        "Siyuan Li",
+        "Jie Yang",
+        "Mohamad Sawan"
+      ],
+      "categories": [
+        "eess.SP",
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2204.12440v2",
+        "pdf": "https://arxiv.org/pdf/2204.12440v2"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2022-04-20",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Neuro-BERT: Rethinking Masked Autoencoding for Self-supervised Neurological Pretraining",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Proposes a self-supervised pre-training framework (Neuro-BERT) based on masked autoencoding for neurological signals",
+          "Explicitly mentions the goal of creating pre-trained models for various downstream tasks like sleep stage classification and gesture recognition",
+          "Evaluates the framework on several benchmark datasets to demonstrate generalizability across tasks"
+        ]
+      }
     }
   ],
   "stats": {
-    "accepted": 1,
+    "accepted": 2,
     "candidates": 29,
     "summarized": 1
   },

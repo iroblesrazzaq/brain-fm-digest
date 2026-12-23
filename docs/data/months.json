@@ -1524,7 +1524,7 @@
       "href": "digest/2022-04/index.html",
       "json_path": "digest/2022-04/papers.json",
       "modality_counts": {
-        "eeg": 1,
+        "eeg": 2,
         "fmri": 0,
         "fnirs": 0,
         "ieeg": 0,
@@ -1533,9 +1533,9 @@
       },
       "month": "2022-04",
       "month_label": "April 2022",
-      "month_rev": "b613ffe95ba639be",
+      "month_rev": "11d7406bacf10149",
       "stats": {
-        "accepted": 1,
+        "accepted": 2,
         "candidates": 29,
         "summarized": 1
       }
