@@ -1,18 +1,18 @@
 {
   "affected_months": [
-    "2021-02",
-    "2021-11",
-    "2022-03",
+    "2022-04",
     "2022-06",
-    "2022-10",
-    "2023-02",
     "2023-08",
+    "2023-10",
+    "2024-06",
+    "2024-12",
+    "2025-02",
     "2026-12"
   ],
-  "last_query_end_utc": "2026-12-22T17:28:08Z",
-  "last_success_utc": "2026-12-22T17:28:08Z",
-  "papers_accepted": 12,
-  "papers_fetched": 34,
-  "run_id": "2026-12-22T17:28:08Z",
+  "last_query_end_utc": "2026-12-23T17:08:31Z",
+  "last_success_utc": "2026-12-23T17:08:31Z",
+  "papers_accepted": 23,
+  "papers_fetched": 4,
+  "run_id": "2026-12-23T17:08:31Z",
   "version": 1
 }
