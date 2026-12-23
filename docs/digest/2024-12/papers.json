@@ -516,8 +516,69 @@
         "eeg"
       ],
       "published_date": "2024-12-23",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2412.17478",
+        "categories": [
+          "eess.SP",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes a signal transformation method to combine multiple low-bandwidth EEG channels into a single high-bandwidth channel, similar to audio. This transformation is bi-directional and lossless, allowing the use of existing pre-trained single-channel foundation models, such as VGGish, for multi-channel EEG analysis. The authors demonstrate the utility of this approach using publicly available EEG datasets to bridge the gap between multi-channel brain signals and single-channel audio models.",
+        "evaluation": {
+          "benchmarks": [
+            "Publicly available EEG datasets"
+          ],
+          "headline_results": [
+            "Demonstrated utility of the signal transformation for multi-channel EEG analysis"
+          ],
+          "tasks": [
+            "EEG signal analysis"
+          ]
+        },
+        "key_points": [
+          "Proposes a bi-directional transformation to convert multi-channel low-bandwidth EEG into a single-channel high-bandwidth signal.",
+          "Enables the application of pre-trained single-channel audio models (e.g., VGGish) to multi-channel brain data.",
+          "Ensures that the original multi-channel signals can be perfectly reconstructed from the transformed single-channel signal."
+        ],
+        "limitations": [
+          "Relies on the assumption that audio-pretrained models can extract meaningful features from transformed EEG signals.",
+          "Potential spectral mismatch between natural audio and transformed EEG data.",
+          "Lack of comprehensive quantitative benchmarking against state-of-the-art multi-channel EEG models in the provided text."
+        ],
+        "method": {
+          "architecture": "Bi-directional signal transformation mapping multi-channel EEG to a single-channel high-bandwidth signal, integrated with pre-trained audio models.",
+          "finetuning": "unknown",
+          "objective": "Lossless signal transformation for feature extraction",
+          "pretraining": "Uses existing pre-trained audio foundation models (e.g., VGGish)"
+        },
+        "notes": "{\"chars\": 37894, \"error\": null, \"pages\": 13, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8028;max_tokens=8000",
+        "one_liner": "A bi-directional signal transformation that converts multi-channel low-bandwidth EEG into a single-channel high-bandwidth signal to enable the use of pre-trained audio models.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2024-12-23",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [],
+          "tokenization": [],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Signal Transformation for Effective Multi-Channel Signal Processing",
+        "unique_contribution": "A lossless, bi-directional transformation that maps multi-channel EEG signals to a single-channel high-bandwidth format to leverage pre-trained audio foundation models.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Signal Transformation for Effective Multi-Channel Signal Processing",
       "triage": {
         "confidence": 0.9,
@@ -641,13 +702,13 @@
   "stats": {
     "accepted": 6,
     "candidates": 66,
-    "summarized": 5
+    "summarized": 6
   },
   "top_picks": [
     "2412.09758",
     "2412.07236",
     "2501.00504",
-    "2412.11695",
-    "2412.07264"
+    "2412.17478",
+    "2412.11695"
   ]
 }

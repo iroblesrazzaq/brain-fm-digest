@@ -138,8 +138,76 @@
         "eeg"
       ],
       "published_date": "2022-04-20",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2204.12440",
+        "categories": [
+          "eess.SP",
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "Neuro-BERT proposes a self-supervised pre-training framework for neurological signals, such as EEG and sEMG, based on masked autoencoding in the Fourier domain. It introduces a Fourier Inversion Prediction (FIP) task where the model predicts the phase and amplitude of masked signal segments to reconstruct the original signal via the inverse Fourier transform. The framework utilizes a simple transformer encoder and avoids the need for complex data augmentations or siamese architectures, demonstrating improved performance on sleep stage classification and gesture recognition tasks.",
+        "evaluation": {
+          "benchmarks": [],
+          "headline_results": [
+            "Outperforms contrastive-based methods on neurological signal benchmarks"
+          ],
+          "tasks": [
+            "Sleep stage classification",
+            "Gesture recognition"
+          ]
+        },
+        "key_points": [
+          "Introduces Neuro-BERT, a transformer-based foundation model for neurological signals pre-trained via masked autoencoding.",
+          "Employs Fourier Inversion Prediction (FIP) to predict phase and amplitude, eliminating the need for hand-crafted data augmentations.",
+          "Demonstrates performance gains on downstream tasks including EEG-based sleep stage classification and sEMG-based gesture recognition."
+        ],
+        "limitations": [
+          "Neurological signals are informatively sparse, which can hinder the learning of generic representations.",
+          "The effectiveness of the model is demonstrated on specific benchmarks, and generalizability across all neurological signal types is not fully explored."
+        ],
+        "method": {
+          "architecture": "Transformer encoder",
+          "finetuning": "Downstream task-specific heads for classification",
+          "objective": "Fourier Inversion Prediction (FIP) - predicting phase and amplitude of masked segments",
+          "pretraining": "Masked autoencoding in the Fourier domain"
+        },
+        "notes": "{\"chars\": 63558, \"error\": null, \"pages\": 11, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8131;max_tokens=8000",
+        "one_liner": "A self-supervised pre-training framework for neurological signals using Fourier Inversion Prediction to reconstruct masked signal segments.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2022-04-20",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Neuro-BERT: Rethinking Masked Autoencoding for Self-supervised Neurological Pretraining",
+        "unique_contribution": "Introduces Fourier Inversion Prediction (FIP) as a pre-training task that reconstructs masked neurological signals by predicting their Fourier spectrum components.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Neuro-BERT: Rethinking Masked Autoencoding for Self-supervised Neurological Pretraining",
       "triage": {
         "confidence": 0.9,
@@ -158,9 +226,10 @@
   "stats": {
     "accepted": 2,
     "candidates": 29,
-    "summarized": 1
+    "summarized": 2
   },
   "top_picks": [
+    "2204.12440",
     "2204.03272"
   ]
 }

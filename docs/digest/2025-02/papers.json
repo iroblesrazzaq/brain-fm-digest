@@ -127,6 +127,13 @@
       }
     },
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
       "arxiv_id": "2502.03198v3",
       "arxiv_id_base": "2502.03198",
       "authors": [
@@ -149,8 +156,83 @@
         "spikes"
       ],
       "published_date": "2025-02-05",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2502.03198",
+        "categories": [
+          "q-bio.NC",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 4.0,
+          "datasets": [
+            "Blue Brain Project (BBP) L6",
+            "Hybrid",
+            "WaveClus",
+            "IBL Neuropixels"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "SimSort proposes a data-driven pipeline for spike sorting consisting of a Transformer-based spike detector and a GRU-based spike identification encoder trained via contrastive learning. Unlike traditional heuristic methods, it is pretrained on a massive synthetic dataset of over 40,000 neurons generated from Blue Brain Project models. The framework demonstrates superior zero-shot performance on multiple benchmarks, including the Hybrid and WaveClus datasets, particularly in low SNR and high-variability scenarios.",
+        "evaluation": {
+          "benchmarks": [
+            "BBP L6",
+            "Hybrid",
+            "WaveClus",
+            "IBL Neuropixels"
+          ],
+          "headline_results": [
+            "Outperformed KiloSort and MountainSort in zero-shot performance on Hybrid and WaveClus datasets",
+            "Demonstrated robustness in low SNR scenarios"
+          ],
+          "tasks": [
+            "Spike Detection",
+            "Spike Identification (Sorting)"
+          ]
+        },
+        "key_points": [
+          "New spikes foundation model: SimSort is a pretraining framework for automated spike sorting that eliminates the need for hand-tuned parameters.",
+          "Methodology: Combines a Transformer for spike detection with a GRU encoder using contrastive learning for robust waveform representation.",
+          "Evidence: Achieves state-of-the-art zero-shot performance on simulated (BBP L6) and real-world synthetic (Hybrid, WaveClus) benchmarks."
+        ],
+        "limitations": [
+          "Reliance on the biological realism of the BBP simulation models",
+          "Evaluation on real-world data is primarily through synthetic datasets based on real recordings",
+          "Current pipeline is specifically optimized for Tetrode recordings"
+        ],
+        "method": {
+          "architecture": "Transformer-based detector and GRU-based identification encoder",
+          "finetuning": "Zero-shot application to real-world synthetic benchmarks",
+          "objective": "Binary Cross-Entropy for detection; Triplet Contrastive Loss for identification",
+          "pretraining": "Pretrained on 8192 simulated trials from BBP models containing >40,000 neurons"
+        },
+        "notes": "{\"chars\": 71689, \"error\": null, \"pages\": 32, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8083;max_tokens=8000",
+        "one_liner": "A pretraining framework for automated spike sorting that leverages large-scale biologically realistic simulations to achieve zero-shot generalization to real-world neural recordings.",
+        "open_source": {
+          "code_url": "https://SimSortTool.github.io",
+          "license": "unknown",
+          "weights_url": "https://SimSortTool.github.io"
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-02-05",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "SimSort: A Data-Driven Framework for Spike Sorting by Large-Scale Electrophysiology Simulation",
+        "unique_contribution": "Introduces a simulation-driven pretraining paradigm that enables zero-shot transfer from synthetic electrophysiology data to real-world spike sorting tasks.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "SimSort: A Data-Driven Framework for Spike Sorting by Large-Scale Electrophysiology Simulation",
       "triage": {
         "confidence": 0.9,
@@ -1139,7 +1221,7 @@
   "stats": {
     "accepted": 11,
     "candidates": 86,
-    "summarized": 9
+    "summarized": 11
   },
   "top_picks": [
     "2502.21086",

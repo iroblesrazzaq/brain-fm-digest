@@ -4,7 +4,8 @@
   "sections": [
     {
       "paper_ids": [
-        "2204.03272"
+        "2204.03272",
+        "2204.12440"
       ],
       "title": "new_model"
     }
@@ -12,9 +13,10 @@
   "stats": {
     "accepted": 2,
     "candidates": 29,
-    "summarized": 1
+    "summarized": 2
   },
   "top_picks": [
+    "2204.12440",
     "2204.03272"
   ]
 }

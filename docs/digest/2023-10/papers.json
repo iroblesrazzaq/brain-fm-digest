@@ -3,6 +3,13 @@
   "month": "2023-10",
   "papers": [
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
       "arxiv_id": "2310.16046v1",
       "arxiv_id_base": "2310.16046",
       "authors": [
@@ -29,8 +36,79 @@
         "spikes"
       ],
       "published_date": "2023-10-24",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2310.16046",
+        "categories": [
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 29453.0,
+          "datasets": [
+            "NHP Motor Cortex"
+          ],
+          "eeg_hours": 100.0,
+          "subjects": 9.0
+        },
+        "detailed_summary": "The paper proposes POYO, a framework that tokenizes individual spikes as events to handle the lack of neuron correspondence across different recording sessions. It employs a PerceiverIO architecture to compress these sparse spike tokens into a latent space, using rotary position embeddings to preserve temporal structure. The model is pretrained on large-scale non-human primate spiking data and demonstrates superior few-shot adaptation to new sessions via a 'unit identification' process that learns embeddings for new neurons while keeping the core model frozen.",
+        "evaluation": {
+          "benchmarks": [
+            "Center-Out (CO) reach task",
+            "Random Target (RT) reach task"
+          ],
+          "headline_results": [
+            "POYO-mp outperforms single-session models and baselines (Wiener, GRU, MLP) in R^2 for velocity decoding."
+          ],
+          "tasks": [
+            "Hand velocity decoding"
+          ]
+        },
+        "key_points": [
+          "New spiking population foundation model: POYO uses a novel event-based tokenization and PerceiverIO backbone to scale neural decoding across multiple animals and sessions.",
+          "Method novelty: Employs a 'unit identification' strategy to map new, unidentified neurons into a pretrained embedding space via gradient descent.",
+          "Evidence: Pretraining on 178 sessions from 9 NHPs improves hand velocity decoding (R^2) on unseen sessions compared to single-session models and traditional baselines."
+        ],
+        "limitations": [
+          "Evaluation is limited to motor cortical regions (M1, PMd, S1).",
+          "Only tested on non-human primate data.",
+          "The unit identification process requires some labeled data for gradient descent."
+        ],
+        "method": {
+          "architecture": "PerceiverIO backbone with cross-attention for input compression and rotary position encoding (RoPE).",
+          "finetuning": "Unit identification via gradient descent on neuron embeddings or full-model finetuning.",
+          "objective": "Supervised hand velocity decoding across multiple sessions.",
+          "pretraining": "Trained on aggregated spiking data from 178 sessions across 9 NHPs."
+        },
+        "notes": "{\"chars\": 73020, \"error\": null, \"pages\": 20, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8093;max_tokens=8000",
+        "one_liner": "A scalable framework for neural population decoding that uses spike-based tokenization and a PerceiverIO backbone to enable pretraining across diverse sessions and animals.",
+        "open_source": {
+          "code_url": "https://poyo-brain.github.io",
+          "license": "unknown",
+          "weights_url": "https://poyo-brain.github.io"
+        },
+        "paper_type": "new_model",
+        "published_date": "2023-10-24",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens",
+            "discrete-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "A Unified, Scalable Framework for Neural Population Decoding",
+        "unique_contribution": "Introduces a spike-based tokenization and PerceiverIO-based architecture that allows for pretraining on neural population data across different animals and sessions without requiring fixed neuron correspondence.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "A Unified, Scalable Framework for Neural Population Decoding",
       "triage": {
         "confidence": 1.0,
@@ -165,9 +243,10 @@
   "stats": {
     "accepted": 2,
     "candidates": 62,
-    "summarized": 1
+    "summarized": 2
   },
   "top_picks": [
-    "2311.00136"
+    "2311.00136",
+    "2310.16046"
   ]
 }

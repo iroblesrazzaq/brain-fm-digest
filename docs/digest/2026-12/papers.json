@@ -24,8 +24,85 @@
         "fmri"
       ],
       "published_date": "2026-12-01",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2612.01183",
+        "categories": [
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 14692.0,
+          "datasets": [
+            "LAION-fMRI",
+            "NSD"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "Noema proposes a shared Transformer encoder-decoder architecture trained on images, fMRI responses, and captions using multimodal masked modeling. Unlike prior work that employs separate specialist models for encoding and decoding, Noema treats these tasks as conditional predictions of a single joint distribution, enabling a new 'region completion' capability where missing brain activity is predicted from partial measurements. Evaluation on LAION-fMRI and NSD datasets shows superior performance in encoding and completion, and the model can simulate between-region correlations during in silico perturbations to screen hypotheses about brain interactions.",
+        "evaluation": {
+          "benchmarks": [
+            "LAION-fMRI",
+            "NSD"
+          ],
+          "headline_results": [
+            "Highest mean encoding and image-conditioned completion scores",
+            "Superior generalization to OOD images compared to baselines"
+          ],
+          "tasks": [
+            "Encoding",
+            "Decoding (Image/Caption)",
+            "Region Completion",
+            "In silico perturbation"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: Noema integrates encoding, decoding, and region completion into a single promptable Transformer architecture.",
+          "Achieves state-of-the-art mean encoding and image-conditioned completion scores on 7T fMRI datasets (LAION-fMRI and NSD).",
+          "Enables in silico perturbation experiments that reproduce between-region correlations more accurately than ridge regression baselines."
+        ],
+        "limitations": [
+          "Trained separately on two datasets rather than a single massive cross-dataset model.",
+          "Performance on OOD images still relies heavily on the quality of the input prompt.",
+          "The 'digital brain' simulation is currently limited to the visual system.",
+          "Reliance on high-field (7T) fMRI data may limit generalizability to lower-field clinical scanners."
+        ],
+        "method": {
+          "architecture": "Shared Transformer encoder-decoder",
+          "finetuning": "None specified",
+          "objective": "Multimodal masked modeling",
+          "pretraining": "Joint training on images, fMRI responses, and captions"
+        },
+        "notes": "{\"chars\": 98119, \"error\": null, \"pages\": 26, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8187;max_tokens=8000",
+        "one_liner": "A unified, promptable Transformer model for fMRI encoding, decoding, and region completion.",
+        "open_source": {
+          "code_url": "https://ppwangyc.github.io/projects/noema",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-12-01",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Noema: Toward a Digital Visual Brain with One Promptable Model",
+        "unique_contribution": "Unifies brain encoding, decoding, and region completion into a single promptable Transformer model capable of simulating brain region interactions in silico.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Noema: Toward a Digital Visual Brain with One Promptable Model",
       "triage": {
         "confidence": 0.9,
@@ -37,6 +114,134 @@
           "Uses 7T fMRI data as the primary data source.",
           "Proposes a unified, promptable Transformer model that integrates multiple tasks (encoding, decoding, and completion) rather than task-specific systems.",
           "Aims to create a 'digital visual brain' for in silico experiments, indicating a general-purpose, reusable representation."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.03068v1",
+      "arxiv_id_base": "2612.03068",
+      "authors": [
+        "Zi Liang",
+        "Haibo He",
+        "Peng Hu",
+        "Lian Li",
+        "Yisu Dong",
+        "Zebang Cheng",
+        "Qiang Lu",
+        "Biqing Huang",
+        "Nan Lin"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CV",
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.03068v1",
+        "pdf": "https://arxiv.org/pdf/2612.03068v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-12-02",
+      "summary": {
+        "arxiv_id_base": "2612.03068",
+        "categories": [
+          "cs.LG",
+          "cs.CV",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "TUAB",
+            "TUEV",
+            "ISRUC",
+            "HMC",
+            "FACED",
+            "SEED-V",
+            "PhysioNet-MI",
+            "SHU-MI",
+            "BCIC2020-3",
+            "Mumtaz2016",
+            "MentalArithmetic",
+            "CHB-MIT"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes 'phase-interleaved temporal folding,' a bijective transformation that reshapes EEG channel-time segments into 2D tensors suitable for vision backbones. Unlike typical EEG foundation models, this approach leverages off-the-shelf ImageNet and DINOv3 weights through full fine-tuning. Evaluation across 12 benchmarks shows that a vision-pretrained ConvNeXt-Tiny outperforms the strongest existing EEG foundation models on 8 of the 12 datasets.",
+        "evaluation": {
+          "benchmarks": [
+            "12 heterogeneous EEG datasets"
+          ],
+          "headline_results": [
+            "ConvNeXt-Tiny outperformed the strongest EEG foundation model on 8 of 12 benchmarks."
+          ],
+          "tasks": [
+            "EEG decoding",
+            "Cross-modal transfer"
+          ]
+        },
+        "key_points": [
+          "New EEG decoding method: Uses a reversible temporal folding interface to map EEG data into a 2D format compatible with vision backbones.",
+          "Strong performance: A vision-pretrained ConvNeXt-Tiny exceeds the strongest published EEG foundation models on 8 of 12 heterogeneous benchmarks.",
+          "Baseline shift: Demonstrates that visual initialization and sample ordering are critical, challenging the necessity of EEG-specific pretraining for many tasks."
+        ],
+        "limitations": [
+          "Requires full fine-tuning of the backbone for optimal performance.",
+          "Performance varies across different fold factors (P).",
+          "Does not introduce a new EEG-specific pretraining objective.",
+          "Dependence on the quality of the initial vision weights."
+        ],
+        "method": {
+          "architecture": "Vision backbones (ConvNeXt-Tiny, ViT-Small, EfficientNet-B0) with a parameter-free temporal folding interface.",
+          "finetuning": "Full fine-tuning of the backbone weights on EEG data.",
+          "objective": "Supervised fine-tuning for downstream EEG decoding tasks.",
+          "pretraining": "ImageNet and DINOv3 vision pretraining."
+        },
+        "notes": "{\"chars\": 119718, \"error\": null, \"pages\": 29, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8024;max_tokens=8000",
+        "one_liner": "A parameter-free reversible interface that enables vision-pretrained backbones to achieve state-of-the-art EEG decoding without EEG-specific pretraining.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-12-02",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Strong EEG Decoding without EEG-Specific Pretraining: A Simple Reversible Interface for Vision Backbones",
+        "unique_contribution": "Introduces a lossless, parameter-free temporal folding interface that allows vision-pretrained models to serve as a powerful cross-modal baseline for EEG decoding.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Strong EEG Decoding without EEG-Specific Pretraining: A Simple Reversible Interface for Vision Backbones",
+      "triage": {
+        "confidence": 0.95,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Uses EEG recordings as the primary data source for decoding benchmarks.",
+          "Applies vision foundation models (ImageNet, DINOv3) to EEG data via a reversible interface.",
+          "Explicitly compares the performance of cross-modal pretrained models against existing EEG-specific foundation models."
         ]
       }
     },
@@ -164,6 +369,114 @@
       }
     },
     {
+      "arxiv_id": "2612.05228v1",
+      "arxiv_id_base": "2612.05228",
+      "authors": [
+        "Jasmeet Singh Bindra",
+        "Siddharth Panwar"
+      ],
+      "categories": [
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.05228v1",
+        "pdf": "https://arxiv.org/pdf/2612.05228v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-12-03",
+      "summary": {
+        "arxiv_id_base": "2612.05228",
+        "categories": [
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": 19.0,
+          "datasets": [
+            "TDBRAIN",
+            "Malaysia cohort",
+            "China cohort",
+            "USA cohort"
+          ],
+          "eeg_hours": null,
+          "subjects": 968.0
+        },
+        "detailed_summary": "The paper evaluates seven EEG foundation models and 14 baselines across psychiatric classification tasks using the TDBRAIN dataset and three external cohorts from Malaysia, China, and the US. It investigates whether high case-control accuracy translates to differential diagnosis, rTMS prognosis, and zero-shot cross-site transfer. Results demonstrate that while some models achieve high internal AUROC, they fail on clinical specificity tasks and exhibit poor external generalization, with LaBraM showing the most robust but modest transfer.",
+        "evaluation": {
+          "benchmarks": [
+            "TDBRAIN release 3.1",
+            "External multi-site cohorts"
+          ],
+          "headline_results": [
+            "Internal MDD AUROC up to 0.923 (Riemannian) and 0.843 (REVE)",
+            "Within-clinic tasks performed near chance (0.427-0.591 AUROC)",
+            "LaBraM achieved the best mean external AUROC of 0.638"
+          ],
+          "tasks": [
+            "MDD/ADHD case-control classification",
+            "Differential diagnosis",
+            "rTMS prognosis",
+            "Zero-shot cross-site transfer"
+          ]
+        },
+        "key_points": [
+          "Benchmark of EEG foundation models: Evaluates 7 FMs and 14 baselines across 968 participants for psychiatric classification and cross-site transfer.",
+          "Reveals clinical specificity gaps: Models achieving high case-control AUROC performed near chance on differential diagnosis and rTMS prognosis tasks.",
+          "Cross-site generalization: Internal performance rankings poorly predict external transfer, though LaBraM showed the most stable zero-shot performance."
+        ],
+        "limitations": [
+          "High single-center accuracy may reflect non-biological shortcuts like demographic skew or scanner signatures.",
+          "Internal cross-validation performance does not reliably predict zero-shot generalization.",
+          "Poor performance on within-clinic differential diagnosis and rTMS prognosis tasks.",
+          "External generalization remains modest even for the best-performing foundation models."
+        ],
+        "method": {
+          "architecture": "Evaluation of Transformer-based FMs (LaBraM, EEGPT, REVE, CBraMod, EEGMamba, LUNA, SingLEM) and baselines (Riemannian geometry, EEGNet).",
+          "finetuning": "Subject-disjoint cross-validation for internal tasks; zero-shot and transductive transfer for external cohorts.",
+          "objective": "Benchmarking existing pretrained models via fine-tuning and linear probing on psychiatric classification tasks.",
+          "pretraining": "Existing pretrained EEG foundation models."
+        },
+        "notes": "{\"chars\": 78253, \"error\": null, \"pages\": 14, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8147;max_tokens=8000",
+        "one_liner": "A comprehensive benchmark of 21 EEG classifiers, including 7 foundation models, revealing that high single-center psychiatric accuracy often stems from cohort shortcuts rather than clinical specificity.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-12-03",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Evaluating Resting-State EEG Foundation Models for Psychiatric Classification: Clinical Specificity, Cohort Composition, and Zero-Shot Cross-Site Transfer",
+        "unique_contribution": "Demonstrates that high single-center performance in psychiatric EEG-FM classification is often driven by cohort-composition shortcuts rather than clinically relevant biomarkers.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Evaluating Resting-State EEG Foundation Models for Psychiatric Classification: Clinical Specificity, Cohort Composition, and Zero-Shot Cross-Site Transfer",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Explicitly evaluates seven EEG foundation models, including LaBraM",
+          "Focuses on benchmarking these models for psychiatric classification and zero-shot cross-site transfer",
+          "Uses resting-state EEG recordings as the primary data source"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2612.10250v1",
       "arxiv_id_base": "2612.10250",
       "authors": [
@@ -276,6 +589,223 @@
       }
     },
     {
+      "arxiv_id": "2612.12440v1",
+      "arxiv_id_base": "2612.12440",
+      "authors": [
+        "Ningling Ge",
+        "Sicheng Dai",
+        "Ziyi Wang",
+        "Yu Zhu",
+        "Shan Yu"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.12440v1",
+        "pdf": "https://arxiv.org/pdf/2612.12440v1"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2026-12-08",
+      "summary": {
+        "arxiv_id_base": "2612.12440",
+        "categories": [
+          "cs.AI",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Public primate electrophysiology datasets"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper introduces the Unified Tokenizer (UT), a front-end module for neural foundation models designed to eliminate the need for per-session recalibration in iBCIs. Unlike previous tokenizers that rely on session-specific embeddings or padding, UT uses a shared temporal encoder and neuron-dimension pooling to create a fixed-size, condition-agnostic representation. When integrated with backbones like NDT2 and NEDS, UT enables zero-shot cross-session decoding of spiking recordings, significantly improving R^2 and reducing the amount of calibration data required for few-shot adaptation.",
+        "evaluation": {
+          "benchmarks": [
+            "Primate motor cortical spiking recordings"
+          ],
+          "headline_results": [
+            "Zero-shot cross-session decoding R^2 improved from -0.01 to 0.31",
+            "Few-shot adaptation improved by up to 58%",
+            "30% calibration data achieves performance of 60% baseline"
+          ],
+          "tasks": [
+            "Zero-shot cross-session decoding",
+            "Few-shot cross-session decoding",
+            "Cross-subject decoding"
+          ]
+        },
+        "key_points": [
+          "New spiking foundation model component: A Unified Tokenizer (UT) that maps neural populations into a shared latent space regardless of session or population size.",
+          "Method novelty: Employs a shared temporal encoder and neuron-dimension pooling to ensure permutation invariance and condition-agnostic representations.",
+          "Evidence: Increases mean zero-shot cross-session decoding R^2 from -0.01 to 0.31 and recovers stable manifolds across sessions separated by over a year."
+        ],
+        "limitations": [
+          "Cross-subject generalization remains more challenging than cross-session generalization.",
+          "Relies on the neuroscientific assumption of a stable, shared neural manifold.",
+          "Evaluated primarily on primate motor cortical spiking data."
+        ],
+        "method": {
+          "architecture": "Shared temporal encoder applied to each neuron independently, followed by pooling over the neuron dimension and compression into a low-dimensional latent space.",
+          "finetuning": "Few-shot adaptation via decoder fine-tuning.",
+          "objective": "Reconstruction and behavioral prediction losses.",
+          "pretraining": "Self-supervised pretraining integrated with backbones like NDT2 and NEDS."
+        },
+        "notes": "{\"chars\": 81024, \"error\": null, \"pages\": 22, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8226;max_tokens=8000",
+        "one_liner": "A condition-agnostic tokenizer for spiking neural populations that enables zero-shot cross-session decoding by removing session-specific parameters.",
+        "open_source": {
+          "code_url": "https://github.com/NinglingGe/Unified-Neural-Population-Tokenization-for-Generalizable-Decoding-Across-Recording-Conditions",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-12-08",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Unified Neural Population Tokenization for Generalizable Decoding Across Recording Conditions",
+        "unique_contribution": "Proposes a Unified Tokenizer (UT) that removes all session-, subject-, and unit-specific parameters to enable zero-shot cross-session decoding of neural population activity.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Unified Neural Population Tokenization for Generalizable Decoding Across Recording Conditions",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Explicitly targets self-supervised neural foundation models to enable zero-shot cross-session decoding.",
+          "Proposes a Unified Tokenizer designed for generalizable representations across recording conditions.",
+          "Evaluated on multi-session intracortical spiking recordings.",
+          "Integrated into existing brain-FM backbones such as NDT2 and NEDS."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.12572v1",
+      "arxiv_id_base": "2612.12572",
+      "authors": [
+        "Baijia Yu",
+        "Kanglei Zhou",
+        "Dongyang Li",
+        "Liyuan Wang"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.12572v1",
+        "pdf": "https://arxiv.org/pdf/2612.12572v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-12-08",
+      "summary": {
+        "arxiv_id_base": "2612.12572",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "BCI2a",
+            "ISRUC",
+            "HMC"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes ROSA, a continual adaptation framework designed to handle temporally evolving EEG signals within a single subject. Unlike prior work focusing on cross-subject generalization, ROSA utilizes context-specific low-rank adapters, a distribution-guided router for task-free inference, and a raw-EEG-free head consolidation mechanism. Evaluation on BCI2a, ISRUC, and HMC datasets demonstrates that ROSA outperforms standard continual learning baselines by preserving chronological structure and improving stability.",
+        "evaluation": {
+          "benchmarks": [
+            "Rolling-origin benchmark"
+          ],
+          "headline_results": [
+            "Relative gains of 4.88% on BCI2a, 2.67% on ISRUC, and 1.68% on HMC over CL baselines."
+          ],
+          "tasks": [
+            "Within-subject continual adaptation"
+          ]
+        },
+        "key_points": [
+          "New adaptation method: ROSA enables pretrained EEG foundation models to continuously adapt to a single user's evolving signals over time.",
+          "Introduces a rolling-origin benchmark that preserves chronological order to realistically evaluate within-subject temporal drift.",
+          "Combines context-specific LoRAs with a lightweight router and head consolidation, achieving relative gains up to 4.88% on BCI2a."
+        ],
+        "limitations": [
+          "Relies on the availability of a high-quality pretrained EEG foundation model.",
+          "Performance gains vary across different datasets.",
+          "Requires storage of per-context class statistics for head consolidation."
+        ],
+        "method": {
+          "architecture": "Frozen pretrained EEG encoder with context-specific low-rank adapters (LoRA) and a distribution-guided soft router.",
+          "finetuning": "Continual adaptation using LoRA and head consolidation based on per-context class statistics.",
+          "objective": "Downstream classification adaptation to within-subject temporal drift.",
+          "pretraining": "Assumes a frozen pretrained EEG foundation model."
+        },
+        "notes": "{\"chars\": 97475, \"error\": null, \"pages\": 23, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8037;max_tokens=8000",
+        "one_liner": "A continual learning framework and rolling-origin benchmark for adapting pretrained EEG foundation models to within-subject temporal drift.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-12-08",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training",
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "From Generalization to Adaptation: Rolling-Origin Subject-Specific Continual Learning for EEG Foundation Models",
+        "unique_contribution": "Introduces a rolling-origin benchmark and the ROSA framework to enable stable, task-free continual adaptation of EEG foundation models to within-subject temporal drift.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "From Generalization to Adaptation: Rolling-Origin Subject-Specific Continual Learning for EEG Foundation Models",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Explicitly targets the adaptation and fine-tuning of pretrained EEG foundation models.",
+          "Proposes ROSA, a continual adaptation framework for pretrained EEG encoders.",
+          "Introduces a rolling-origin benchmark specifically for evaluating within-subject adaptation of EEG FMs."
+        ]
+      }
+    },
+    {
       "arxiv_id": "2612.16910v1",
       "arxiv_id_base": "2612.16910",
       "authors": [
@@ -296,7 +826,7 @@
       ],
       "published_date": "2026-12-10",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "How much EEG is in an EEG foundation model? A first-principles measure of what pretraining learns",
       "triage": {
         "confidence": 1.0,
@@ -308,6 +838,115 @@
           "Explicitly evaluates 15 open EEG foundation models",
           "Proposes a new metric to probe and measure what pretrained encoders learn",
           "Tests the representations on multiple external EEG datasets and held-out patients"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.19523v1",
+      "arxiv_id_base": "2612.19523",
+      "authors": [
+        "Sarina Heshmati",
+        "Yasamin Tafakor",
+        "Omid Saghatchian",
+        "Fatemeh Shakeri"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.19523v1",
+        "pdf": "https://arxiv.org/pdf/2612.19523v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-12-12",
+      "summary": {
+        "arxiv_id_base": "2612.19523",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 22.0,
+          "datasets": [
+            "University of New Mexico",
+            "OpenNeuro ds004584"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes NeuroWave, a framework that integrates representations from pretrained EEG foundation models (NeuroGPT, CBraMod, and LEAD) with handcrafted discrete wavelet transform (DWT) energy features. Unlike typical fine-tuning approaches, it utilizes these models as frozen feature extractors to distinguish Parkinson's disease (PD) patients from healthy controls. Evaluation on two resting-state EEG datasets using subject-independent splits demonstrates that hybrid representations can outperform single-source features, with Hybrid LEAD achieving 80.96% accuracy on the University of New Mexico dataset.",
+        "evaluation": {
+          "benchmarks": [
+            "University of New Mexico dataset",
+            "OpenNeuro ds004584"
+          ],
+          "headline_results": [
+            "Hybrid LEAD: 80.96% subject-disjoint accuracy on UNM dataset",
+            "Hybrid NeuroGPT: 68.82% subject-disjoint accuracy on OpenNeuro dataset"
+          ],
+          "tasks": [
+            "Parkinson's Disease detection"
+          ]
+        },
+        "key_points": [
+          "Application of EEG foundation models: A hybrid framework (NeuroWave) that fuses frozen embeddings from NeuroGPT, CBraMod, or LEAD with Symlet-4 wavelet features for PD detection.",
+          "Methodological novelty: Employs a dual-stream architecture where handcrafted time-frequency energy features complement learned spatiotemporal representations.",
+          "Evidence: Achieved up to 80.96% subject-disjoint accuracy on the University of New Mexico dataset using the Hybrid LEAD configuration."
+        ],
+        "limitations": [
+          "Small test cohorts limit conclusions about general clinical utility.",
+          "Does not establish early or prodromal PD detection capabilities.",
+          "The benefit of wavelet features varies significantly across different models and datasets.",
+          "Lack of cross-dataset transfer evaluation."
+        ],
+        "method": {
+          "architecture": "Dual-stream (Wavelet branch + Frozen FM branch) followed by 1D Conv projections, concatenation, and an MLP classifier.",
+          "finetuning": "None; encoders are used as frozen feature extractors.",
+          "objective": "Binary classification (PD vs Healthy Control).",
+          "pretraining": "Uses frozen pretrained encoders: NeuroGPT (masked reconstruction), CBraMod (temporal/inter-channel), and LEAD (contrastive)."
+        },
+        "notes": "{\"chars\": 78879, \"error\": null, \"pages\": 27, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7946",
+        "one_liner": "A hybrid framework combining frozen EEG foundation model embeddings with wavelet-based time-frequency features for Parkinson's disease detection.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "application",
+        "published_date": "2026-12-12",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction",
+            "contrastive"
+          ],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "NeuroWave: A Hybrid Foundation Model and Wavelet Framework for EEG-Based Parkinson's Disease Detection",
+        "unique_contribution": "Combines frozen EEG foundation model representations with multi-resolution wavelet energy features to improve the robustness of Parkinson's disease detection.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "NeuroWave: A Hybrid Foundation Model and Wavelet Framework for EEG-Based Parkinson's Disease Detection",
+      "triage": {
+        "confidence": 0.95,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Evaluates multiple existing EEG foundation models (NeuroGPT, CBraMod, LEAD) as frozen feature extractors",
+          "Compares the utility of pretrained brain-FM representations against traditional wavelet features",
+          "Focuses on the transferability of reusable EEG representations for a clinical detection task"
         ]
       }
     },
@@ -635,6 +1274,123 @@
       }
     },
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
+      "arxiv_id": "2612.24072v1",
+      "arxiv_id_base": "2612.24072",
+      "authors": [
+        "Zhige Chen",
+        "Zehao Liu",
+        "Chengxuan Qin",
+        "Rui Yang",
+        "Kay Chen Tan",
+        "Jibin Wu"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.24072v1",
+        "pdf": "https://arxiv.org/pdf/2612.24072v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-12-15",
+      "summary": {
+        "arxiv_id_base": "2612.24072",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "353 heterogeneous datasets"
+          ],
+          "eeg_hours": 800000.0,
+          "subjects": null
+        },
+        "detailed_summary": "The paper introduces MIND-EEG, a general-purpose EEG foundation model designed to handle heterogeneous recordings via common head-space normalization and topographic tokenization. It is pretrained on a massive corpus of 800k hours from 353 datasets using a topographic-temporal masked reconstruction objective. Evaluation across 20 downstream datasets shows that MIND-EEG outperforms 20 existing models and exhibits consistent performance gains as both pretraining data volume and parameter count increase.",
+        "evaluation": {
+          "benchmarks": [
+            "20 downstream EEG datasets"
+          ],
+          "headline_results": [
+            "Outperformed 20 comparison models across 20 datasets",
+            "Consistent performance gains with increased data and model scale"
+          ],
+          "tasks": [
+            "Cross-subject classification",
+            "Within-subject classification"
+          ]
+        },
+        "key_points": [
+          "MIND-EEG is pretrained on 800k hours of heterogeneous data from 353 datasets, the largest reported multi-domain corpus for a general-purpose EEG FM.",
+          "Uses common head-space normalization and topographic tokenization to accommodate diverse electrode configurations and sampling rates.",
+          "Shows that increasing data from 56k to 800k hours and parameters from 18M to 108M improves cross-subject balanced accuracy by 3.5% and 5.1% respectively."
+        ],
+        "limitations": [
+          "High computational cost associated with pretraining on 800k hours of data",
+          "Dependence on accurate electrode coordinates for topographic tokenization",
+          "Potential for performance gains to plateau at even larger scales"
+        ],
+        "method": {
+          "architecture": "Transformer Encoder with physical-time attention and Temporal-RoPE",
+          "finetuning": "Evaluated on 20 downstream datasets in cross-subject and within-subject settings",
+          "objective": "Topographic-temporal masked reconstruction",
+          "pretraining": "Pretrained on 800k hours of EEG data using topographic tokenization"
+        },
+        "notes": "{\"chars\": 146811, \"error\": null, \"pages\": 48, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8249;max_tokens=8000",
+        "one_liner": "A topography-aware EEG foundation model pretrained on 800,000 hours of heterogeneous data to demonstrate the benefits of scaling both data and model capacity.",
+        "open_source": {
+          "code_url": "mind.eeg.fm",
+          "license": "unknown",
+          "weights_url": "mind.eeg.fm"
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-12-15",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "MIND-EEG: Scaling EEG Foundation Models with 800k Hours of Heterogeneous Data",
+        "unique_contribution": "Demonstrates that scaling both pretraining data (up to 800k hours) and model capacity (up to 108M parameters) consistently improves the downstream generalization of EEG foundation models.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "MIND-EEG: Scaling EEG Foundation Models with 800k Hours of Heterogeneous Data",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Introduces MIND-EEG, explicitly framed as a general-purpose EEG foundation model",
+          "Pretrained on a massive multi-domain corpus of 800,000 hours of EEG data from 353 datasets",
+          "Demonstrates scaling laws and generalization across 20 downstream datasets"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2612.26484v1",
       "arxiv_id_base": "2612.26484",
       "authors": [
@@ -652,8 +1408,84 @@
         "eeg"
       ],
       "published_date": "2026-12-16",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2612.26484",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "9 datasets"
+          ],
+          "eeg_hours": 22361.0,
+          "subjects": 12666.0
+        },
+        "detailed_summary": "CHORD proposes a state-space model (SSM) for EEG that jointly captures channel-specific temporal dynamics and cross-channel interactions via Cross-Channel Low-Rank Coupling (CLC). Unlike previous SSMs that flatten channels or use fixed subsets, CHORD uses a dynamically weighted shared core to induce a diagonal-plus-low-rank transition Jacobian, enabling efficient time-parallel computation via a Newton-linearized scan. The model was pretrained on approximately 22,361 hours of EEG and achieved state-of-the-art performance across 13 downstream tasks on 17 public datasets.",
+        "evaluation": {
+          "benchmarks": [
+            "17 public EEG datasets"
+          ],
+          "headline_results": [
+            "CHORD-Large achieved a macro-average balanced accuracy of 0.722, outperforming the best baseline of 0.691."
+          ],
+          "tasks": [
+            "Motor Imagery",
+            "Seizure Detection",
+            "Sleep Staging",
+            "Emotion Recognition"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: CHORD utilizes a state-space backbone with a low-rank coupling mechanism to capture both temporal dynamics and spatial interactions.",
+          "Efficient parallelization: Employs a Newton-linearized scan and a diagonal-plus-low-rank transition Jacobian to maintain linear scaling with sequence length.",
+          "Broad transferability: Outperforms existing foundation models and task-specific baselines across 17 datasets covering clinical and BCI applications."
+        ],
+        "limitations": [
+          "Evaluation is still limited to relatively short task-specific windows.",
+          "Pretraining corpus is dominated by low-density clinical recordings.",
+          "High-density research montages are underrepresented in the pretraining data.",
+          "Computational resources limited the extent of scaling analysis.",
+          "CLC relies on a single shared core for coupling."
+        ],
+        "method": {
+          "architecture": "CHORD-Mamba: temporal-spectral encoder, channel unification module (cross-attention), and CHORD-SSM blocks with CLC and gating branches.",
+          "finetuning": "Linear probing and full-parameter finetuning on 13 downstream tasks.",
+          "objective": "Masked latent prediction within a joint-embedding predictive framework.",
+          "pretraining": "Pretrained on 22,361 hours of EEG data using masked latent representations."
+        },
+        "notes": "{\"chars\": 112695, \"error\": null, \"pages\": 26, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8174;max_tokens=8000",
+        "one_liner": "An EEG foundation model using a state-space backbone with a low-rank coupling mechanism to efficiently model cross-channel interactions.",
+        "open_source": {
+          "code_url": "https://github.com/ku-milab/CHORD",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-12-16",
+        "tags": {
+          "backbone": [
+            "mamba-ssm"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch",
+            "latent-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "CHORD: A State-Space EEG Foundation Model with Low-Rank Cross-Channel Coupling",
+        "unique_contribution": "Introduces Cross-Channel Low-Rank Coupling (CLC) to enable efficient, parallelizable modeling of dynamic cross-channel interactions within a selective state-space recurrence.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "CHORD: A State-Space EEG Foundation Model with Low-Rank Cross-Channel Coupling",
       "triage": {
         "confidence": 1.0,
@@ -688,8 +1520,78 @@
         "fmri"
       ],
       "published_date": "2026-12-17",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2612.29697",
+        "categories": [
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "NeuroEngage",
+            "Rauchbauer"
+          ],
+          "eeg_hours": 18.0,
+          "subjects": 51.0
+        },
+        "detailed_summary": "The authors adapt the TRIBE v2 multimodal fMRI foundation model to predict brain activity during unscripted conversations using the NeuroEngage and Rauchbauer datasets. They introduce a dual-audio stream input to handle speaker alternation and evaluate the model against a nonlinear turn-structure baseline to separate stimulus content from temporal dynamics. Results demonstrate that the adapted model outperforms participant-specific ridge encoders and transfers zero-shot to independent conversational corpora, indicating that passive pretraining is highly beneficial for interactive settings.",
+        "evaluation": {
+          "benchmarks": [
+            "NeuroEngage",
+            "Rauchbauer"
+          ],
+          "headline_results": [
+            "17% improvement over ridge encoders (r=0.187 vs 0.160)",
+            "Zero-shot transfer to Rauchbauer (r=0.100 vs 0.018 for raw TRIBE v2)"
+          ],
+          "tasks": [
+            "BOLD response prediction"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model adaptation: Adapts TRIBE v2 to live multimodal conversation, moving beyond passive perception.",
+          "Strong baseline: Establishes that turn-taking structure alone is a powerful predictor of BOLD, necessitating nonlinear baselines for conversational encoding.",
+          "Evidence of transfer: Shows 17% improvement over ridge encoders on NeuroEngage and successful zero-shot transfer to the Rauchbauer corpus."
+        ],
+        "limitations": [
+          "Small sample size (51 participants across two corpora).",
+          "Dependence on the quality of motion denoising for stimulus-related gains.",
+          "Limited to a few specific conversational datasets.",
+          "Evaluation relies on correlation with BOLD, which is a slow hemodynamic proxy."
+        ],
+        "method": {
+          "architecture": "Temporal transformer fusing text, audio (Wav2Vec-BERT 2.0), and video, utilizing a shared trunk and participant-conditional readout.",
+          "finetuning": "Fine-tuned on conversational fMRI data with dual-audio streams for speaker alternation.",
+          "objective": "Predicting BOLD responses (Pearson correlation)",
+          "pretraining": "Pretrained on passive perception (TRIBE v2)"
+        },
+        "notes": "{\"chars\": 57531, \"error\": null, \"pages\": 11, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8130;max_tokens=8000",
+        "one_liner": "Adapts the TRIBE v2 fMRI foundation model from passive perception to live multimodal conversation.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "application",
+        "published_date": "2026-12-17",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "From Passive Observation to Natural Conversation with a Multimodal fMRI Foundation Model",
+        "unique_contribution": "Demonstrates that fMRI foundation models pretrained on passive perception can be adapted to live dialogue and provide predictive gains beyond simple turn-taking structure.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "From Passive Observation to Natural Conversation with a Multimodal fMRI Foundation Model",
       "triage": {
         "confidence": 1.0,
@@ -701,6 +1603,128 @@
           "Adapts TRIBE v2, an fMRI foundation model, to a new dataset of unscripted conversations",
           "Evaluates zero-shot transfer of the foundation model to an independent conversational corpus",
           "Analyzes the benefit of pretrained initialization and fine-tuning for predicting BOLD responses"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.30820v1",
+      "arxiv_id_base": "2612.30820",
+      "authors": [
+        "Michal Olak",
+        "Margarida Sousa",
+        "Tommaso Boccato",
+        "Forough Habibollahi",
+        "Moein Khajehnejad",
+        "Francesco Jamal Sheiban",
+        "Matteo Ferrante"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.HC",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.30820v1",
+        "pdf": "https://arxiv.org/pdf/2612.30820v1"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2026-12-18",
+      "summary": {
+        "arxiv_id_base": "2612.30820",
+        "categories": [
+          "cs.AI",
+          "cs.CL",
+          "cs.HC",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "11 datasets from 7 participants"
+          ],
+          "eeg_hours": 173.0,
+          "subjects": 7.0
+        },
+        "detailed_summary": "The paper proposes CorticAll, a multimodal decoder for intracortical BCIs that supports speech, handwriting, typing, and cursor control. It introduces a shared Channel Tokenizer and a cross-attention Channel Mixer to map variable-count and variable-placement electrode arrays into a fixed-size representation. The model is trained using a 'supervised-on-scale' approach on 11 datasets from 7 participants (~173h), demonstrating that pooling data across participants and modalities improves decoding performance and enables better transfer via fine-tuning.",
+        "evaluation": {
+          "benchmarks": [
+            "Word Error Rate (WER)",
+            "Character Error Rate (CER)",
+            "Velocity R2"
+          ],
+          "headline_results": [
+            "Outperformed published results on 7 of 8 compared datasets after fine-tuning.",
+            "Pooling across modalities improved performance with modest cost."
+          ],
+          "tasks": [
+            "Speech decoding",
+            "Handwriting decoding",
+            "Typing decoding",
+            "Cursor control"
+          ]
+        },
+        "key_points": [
+          "New spiking foundation model: A universal intracortical decoder (CorticAll) that supports speech, handwriting, typing, and cursor control across heterogeneous electrode arrays.",
+          "Employs a shared Channel Tokenizer and cross-attention Mixer to map variable channel inputs to a fixed-size representation for a Temporal Transformer.",
+          "Demonstrates that 'supervised-on-scale' pooling across 7 participants and 4 modalities improves performance, outperforming SOTA on 7 of 8 compared datasets after fine-tuning."
+        ],
+        "limitations": [
+          "Requires calibration for new participants.",
+          "Evaluated offline; not tested for online real-time use.",
+          "Deployment would require causal normalization not tested in this work.",
+          "Performance on long trials may suffer due to lack of online training."
+        ],
+        "method": {
+          "architecture": "Shared 1-D Conv Channel Tokenizer, learned Channel Identity embeddings, cross-attention Channel Mixer, and a Temporal Transformer.",
+          "finetuning": "Dataset-specific fine-tuning to adapt the pooled model to individual participants.",
+          "objective": "Supervised training using CTC for discrete tokens (speech, typing, handwriting) and Huber loss for cursor velocity.",
+          "pretraining": "Supervised-on-scale pooling across multiple participants and modalities."
+        },
+        "notes": "{\"chars\": 123030, \"error\": null, \"pages\": 33, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8156;max_tokens=8000",
+        "one_liner": "A universal intracortical decoder that handles heterogeneous channel sets across multiple communication modalities using a shared spatial encoder and temporal transformer.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-12-18",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "discrete-code-prediction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "CorticAll: A Universal Intracortical Decoder For Communication BCIs",
+        "unique_contribution": "Introduces a shared spatial front-end (Channel Tokenizer and Mixer) that enables end-to-end supervised training across heterogeneous intracortical recordings from multiple participants and modalities.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "CorticAll: A Universal Intracortical Decoder For Communication BCIs",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Introduces a 'Universal Intracortical Decoder' trained on a large-scale pooled dataset (11 datasets, 7 participants).",
+          "Explicitly discusses 'supervised-on-scale' pretraining and the benefits of fine-tuning the pooled model for transfer across tasks and participants.",
+          "Develops a reusable representation (via Channel Tokeniser and Mixer) intended to handle heterogeneous neural population recordings."
         ]
       }
     },
@@ -727,7 +1751,7 @@
       ],
       "published_date": "2026-12-18",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Learning EEG Structure in Its Native Coordinates: Operator-Preconditioned Multi-View Pretraining",
       "triage": {
         "confidence": 1.0,
@@ -779,6 +1803,111 @@
           "Explicitly audits and evaluates five released EEG foundation models (EEG-FMs) across multiple benchmarks.",
           "Investigates the transferability of self-supervised representations learned from unlabeled corpora.",
           "Analyzes frozen representations of brain FMs to identify 'subject identity shortcuts' using linear probing and RSA."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.33768v1",
+      "arxiv_id_base": "2612.33768",
+      "authors": [
+        "Chandan Das",
+        "Johnny Kwok-Wai Wong",
+        "Sai Ho Ling"
+      ],
+      "categories": [
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.33768v1",
+        "pdf": "https://arxiv.org/pdf/2612.33768v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-12-21",
+      "summary": {
+        "arxiv_id_base": "2612.33768",
+        "categories": [
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": 64.0,
+          "datasets": [
+            "STEW",
+            "COG-BCI"
+          ],
+          "eeg_hours": null,
+          "subjects": 74.0
+        },
+        "detailed_summary": "The paper investigates retrieval-augmented personalisation (RAP), which uses a per-user store of past EEG epochs to adjust predictions without updating model weights. Using frozen LaBraM, REVE, and log band power representations on the STEW and COG-BCI datasets, the authors compare within-session and cross-session retrieval. Results show that while within-session retrieval is effective, cross-session retrieval fails because the similarity space is dominated by session identity rather than workload level, limiting the effectiveness of RAP for long-term personalisation.",
+        "evaluation": {
+          "benchmarks": [
+            "STEW",
+            "COG-BCI"
+          ],
+          "headline_results": [
+            "Within-session oracle retrieval improved accuracy by 7-22%",
+            "Cross-session oracle retrieval provided negligible gains (-0.4 to +2.4%)",
+            "Self-labeled stores provided minimal improvement (<2%)"
+          ],
+          "tasks": [
+            "Binary workload detection",
+            "Three-level N-back workload detection"
+          ]
+        },
+        "key_points": [
+          "Method evaluation for EEG foundation models: Tests retrieval-augmented personalisation (RAP) to improve cross-session mental workload detection.",
+          "Finding: Cross-session retrieval provides negligible gains (-0.4 to +2.4%) because embeddings cluster by recording session rather than cognitive state.",
+          "Comparison: Frozen LaBraM and REVE embeddings were compared against traditional log band power, showing that session-related bias is a systemic issue across representations."
+        ],
+        "limitations": [
+          "Cross-session retrieval is hindered by session identity dominating the embedding space.",
+          "Self-labelled stores provide significantly lower gains than oracle stores.",
+          "Positive gains after session alignment were only observed for spectral and covariance features.",
+          "The registered test on a small subset of participants was inconclusive."
+        ],
+        "method": {
+          "architecture": "Retrieval-augmented personalisation (RAP) using frozen representations (LaBraM, REVE, or log band power) and a k-nearest-neighbor (k=5) prior to reweight a population linear classifier.",
+          "finetuning": "No finetuning; uses a frozen backbone with a linear classifier and retrieval-based adjustment",
+          "objective": "Cross-session mental workload detection",
+          "pretraining": "Utilizes frozen pre-trained weights from LaBraM and REVE"
+        },
+        "notes": "{\"chars\": 50317, \"error\": null, \"pages\": 9, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8219;max_tokens=8000",
+        "one_liner": "Evaluates retrieval-augmented personalisation for EEG workload detection, finding that session identity often outweighs cognitive state in the embedding space of foundation models.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-12-21",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Session Identity Dominates Retrieval Neighbourhoods in Retrieval-Augmented Personalisation for Cross-Session EEG Workload Detection",
+        "unique_contribution": "Demonstrates that frozen EEG foundation model embeddings are dominated by recording session identity, limiting the effectiveness of retrieval-augmented personalisation for cross-session workload detection.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Session Identity Dominates Retrieval Neighbourhoods in Retrieval-Augmented Personalisation for Cross-Session EEG Workload Detection",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Evaluates the utility of frozen embeddings from brain foundation models (LaBraM and REVE) for EEG workload detection.",
+          "Compares FM-based representations against traditional log band power features.",
+          "Investigates the transferability and stability of these FM representations across different recording sessions."
         ]
       }
     },
@@ -892,18 +2021,370 @@
           "Evaluates performance across four different EEG speech datasets with a frozen encoder"
         ]
       }
+    },
+    {
+      "arxiv_id": "2612.34320v1",
+      "arxiv_id_base": "2612.34320",
+      "authors": [
+        "Qinfan Xiao",
+        "Zheqi Yuan",
+        "Jimin Zhuang",
+        "Zhonghao Zhai",
+        "Chao Zhang",
+        "Wen Wu",
+        "Yifu Cao",
+        "Ming Ding",
+        "Xing Xie",
+        "Bowen Zhou",
+        "Yuanning Li",
+        "Andrew Thwaites",
+        "Chao Zhang"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.34320v1",
+        "pdf": "https://arxiv.org/pdf/2612.34320v1"
+      },
+      "modalities": [
+        "eeg",
+        "meg",
+        "ieeg"
+      ],
+      "published_date": "2026-12-21",
+      "summary": {
+        "arxiv_id_base": "2612.34320",
+        "categories": [
+          "q-bio.NC",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": 35531.9,
+          "subjects": 33611.0
+        },
+        "detailed_summary": "The paper proposes BrainOmni2, a foundation model designed to unify EEG, MEG, and iEEG by treating recordings as partial observations of a shared latent brain state. Unlike prior work that relies on costly anatomical imaging for source localization, BrainOmni2 uses a query-based spatial attention mechanism to map heterogeneous sensor arrays into a fixed set of latent queries. Evidence from 23 decoding tasks and ROI mapping demonstrates that joint pretraining improves performance across all modalities and that the learned latent space aligns with known cortical organization.",
+        "evaluation": {
+          "benchmarks": [
+            "23 unimodal sequence-level decoding tasks"
+          ],
+          "headline_results": [
+            "Joint pretraining improved balanced accuracy for EEG (0.6037 vs 0.5741), MEG (0.6253 vs 0.5994), and iEEG (0.7219 vs 0.7079) compared to single-modality pretraining."
+          ],
+          "tasks": [
+            "SINGSING (pitch)",
+            "Face (perception)",
+            "BCI-IV-2a (motor imagery)",
+            "VerbalWM (working memory)"
+          ]
+        },
+        "key_points": [
+          "New EEG, MEG, and iEEG foundation model: BrainOmni2 learns a shared latent space from over 35,000 hours of recordings across 33,611 participants.",
+          "Novel architecture uses a two-stage process with a tokenizer and query-based spatial attention to handle heterogeneous sensor configurations without biophysical source models.",
+          "Joint pretraining across modalities significantly improves decoding accuracy for EEG, MEG, and iEEG compared to single-modality pretraining."
+        ],
+        "limitations": [
+          "Dependence on the quality of the initial tokenizer for discrete target generation.",
+          "Potential bias towards EEG due to its dominance in the pretraining corpus (91.8%).",
+          "The shared latent space's alignment with cortical ROIs was verified post-hoc using minimum-norm inverse operators, which may not capture all complexities."
+        ],
+        "method": {
+          "architecture": "Two-stage self-supervised training: a tokenizer for discrete target generation followed by a main model using query-based spatial attention (QSA) and temporal self-attention blocks.",
+          "finetuning": "Task-specific linear heads for sequence-level decoding.",
+          "objective": "Masked token prediction (self-supervised).",
+          "pretraining": "Joint pretraining on a large-scale corpus of EEG, MEG, and iEEG data."
+        },
+        "notes": "{\"chars\": 201783, \"error\": null, \"pages\": 85, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8514;max_tokens=8000",
+        "one_liner": "BrainOmni2 is a self-supervised foundation model that learns a shared, cortically organized latent space across EEG, MEG, and iEEG without requiring biophysical source models.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-12-21",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "discrete-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "A generalisable foundation model of human electrophysiology with a shared cortical representation",
+        "unique_contribution": "Introduces a method to learn a shared, cortically organized latent representation across multiple electrophysiology modalities without the need for individual anatomy or biophysical forward models.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "A generalisable foundation model of human electrophysiology with a shared cortical representation",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg",
+          "meg",
+          "ieeg"
+        ],
+        "reasons": [
+          "Introduces BrainOmni2, an explicitly stated self-supervised foundation model",
+          "Pretrained on a massive scale (35,000+ hours, 33,611 participants) across multiple modalities",
+          "Designed for generalisation and task knowledge transfer across subjects, devices, and modalities"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.34929v1",
+      "arxiv_id_base": "2612.34929",
+      "authors": [
+        "Yulin Zhou",
+        "Jintao Guo",
+        "Shumeng Li",
+        "Luyang Cao",
+        "Jian Zhang",
+        "Jingyu Zhou",
+        "Liwen Wan",
+        "Hairong Zheng",
+        "Yinghuan Shi"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.34929v1",
+        "pdf": "https://arxiv.org/pdf/2612.34929v1"
+      },
+      "modalities": [
+        "fmri",
+        "eeg",
+        "meg"
+      ],
+      "published_date": "2026-12-21",
+      "summary": {
+        "arxiv_id_base": "2612.34929",
+        "categories": [
+          "cs.CV"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Neuro2K",
+            "THINGS-fMRI",
+            "THINGS-EEG2",
+            "THINGS-MEG"
+          ],
+          "eeg_hours": 1036.2,
+          "subjects": 185.0
+        },
+        "detailed_summary": "UniBraD proposes a unified framework that maps heterogeneous neural observations from fMRI, EEG, and MEG into shared brain tokens, which are then decoded by a general-purpose vision-language generative backbone. Unlike prior task-specific models, it supports multiple decoding tasks—including retrieval, captioning, reconstruction, and image editing—within a single model conditioned on task instructions. The authors introduce the Neuro2K dataset to harmonize public recordings across these modalities, demonstrating superior performance over modality-specific and unified baselines.",
+        "evaluation": {
+          "benchmarks": [
+            "Neuro2K"
+          ],
+          "headline_results": [
+            "14.25% gain in semantic retrieval",
+            "18.8% average improvement in CLIP-based reconstruction similarity"
+          ],
+          "tasks": [
+            "Brain-to-image retrieval",
+            "Brain-to-text captioning",
+            "Brain-to-image reconstruction",
+            "Brain-guided image editing"
+          ]
+        },
+        "key_points": [
+          "New multimodal foundation model: UniBraD provides a unified framework for decoding fMRI, EEG, and MEG signals into images and text.",
+          "Method novelty: Maps heterogeneous neural signals into shared brain tokens and utilizes a general-purpose vision-language generative backbone conditioned on task instructions.",
+          "Evidence: Outperforms baselines on the Neuro2K dataset, showing a 14.25% improvement in semantic retrieval and 18.8% in image reconstruction similarity."
+        ],
+        "limitations": [
+          "Limited to decoding visual-concept level signals.",
+          "Not explicitly discussed in the provided text."
+        ],
+        "method": {
+          "architecture": "Modality-aware adaptation mechanism combined with a general-purpose vision-language generative backbone.",
+          "finetuning": "Conditioned on task instructions to perform specific decoding tasks.",
+          "objective": "Multitask decoding including retrieval, captioning, reconstruction, and image editing.",
+          "pretraining": "Utilizes a pre-trained general-purpose vision-language generative backbone."
+        },
+        "notes": "{\"chars\": 92476, \"error\": null, \"pages\": 17, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8273;max_tokens=8000",
+        "one_liner": "A unified multimodal multitask framework for decoding fMRI, EEG, and MEG signals into images and text using a shared generative backbone.",
+        "open_source": {
+          "code_url": "https://github.com/Yulia-lin/UniBraD",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-12-21",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "autoregressive",
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "UniBraD: A Unified Multimodal Multitask Framework for Non-invasive Brain Decoding",
+        "unique_contribution": "Introduces a unified multimodal multitask framework and the Neuro2K dataset to decode fMRI, EEG, and MEG signals into multiple output formats using a single generative backbone.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "UniBraD: A Unified Multimodal Multitask Framework for Non-invasive Brain Decoding",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri",
+          "eeg",
+          "meg"
+        ],
+        "reasons": [
+          "Introduces UniBraD, a unified multimodal framework designed to move beyond task-specific decoding for fMRI, EEG, and MEG.",
+          "Develops Neuro2K, a large-scale harmonized corpus of brain recordings specifically for unified training and evaluation.",
+          "Employs a general-purpose generative backbone to map heterogeneous neural observations into shared brain tokens for multiple downstream tasks."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.37154v1",
+      "arxiv_id_base": "2612.37154",
+      "authors": [
+        "Sergey Musienko"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.HC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.37154v1",
+        "pdf": "https://arxiv.org/pdf/2612.37154v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-12-22",
+      "summary": {
+        "arxiv_id_base": "2612.37154",
+        "categories": [
+          "cs.LG",
+          "cs.HC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Motor Imagery",
+            "Sleep-EDF"
+          ],
+          "eeg_hours": null,
+          "subjects": 53.0
+        },
+        "detailed_summary": "The paper proposes a non-backpropagation adaptation framework for frozen EEG foundation models to address covariance collapse and spatial information loss during few-shot calibration. It introduces an exact orthonormal-subspace conjugate Bayesian LDA using reduced QR decomposition and a 'patch mean' pooling strategy to preserve electrode topography. Evaluation across 53 subjects and 6 FM backbones demonstrates that this approach outperforms standard linear probes and LoRA, with posterior-level fusion further improving performance on motor imagery and sleep staging tasks.",
+        "evaluation": {
+          "benchmarks": [
+            "Cross-session transfer",
+            "Few-shot calibration"
+          ],
+          "headline_results": [
+            "Patch-mean pooling improves 40-shot MI decoding on 34/34 subjects",
+            "Fusion of TS and FM embeddings beats TS alone on 4/4 corpora"
+          ],
+          "tasks": [
+            "Motor Imagery decoding",
+            "Sleep staging"
+          ]
+        },
+        "key_points": [
+          "Method for EEG foundation model adaptation: Proposes a Bayesian framework using reduced QR decomposition to handle high-dimensional embeddings (up to 107k) with minimal memory.",
+          "Preserves spatial topography: Uses temporal-only 'patch mean' pooling to maintain electrode-specific information, significantly improving motor imagery decoding over global averaging.",
+          "Calibrated fusion: Demonstrates that fusing classical tangent space features with FM embeddings via a Product-of-Experts approach beats either paradigm alone across multiple corpora."
+        ],
+        "limitations": [
+          "Requires isotropic zero-mean NIW priors for the lossless QR reduction",
+          "Does not provide formal safety certification for the risk-controlled abstention",
+          "Performance gains on narrowband MI are still led by classical 8-30 Hz TS/CSP",
+          "Evaluation is limited to frozen embeddings rather than full-model fine-tuning"
+        ],
+        "method": {
+          "architecture": "Bayesian LDA with Normal-Inverse-Wishart (NIW) priors implemented via reduced QR decomposition",
+          "finetuning": "Non-backpropagation adaptation using a Product-of-Experts fusion and RCPS-UCB for risk-controlled abstention",
+          "objective": "Maximum a posteriori (MAP) estimation for few-shot cross-session transfer",
+          "pretraining": "Uses frozen pretrained EEG foundation models (e.g., NeuroRVQ, CBraMod, LaBraM)"
+        },
+        "notes": "{\"chars\": 79544, \"error\": null, \"pages\": 20, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8210;max_tokens=8000",
+        "one_liner": "A Bayesian adaptation framework for frozen EEG foundation models that uses QR-subspace decomposition and electrode-preserving pooling to enable efficient, calibrated few-shot cross-session transfer.",
+        "open_source": {
+          "code_url": "nimbus-bci",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-12-22",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "Efficient Adaptation of EEG Foundation Models: Exact Subspace Bayes and Calibrated Fusion",
+        "unique_contribution": "Introduces a lossless QR-subspace Bayesian LDA method that reduces the memory footprint of high-dimensional EEG FM adaptation from gigabytes to megabytes while preserving spatial topography.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Efficient Adaptation of EEG Foundation Models: Exact Subspace Bayes and Calibrated Fusion",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Explicitly focuses on the adaptation and fusion of pretrained EEG foundation models.",
+          "Evaluates multiple existing brain FMs including LaBraM, NeuroRVQ, and CBraMod.",
+          "Proposes efficient Bayesian adaptation methods for frozen FM embeddings to improve few-shot performance."
+        ]
+      }
     }
   ],
   "stats": {
-    "accepted": 12,
-    "candidates": 128,
-    "summarized": 6
+    "accepted": 23,
+    "candidates": 136,
+    "summarized": 20
   },
   "top_picks": [
-    "2612.23873",
-    "2612.20103",
-    "2612.10250",
-    "2612.04233",
-    "2612.33839"
+    "2612.37154",
+    "2612.34320",
+    "2612.29697",
+    "2612.26484",
+    "2612.24072"
   ]
 }

@@ -21,8 +21,77 @@
         "eeg"
       ],
       "published_date": "2023-08-01",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2308.00454",
+        "categories": [
+          "cs.CV",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": 128.0,
+          "datasets": [
+            "EEGEyeNet"
+          ],
+          "eeg_hours": 5.96,
+          "subjects": 27.0
+        },
+        "detailed_summary": "The paper proposes EEGViT, a hybrid architecture that uses a two-step convolutional block to transform raw EEG signals into patch embeddings compatible with a Vision Transformer (ViT). Unlike typical EEG models, it utilizes weights pretrained on ImageNet, testing the hypothesis that visual priors can benefit EEG regression. The approach was evaluated on the EEGEyeNet absolute position task, demonstrating that ImageNet pretraining significantly improves performance over training from scratch.",
+        "evaluation": {
+          "benchmarks": [
+            "EEGEyeNet"
+          ],
+          "headline_results": [
+            "Pretrained ViT outperformed non-pretrained ViT and traditional ML/DL baselines (e.g., EEGNet, InceptionTime) in RMSE."
+          ],
+          "tasks": [
+            "Absolute Position Gaze Estimation"
+          ]
+        },
+        "key_points": [
+          "New EEG method: Applies an ImageNet-pretrained Vision Transformer (ViT) to gaze estimation from EEG signals.",
+          "Hybrid architecture: Uses a two-step convolutional block (temporal then depthwise) to map 128-channel EEG data to ViT patch embeddings.",
+          "Cross-domain transfer: Shows that weights from a vision task improve EEG regression performance compared to random initialization."
+        ],
+        "limitations": [
+          "Small subject sample size (27 participants) compared to the full EEGEyeNet dataset.",
+          "Limited to a single regression task (gaze estimation).",
+          "Dependence on a specific hybrid convolutional front-end to align EEG data with ViT input dimensions."
+        ],
+        "method": {
+          "architecture": "Hybrid architecture (EEGViT) consisting of a two-step convolution block (1x36 temporal conv, 8x1 depthwise conv) for patch embedding, followed by a ViT-Base encoder (12 layers, 768 hidden size).",
+          "finetuning": "Supervised fine-tuning on EEG gaze position data",
+          "objective": "Mean Squared Error (MSE) for regression",
+          "pretraining": "ImageNet-1K classification"
+        },
+        "notes": "{\"chars\": 43482, \"error\": null, \"pages\": 8, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8008;max_tokens=8000",
+        "one_liner": "Leverages an ImageNet-pretrained Vision Transformer with a hybrid convolutional front-end for EEG-based gaze position regression.",
+        "open_source": {
+          "code_url": "https://github.com/Yue-S/ViT2EEG",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2023-08-01",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "ViT2EEG: Leveraging Hybrid Pretrained Vision Transformers for EEG Data",
+        "unique_contribution": "Demonstrates that a Vision Transformer pretrained on ImageNet can provide effective priors for EEG regression tasks when paired with a domain-specific convolutional embedding layer.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "ViT2EEG: Leveraging Hybrid Pretrained Vision Transformers for EEG Data",
       "triage": {
         "confidence": 0.9,
@@ -59,8 +128,82 @@
         "fmri"
       ],
       "published_date": "2023-08-10",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2308.05474",
+        "categories": [
+          "eess.IV",
+          "cs.CV"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "HCP",
+            "dHCP",
+            "UK Biobank"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper introduces sMAE and vsMAE, which apply masked autoencoding to cortical fMRI data mapped onto regular icosahedral grids using Surface Vision Transformers (SiTs). By reconstructing masked cortical feature maps, the models learn robust latent representations of brain structure and function that generalize across individuals. The approach is validated on HCP and dHCP datasets for phenotype regression and demonstrates effective transfer learning from the large-scale UK Biobank dataset to low-data regimes, significantly improving prediction accuracy.",
+        "evaluation": {
+          "benchmarks": [
+            "HCP",
+            "dHCP"
+          ],
+          "headline_results": [
+            "Greater than or equal to 26% improvement in phenotyping prediction",
+            "Faster convergence compared to supervised training",
+            "Successful transfer learning from UK Biobank to low-data regimes"
+          ],
+          "tasks": [
+            "Cortical phenotype regression",
+            "Sex classification"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: sMAE and vsMAE use masked reconstruction on icosahedral cortical grids to learn generalisable brain representations.",
+          "Method novelty: Extends VideoMAE and ViT concepts to non-Euclidean cortical surfaces, enabling the model to handle up to 75% missing data during reconstruction.",
+          "Strong evidence: Pre-training improves phenotype prediction performance by at least 26% and enables transfer learning from the UK Biobank to smaller datasets."
+        ],
+        "limitations": [
+          "Dependence on icosahedral grid tessellation for surface patching may introduce discretization artifacts.",
+          "Performance in extremely low-data regimes still relies on the availability of large-scale pre-training sets like UKB."
+        ],
+        "method": {
+          "architecture": "Surface Vision Transformer (SiT) with an asymmetric encoder-decoder",
+          "finetuning": "Phenotype regression (e.g., fluid intelligence, sex classification)",
+          "objective": "Masked reconstruction of cortical feature maps",
+          "pretraining": "Self-supervised pre-training on cortical signals (sMAE for multivariate, vsMAE for spatio-temporal)"
+        },
+        "notes": "{\"chars\": 45741, \"error\": null, \"pages\": 20, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8156;max_tokens=8000",
+        "one_liner": "A self-supervised framework using surface and video surface Masked Autoencoders to learn spatio-temporal representations of cortical fMRI signals.",
+        "open_source": {
+          "code_url": "https://github.com/metrics-lab/surface-masked-autoencoders",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2023-08-10",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": []
+        },
+        "title": "Spatio-Temporal Encoding of Brain Dynamics with Surface Masked Autoencoders",
+        "unique_contribution": "Integration of Masked Autoencoder (MAE) self-supervision into a Surface Vision Transformer framework for the reconstruction and encoding of cortical fMRI dynamics.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Spatio-Temporal Encoding of Brain Dynamics with Surface Masked Autoencoders",
       "triage": {
         "confidence": 1.0,
@@ -299,10 +442,12 @@
   "stats": {
     "accepted": 4,
     "candidates": 53,
-    "summarized": 2
+    "summarized": 4
   },
   "top_picks": [
+    "2308.05474",
     "2308.12495",
-    "2308.11654"
+    "2308.11654",
+    "2308.00454"
   ]
 }

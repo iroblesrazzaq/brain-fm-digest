@@ -27,8 +27,84 @@
         "ieeg"
       ],
       "published_date": "2024-06-05",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2406.03044",
+        "categories": [
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes the Population Transformer (PopT), a modular framework designed to learn subject-generic representations of arbitrary electrode ensembles. PopT stacks a Transformer on top of frozen, pretrained temporal embeddings and incorporates 3D electrode positions to handle sparse and variable electrode distributions. The model is pretrained using dual self-supervised objectives—ensemble-level temporal continuity and channel-level consistency—and demonstrates improved decoding accuracy and data efficiency, even for held-out subjects.",
+        "evaluation": {
+          "benchmarks": [
+            "Brant",
+            "BIOT",
+            "LaBraM"
+          ],
+          "headline_results": [
+            "Outperforms baseline aggregation methods",
+            "Competitive with end-to-end foundation models",
+            "Improved data efficiency for held-out subjects"
+          ],
+          "tasks": [
+            "pitch decoding",
+            "volume decoding",
+            "sentence onset detection",
+            "speech vs non-speech classification"
+          ]
+        },
+        "key_points": [
+          "New iEEG foundation model: PopT learns population-level representations by aggregating pretrained temporal embeddings across arbitrary electrode ensembles.",
+          "Modular architecture: Separates temporal encoding from spatial aggregation, making it computationally lightweight and agnostic to the underlying temporal encoder.",
+          "Strong generalization: Improves downstream decoding performance and data efficiency, maintaining effectiveness even for subjects not seen during pretraining."
+        ],
+        "limitations": [
+          "Performance is dependent on the quality of the underlying frozen temporal embeddings.",
+          "Sparsity of electrode coverage in specific brain regions may still limit decoding accuracy.",
+          "The provided text does not specify the exact scale of the pretraining dataset."
+        ],
+        "method": {
+          "architecture": "Transformer stacking on top of frozen temporal embeddings (e.g., BrainBERT, TOTEM) with 3D position encoding.",
+          "finetuning": "Fine-tuned for downstream decoding tasks such as pitch, volume, and sentence onset detection.",
+          "objective": "Dual self-supervised tasks: ensemble-level temporal continuity and channel-level consistency detection.",
+          "pretraining": "Self-supervised pretraining on unannotated iEEG data using the dual objectives mentioned above."
+        },
+        "notes": "{\"chars\": 65876, \"error\": null, \"pages\": 22, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8029;max_tokens=8000",
+        "one_liner": "A self-supervised framework that learns population-level representations of neural activity by aggregating pretrained temporal embeddings across variable electrode layouts.",
+        "open_source": {
+          "code_url": "https://github.com/czlwang/PopulationTransformer",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2024-06-05",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Population Transformer: Learning Population-level Representations of Neural Activity",
+        "unique_contribution": "A modular self-supervised framework that learns subject-generic population representations by aggregating frozen temporal embeddings, specifically designed to handle variable electrode layouts in iEEG.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Population Transformer: Learning Population-level Representations of Neural Activity",
       "triage": {
         "confidence": 1.0,
@@ -601,13 +677,13 @@
   "stats": {
     "accepted": 6,
     "candidates": 54,
-    "summarized": 5
+    "summarized": 6
   },
   "top_picks": [
     "2406.04328",
+    "2406.03044",
     "2406.19189",
     "2406.17086",
-    "2406.12179",
-    "2406.03115"
+    "2406.12179"
   ]
 }

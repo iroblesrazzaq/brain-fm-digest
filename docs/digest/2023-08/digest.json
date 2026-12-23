@@ -4,19 +4,28 @@
   "sections": [
     {
       "paper_ids": [
+        "2308.00454",
         "2308.11654",
         "2308.12495"
       ],
       "title": "method"
+    },
+    {
+      "paper_ids": [
+        "2308.05474"
+      ],
+      "title": "new_model"
     }
   ],
   "stats": {
     "accepted": 4,
     "candidates": 53,
-    "summarized": 2
+    "summarized": 4
   },
   "top_picks": [
+    "2308.05474",
     "2308.12495",
-    "2308.11654"
+    "2308.11654",
+    "2308.00454"
   ]
 }
