@@ -826,7 +826,7 @@
       ],
       "published_date": "2026-12-10",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "How much EEG is in an EEG foundation model? A first-principles measure of what pretraining learns",
       "triage": {
         "confidence": 1.0,
@@ -951,7 +951,7 @@
       }
     },
     {
-      "arxiv_id": "2612.20103v2",
+      "arxiv_id": "2612.20103v3",
       "arxiv_id_base": "2612.20103",
       "authors": [
         "Dingkun Liu",
@@ -960,6 +960,7 @@
         "Yuheng Chen",
         "Qifeng Li",
         "Yaozhi Wen",
+        "Bo Chen",
         "Dongrui Wu"
       ],
       "categories": [
@@ -967,8 +968,8 @@
         "cs.HC"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2612.20103v2",
-        "pdf": "https://arxiv.org/pdf/2612.20103v2"
+        "abs": "http://arxiv.org/abs/2612.20103v3",
+        "pdf": "https://arxiv.org/pdf/2612.20103v3"
       },
       "modalities": [
         "eeg"
@@ -1043,7 +1044,7 @@
         "used_fulltext": true
       },
       "summary_failed_reason": null,
-      "title": "An Evaluation of the Universal Brain Model on the EEG-FM-Compass Benchmark",
+      "title": "Evaluating Large-Scale EEG Foundation Models: UBM, MIND-EEG, and OmniEEG on the EEG-FM-Compass Benchmark",
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
@@ -1054,6 +1055,42 @@
           "Evaluates the Universal Brain Model (UBM), which is explicitly described as a pretrained model for brain recordings.",
           "Uses the EEG-FM-Compass benchmark to test transfer across 13 datasets and 9 paradigms.",
           "Compares UBM-Base against other EEG foundation models using linear probing and fine-tuning."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.25770v1",
+      "arxiv_id_base": "2612.25770",
+      "authors": [
+        "Marzieh Zare",
+        "Samer Zumot"
+      ],
+      "categories": [
+        "q-bio.QM",
+        "cs.LG",
+        "cs.NE"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.25770v1",
+        "pdf": "https://arxiv.org/pdf/2612.25770v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-12-14",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "The power of simplicity: band power outperforms frozen EEG embeddings in a controlled temporal test",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Evaluates the performance of existing EEG foundation models (REVE, LaBraM, CBraMod)",
+          "Tests the utility of frozen embeddings from these FMs on temporal clustering tasks",
+          "Uses both synthetic and real EEG datasets for benchmarking"
         ]
       }
     },
@@ -1750,8 +1787,93 @@
         "eeg"
       ],
       "published_date": "2026-12-18",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2612.31108",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "BCI IV-2a",
+            "BCI IV-2b",
+            "BNCI2015001",
+            "BNCI2014009",
+            "Nakanishi2015",
+            "EEGMat",
+            "BNCI2014008",
+            "SEED",
+            "CHB-MIT",
+            "TUAB",
+            "Sleep-EDFx",
+            "SEED-VIG",
+            "Things-EEG2"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes OpView, a modular framework for EEG foundation models that addresses the 'feature-space mismatch' problem. Instead of pretraining a single encoder on raw EEG, OpView uses fixed operators to project signals into five distinct views: waveform, frequency, relation, projective, and dynamics. Each view is pretrained using a native self-supervised objective in its own coordinate system, preventing gradient competition between different structural features. The model is evaluated across 13 diverse EEG datasets, demonstrating that the choice of the observation space (the operator) is often more critical to performance than the learning architecture itself.",
+        "evaluation": {
+          "benchmarks": [
+            "EEG-FM-Compass"
+          ],
+          "headline_results": [
+            "OpView outperforms several existing EEG foundation models across 13 diverse datasets.",
+            "Parameter-free operators alone provide a strong baseline that often exceeds the performance of complex pretrained models on raw data."
+          ],
+          "tasks": [
+            "Motor Imagery",
+            "Emotion Recognition",
+            "Seizure Detection",
+            "Sleep Stage Classification",
+            "Wakefulness Detection"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: OpView utilizes five specialized operators to map raw EEG into waveform, frequency, relation, projective, and dynamics views.",
+          "Mitigates gradient competition by pretraining independent encoders for each view, ensuring that different physiological structures are captured without interference.",
+          "Demonstrates through extensive benchmarking on 13 datasets that parameter-free operators can significantly improve downstream performance compared to raw-signal pretraining."
+        ],
+        "limitations": [
+          "Reliance on fixed operators based on prior knowledge may limit the discovery of novel, unknown physiological structures.",
+          "Increased computational overhead during the readout stage due to the processing of multiple independent views.",
+          "Performance is heavily dependent on the manual selection and design of the preconditioning operators."
+        ],
+        "method": {
+          "architecture": "Modular multi-view architecture consisting of five independent deep encoders, each preceded by a fixed preconditioning operator.",
+          "finetuning": "Linear probing and a calibrated fusion mechanism (R-cal) to combine view-specific representations for downstream tasks.",
+          "objective": "Native self-supervised pretraining within each operator-defined observation space.",
+          "pretraining": "Independent pretraining for each of the five views (Waveform, Frequency, Relation, Projective, Dynamics) to avoid feature competition."
+        },
+        "notes": "{\"chars\": 235763, \"error\": null, \"pages\": 59, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8187;max_tokens=8000",
+        "one_liner": "Introduces OpView, a multi-view EEG foundation model using operator preconditioning to map raw signals into specialized observation spaces before pretraining.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-12-18",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "Learning EEG Structure in Its Native Coordinates: Operator-Preconditioned Multi-View Pretraining",
+        "unique_contribution": "Proposes operator preconditioning to decouple the definition of the observation space from the learning process, allowing for independent multi-view pretraining of EEG signals.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Learning EEG Structure in Its Native Coordinates: Operator-Preconditioned Multi-View Pretraining",
       "triage": {
         "confidence": 1.0,
@@ -1791,7 +1913,7 @@
       ],
       "published_date": "2026-12-20",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "Subject Identity as a Shortcut: Rethinking Self-Supervised Pretraining for EEG Foundation Models",
       "triage": {
         "confidence": 1.0,
@@ -2145,6 +2267,77 @@
       }
     },
     {
+      "arxiv_id": "2612.34411v1",
+      "arxiv_id_base": "2612.34411",
+      "authors": [
+        "Hubert Banville",
+        "Stéphane d'Ascoli",
+        "Simon Dahan",
+        "Julien Gadonneix",
+        "Bruno Aristimunha",
+        "Yohann Benchetrit",
+        "Pierre Guetschel",
+        "Jérémy Rapin",
+        "Marlène Careil",
+        "Jarod Lévy",
+        "Saarang Panchavati",
+        "Antoine Ratouchniak",
+        "Linnea Evanson",
+        "Lucy Zhang",
+        "Elisa Cascardi",
+        "Katelyn Begany",
+        "Teon Brooks",
+        "Josephine Raugel",
+        "Sophia Houhamdi",
+        "Corentin Bel",
+        "Andrea Santos Revilla",
+        "Cédric Rommel",
+        "Bhargav Kowshik",
+        "Juan Cobos Álvarez",
+        "Cuong Trinh Manh",
+        "Quoc Duc Nguyen",
+        "Julie Bonnaire",
+        "Pierre Bourdillon",
+        "Christophe Pallier",
+        "Thomas Moreau",
+        "Arnaud Delorme",
+        "Jean-Rémi King"
+      ],
+      "categories": [
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.34411v1",
+        "pdf": "https://arxiv.org/pdf/2612.34411v1"
+      },
+      "modalities": [
+        "eeg",
+        "meg",
+        "ieeg",
+        "fmri"
+      ],
+      "published_date": "2026-12-21",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "Universal Brain Model: scaling a single architecture across recording devices",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg",
+          "meg",
+          "ieeg",
+          "fmri"
+        ],
+        "reasons": [
+          "Explicitly introduces a foundation model designed to unify five major brain recording modalities.",
+          "Utilizes large-scale pretraining on over 100,000 hours of recordings from 35,000 individuals using self-supervised learning.",
+          "Demonstrates scalability with model size and compute across a wide range of cognitive and clinical tasks via NeuralBench."
+        ]
+      }
+    },
+    {
       "arxiv_id": "2612.34929v1",
       "arxiv_id_base": "2612.34929",
       "authors": [
@@ -2373,18 +2566,177 @@
           "Proposes efficient Bayesian adaptation methods for frozen FM embeddings to improve few-shot performance."
         ]
       }
+    },
+    {
+      "arxiv_id": "2612.37439v1",
+      "arxiv_id_base": "2612.37439",
+      "authors": [
+        "Antoine Honoré",
+        "Mohamed Rahmouni",
+        "Samuel Graepler",
+        "Ruggero G. Bettinardi",
+        "Ulysse Gimenez"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.37439v1",
+        "pdf": "https://arxiv.org/pdf/2612.37439v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-12-22",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "BioSerenity-H1: Pretraining EEG Foundation Models with Entropy-Based Deep Clustering",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Explicitly develops a family of EEG foundation models (BioSerenity-H1) using masked reconstruction and clustering regularizers.",
+          "Pretrained on a large-scale corpus of up to 36k hours of clinical and sleep EEG.",
+          "Evaluated on 13 downstream tasks and the NeuralBench benchmark to demonstrate representation transfer."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.37829v1",
+      "arxiv_id_base": "2612.37829",
+      "authors": [
+        "Joseph T. Costello",
+        "Prateeksunder C. Pinchi",
+        "Matthew S. Willsey"
+      ],
+      "categories": [
+        "eess.AS",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.37829v1",
+        "pdf": "https://arxiv.org/pdf/2612.37829v1"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2026-12-22",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "Adapting Pretrained ASR Models for Brain-to-Text Decoding",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Uses intracortical brain-computer interface recordings, which fall under the spikes modality.",
+          "Adapts Whisper, a large-scale pretrained ASR foundation model from the audio domain, for brain-to-text decoding.",
+          "Fits the criteria for applying FMs from other domains to brain recordings as part of the FM ecosystem."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.38557v1",
+      "arxiv_id_base": "2612.38557",
+      "authors": [
+        "Maximilian Kalcher",
+        "Mario Tachikawa",
+        "Murezi Capaul",
+        "Kristina Koenig",
+        "Debora Ledergerber",
+        "Mehmet Fatih Yanik",
+        "Lukas Imbach",
+        "Tena Dubcek"
+      ],
+      "categories": [
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.38557v1",
+        "pdf": "https://arxiv.org/pdf/2612.38557v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-12-23",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "An EEG foundation model trained on 250,000 hours of clinical recordings from a single epilepsy center",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Explicitly develops and evaluates an 'EEG foundation model' (EPI-250K)",
+          "Pretrained on a massive scale of 250,000 hours of clinical EEG recordings",
+          "Evaluated as a frozen representation across 21 public tasks unseen in pretraining to demonstrate generalizability"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.39699v1",
+      "arxiv_id_base": "2612.39699",
+      "authors": [
+        "Mohammad Hosseini",
+        "Enes Burak Bilgin",
+        "Eray Erturk",
+        "Alireza Habibzadeh",
+        "Alper Ozdemir",
+        "Saba Hashemi",
+        "Parastoo Azizeddin",
+        "Didem Zeynep Unal",
+        "Lucine L. Oganesian",
+        "Maryam M. Shanechi"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.39699v1",
+        "pdf": "https://arxiv.org/pdf/2612.39699v1"
+      },
+      "modalities": [
+        "ieeg"
+      ],
+      "published_date": "2026-12-23",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "Compact Spatiotemporal Representations via Summary Tokens for Human Intracranial Recordings",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "ieeg"
+        ],
+        "reasons": [
+          "Explicitly proposes a factorized spatiotemporal masked autoencoder for iEEG foundation modeling",
+          "Focuses on learning representations that transfer across subjects and diverse downstream iEEG tasks",
+          "Compares performance against prior iEEG foundation models"
+        ]
+      }
     }
   ],
   "stats": {
-    "accepted": 23,
-    "candidates": 136,
-    "summarized": 20
+    "accepted": 29,
+    "candidates": 146,
+    "summarized": 21
   },
   "top_picks": [
     "2612.37154",
     "2612.34320",
+    "2612.31108",
     "2612.29697",
-    "2612.26484",
-    "2612.24072"
+    "2612.26484"
   ]
 }

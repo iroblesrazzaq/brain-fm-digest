@@ -366,7 +366,7 @@
       ],
       "published_date": "2022-06-17",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "The Sensorium competition on predicting large-scale mouse primary visual cortex activity",
       "triage": {
         "confidence": 0.9,
