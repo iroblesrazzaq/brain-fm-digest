@@ -738,7 +738,7 @@
       ],
       "published_date": "2025-06-12",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "PhysioWave: A Multi-Scale Wavelet-Transformer for Physiological Signal Representation",
       "triage": {
         "confidence": 0.9,
@@ -2102,7 +2102,7 @@
       ],
       "published_date": "2025-06-23",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "EEG Foundation Challenge: From Cross-Task to Cross-Subject EEG Decoding",
       "triage": {
         "confidence": 1.0,

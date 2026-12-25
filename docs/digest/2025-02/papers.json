@@ -869,7 +869,7 @@
       ],
       "published_date": "2025-02-24",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "Deep Learning-Powered Electrical Brain Signals Analysis: Advancing Neurological Diagnostics",
       "triage": {
         "confidence": 0.9,

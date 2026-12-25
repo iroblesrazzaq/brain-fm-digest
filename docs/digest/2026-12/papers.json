@@ -118,6 +118,113 @@
       }
     },
     {
+      "arxiv_id": "2612.02712v4",
+      "arxiv_id_base": "2612.02712",
+      "authors": [
+        "Yipeng Sun",
+        "Andreas Maier"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.02712v4",
+        "pdf": "https://arxiv.org/pdf/2612.02712v4"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2026-12-01",
+      "summary": {
+        "arxiv_id_base": "2612.02712",
+        "categories": [
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "NSD"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper introduces Language-Native (LN) representation learning to align sensory encoders, including 7T fMRI, with a reference language model without sacrificing the encoder's original perceptual capabilities. By decomposing features into shared and private subspaces using an orthogonal rotation, the method allows encoders to connect to various language models and image generators using simple linear maps fitted on text-only data. Evidence across five modalities shows significant improvements in grounding, specifically increasing grounded fMRI descriptions from 9.5% to 27.6% while maintaining high dense correspondence accuracy in vision.",
+        "evaluation": {
+          "benchmarks": [
+            "NSD (Natural Scenes Dataset)"
+          ],
+          "headline_results": [
+            "fMRI grounded descriptions increased from 9.5% to 27.6%",
+            "DINOv3-L retained 99.6% of dense correspondence accuracy",
+            "Video encoder tuning was 4x more token-efficient"
+          ],
+          "tasks": [
+            "Grounded descriptions (fMRI)",
+            "Dense correspondence (Vision)",
+            "Token efficiency (Video)",
+            "Image synthesis (fMRI)"
+          ]
+        },
+        "key_points": [
+          "New multimodal alignment method: Language-Native learning decomposes sensory encoder features into shared (language-aligned) and private (perception-preserving) subspaces.",
+          "Demonstrates that aligning 7T fMRI encoders to language models significantly improves the share of grounded descriptions from 9.5% to 27.6%.",
+          "Enables zero-shot connection to multiple language models (3B to 284B) and image generators using text-only linear maps."
+        ],
+        "limitations": [
+          "Reliance on a frozen reference language model (Qwen3-14B) as the anchor for alignment.",
+          "Performance on brain recordings, while improved, still lags significantly behind clean natural images.",
+          "Requires fine-tuning of the encoder's top blocks rather than being a purely post-hoc mapping.",
+          "The shared subspace may only capture a fraction of the total sensory variance."
+        ],
+        "method": {
+          "architecture": "Fine-tunes top blocks of sensory encoders using an orthogonal rotation Q in SO(d) to separate features into a shared subspace (aligned to Qwen3-14B layer 13) and a private subspace.",
+          "finetuning": "Fine-tunes the top blocks of the encoder to optimize the orthogonal decomposition.",
+          "objective": "A trade-off objective balancing alignment with the reference LM, covariance preservation of the original encoder, and anchoring to private features.",
+          "pretraining": "Utilizes pre-trained encoders such as DINOv3, V-JEPA, and Brain-JEPA."
+        },
+        "notes": "{\"chars\": 272973, \"error\": null, \"pages\": 69, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8031;max_tokens=8000",
+        "one_liner": "A multimodal representation learning framework that aligns sensory encoders to language models via orthogonal decomposition to preserve native perception while enabling cross-modal grounding.",
+        "open_source": {
+          "code_url": "https://github.com/sypsyp97/language-native",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-12-01",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Language as a First-Class Citizen in Multimodal Representation Learning",
+        "unique_contribution": "Proposes 'Language-Native' learning, which uses an orthogonal rotation to decompose encoder features into a shared language-aligned subspace and a private perception-preserving subspace.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Language as a First-Class Citizen in Multimodal Representation Learning",
+      "triage": {
+        "confidence": 0.85,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Proposes a general multimodal representation learning framework to align sensory encoders with language models.",
+          "Explicitly applies and evaluates this alignment on 7T fMRI recordings to improve grounded descriptions."
+        ]
+      }
+    },
+    {
       "arxiv_id": "2612.03068v1",
       "arxiv_id_base": "2612.03068",
       "authors": [
@@ -589,6 +696,114 @@
       }
     },
     {
+      "arxiv_id": "2612.10634v1",
+      "arxiv_id_base": "2612.10634",
+      "authors": [
+        "Dongwook Kim",
+        "Gyutaek Oh",
+        "Hyungjin Chung",
+        "Byung-Hoon Kim"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.CV",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.10634v1",
+        "pdf": "https://arxiv.org/pdf/2612.10634v1"
+      },
+      "modalities": [
+        "eeg",
+        "fmri"
+      ],
+      "published_date": "2026-12-07",
+      "summary": {
+        "arxiv_id_base": "2612.10634",
+        "categories": [
+          "q-bio.NC",
+          "cs.CV",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 20.0,
+          "datasets": [
+            "OpenNeuro"
+          ],
+          "eeg_hours": 179.0,
+          "subjects": 163.0
+        },
+        "detailed_summary": "The paper introduces NeuroSync-Bench, which consists of a source-aware preprocessing pipeline for 16 public OpenNeuro EEG-fMRI datasets and a rigorous retrieval benchmark. To prevent shortcuts, the benchmark uses bidirectional segment retrieval among non-overlapping candidates from the same run with subject-wise five-fold cross-validation. Results show that while retrieval is above chance, it remains challenging, with the LaBraM EEG foundation model achieving the highest AUROC (0.65) among tested frozen models.",
+        "evaluation": {
+          "benchmarks": [
+            "NeuroSync-Bench"
+          ],
+          "headline_results": [
+            "LaBraM (frozen) achieved 0.65 AUROC",
+            "Dual encoder (scratch) achieved 0.62-0.63 AUROC",
+            "Linear baselines achieved 0.60-0.61 AUROC"
+          ],
+          "tasks": [
+            "Bidirectional segment retrieval (EEG to fMRI and fMRI to EEG)"
+          ]
+        },
+        "key_points": [
+          "Benchmark for simultaneous EEG-fMRI: provides a curated corpus of 8 datasets (163 subjects, 179 hours) and a source-aware pipeline for harmonized ROI and EEG time series.",
+          "Leakage-aware evaluation: employs a bidirectional retrieval task with non-overlapping candidates from the same run to ensure models learn neural coupling rather than recording artifacts.",
+          "Foundation model assessment: demonstrates that the LaBraM EEG model outperforms training from scratch (0.65 AUROC), while frozen fMRI and joint models underperform on short-window retrieval."
+        ],
+        "limitations": [
+          "Frozen fMRI and joint models underperform, potentially due to tokenization windows being longer than the retrieval window.",
+          "Retrieval performance remains modest (AUROC ~0.65), suggesting cross-modal correspondence is far from solved.",
+          "Reliance on public OpenNeuro datasets which may still have inherent heterogeneity despite the harmonization pipeline."
+        ],
+        "method": {
+          "architecture": "Dual encoder for bidirectional segment retrieval",
+          "finetuning": "Training from scratch using a dual encoder",
+          "objective": "Contrastive retrieval",
+          "pretraining": "Evaluates frozen foundation models (LaBraM, CBraMod, Brain-OF, BrainLM, Brain-JEPA)"
+        },
+        "notes": "{\"chars\": 98947, \"error\": null, \"pages\": 22, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8139;max_tokens=8000",
+        "one_liner": "A leakage-aware benchmark and harmonized pipeline for evaluating cross-modal representations between simultaneous EEG and fMRI recordings.",
+        "open_source": {
+          "code_url": "To be released",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-12-07",
+        "tags": {
+          "backbone": [],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "NeuroSync-Bench: A Leakage-Aware Benchmark for Simultaneous EEG-fMRI Representation Learning",
+        "unique_contribution": "Introduces a leakage-aware retrieval protocol and a harmonized pipeline to reliably evaluate temporally specific cross-modal correspondence in simultaneous EEG-fMRI data.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "NeuroSync-Bench: A Leakage-Aware Benchmark for Simultaneous EEG-fMRI Representation Learning",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg",
+          "fmri"
+        ],
+        "reasons": [
+          "Presents a benchmark (NeuroSync-Bench) specifically for multimodal brain representation learning using EEG and fMRI.",
+          "Evaluates the performance of five frozen foundation models (EEG, fMRI, and joint models) on a cross-modal retrieval task.",
+          "Provides a curated, harmonized corpus of 16 public EEG-fMRI datasets for representation learning evaluation."
+        ]
+      }
+    },
+    {
       "arxiv_id": "2612.12440v1",
       "arxiv_id_base": "2612.12440",
       "authors": [
@@ -951,7 +1166,7 @@
       }
     },
     {
-      "arxiv_id": "2612.20103v3",
+      "arxiv_id": "2612.20103v4",
       "arxiv_id_base": "2612.20103",
       "authors": [
         "Dingkun Liu",
@@ -968,8 +1183,8 @@
         "cs.HC"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2612.20103v3",
-        "pdf": "https://arxiv.org/pdf/2612.20103v3"
+        "abs": "http://arxiv.org/abs/2612.20103v4",
+        "pdf": "https://arxiv.org/pdf/2612.20103v4"
       },
       "modalities": [
         "eeg"
@@ -1424,6 +1639,49 @@
           "Introduces MIND-EEG, explicitly framed as a general-purpose EEG foundation model",
           "Pretrained on a massive multi-domain corpus of 800,000 hours of EEG data from 353 datasets",
           "Demonstrates scaling laws and generalization across 20 downstream datasets"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.24909v1",
+      "arxiv_id_base": "2612.24909",
+      "authors": [
+        "Dongyang Li",
+        "Fan Ye",
+        "Liyuan Wang",
+        "Xiaoxuan Jia"
+      ],
+      "categories": [
+        "cs.CV",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.24909v1",
+        "pdf": "https://arxiv.org/pdf/2612.24909v1"
+      },
+      "modalities": [
+        "eeg",
+        "meg",
+        "fmri",
+        "spikes"
+      ],
+      "published_date": "2026-12-15",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "A foundation model of visual brain activity across modalities and species",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg",
+          "meg",
+          "fmri",
+          "spikes"
+        ],
+        "reasons": [
+          "Explicitly introduces NeuroPlato as a foundation model for visual brain activity.",
+          "Jointly pretrains a neural backbone on a large-scale corpus of 4.4 million trials across multiple species and modalities.",
+          "Demonstrates broad transferability and alignment across EEG, MEG, fMRI, and neural population recordings (MUA, LFP, Neuropixels)."
         ]
       }
     },
@@ -1929,7 +2187,7 @@
       }
     },
     {
-      "arxiv_id": "2612.33768v1",
+      "arxiv_id": "2612.33768v2",
       "arxiv_id_base": "2612.33768",
       "authors": [
         "Chandan Das",
@@ -1940,8 +2198,8 @@
         "eess.SP"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2612.33768v1",
-        "pdf": "https://arxiv.org/pdf/2612.33768v1"
+        "abs": "http://arxiv.org/abs/2612.33768v2",
+        "pdf": "https://arxiv.org/pdf/2612.33768v2"
       },
       "modalities": [
         "eeg"
@@ -2590,7 +2848,7 @@
       ],
       "published_date": "2026-12-22",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "BioSerenity-H1: Pretraining EEG Foundation Models with Entropy-Based Deep Clustering",
       "triage": {
         "confidence": 1.0,
@@ -2667,7 +2925,7 @@
       ],
       "published_date": "2026-12-23",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "An EEG foundation model trained on 250,000 hours of clinical recordings from a single epilepsy center",
       "triage": {
         "confidence": 1.0,
@@ -2728,9 +2986,9 @@
     }
   ],
   "stats": {
-    "accepted": 29,
-    "candidates": 146,
-    "summarized": 21
+    "accepted": 32,
+    "candidates": 153,
+    "summarized": 23
   },
   "top_picks": [
     "2612.37154",
