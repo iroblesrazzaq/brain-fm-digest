@@ -8,10 +8,10 @@
     "2025-07",
     "2026-12"
   ],
-  "last_query_end_utc": "2026-12-24T17:08:04Z",
-  "last_success_utc": "2026-12-24T17:08:04Z",
-  "papers_accepted": 29,
-  "papers_fetched": 4,
-  "run_id": "2026-12-24T17:08:04Z",
+  "last_query_end_utc": "2026-12-25T17:09:40Z",
+  "last_success_utc": "2026-12-25T17:09:40Z",
+  "papers_accepted": 32,
+  "papers_fetched": 1,
+  "run_id": "2026-12-25T17:09:40Z",
   "version": 1
 }
