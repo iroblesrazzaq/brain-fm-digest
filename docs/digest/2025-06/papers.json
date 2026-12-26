@@ -738,7 +738,7 @@
       ],
       "published_date": "2025-06-12",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "PhysioWave: A Multi-Scale Wavelet-Transformer for Physiological Signal Representation",
       "triage": {
         "confidence": 0.9,
@@ -1576,7 +1576,7 @@
       ],
       "published_date": "2025-06-19",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "On using AI for EEG-based BCI applications: problems, current challenges and future trends",
       "triage": {
         "confidence": 0.9,

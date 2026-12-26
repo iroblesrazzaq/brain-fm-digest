@@ -28,7 +28,7 @@
       ],
       "published_date": "2025-07-01",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "Are Large Brainwave Foundation Models Capable Yet? Insights from Fine-tuning",
       "triage": {
         "confidence": 1.0,
