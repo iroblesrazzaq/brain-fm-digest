@@ -1195,7 +1195,7 @@
       ],
       "published_date": "2025-05-31",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Getting More from Less: Transfer Learning Improves Sleep Stage Decoding Accuracy in Peripheral Wearable Devices",
       "triage": {
         "confidence": 0.9,
