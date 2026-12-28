@@ -529,11 +529,11 @@
       },
       "month": "2025-07",
       "month_label": "July 2025",
-      "month_rev": "0e05247403215d14",
+      "month_rev": "cae7a41d9414b9f3",
       "stats": {
         "accepted": 8,
         "candidates": 98,
-        "summarized": 7
+        "summarized": 8
       }
     },
     {
@@ -559,7 +559,7 @@
       },
       "month": "2025-06",
       "month_label": "June 2025",
-      "month_rev": "81b84e8dda8a8236",
+      "month_rev": "17ebe82495e30523",
       "stats": {
         "accepted": 22,
         "candidates": 102,
@@ -590,7 +590,7 @@
       },
       "month": "2025-05",
       "month_label": "May 2025",
-      "month_rev": "4ab60da93e12f811",
+      "month_rev": "48740fab98040964",
       "stats": {
         "accepted": 11,
         "candidates": 89,
@@ -620,7 +620,7 @@
       },
       "month": "2025-04",
       "month_label": "April 2025",
-      "month_rev": "2a6927b68432a200",
+      "month_rev": "47009bec20c76d78",
       "stats": {
         "accepted": 4,
         "candidates": 52,

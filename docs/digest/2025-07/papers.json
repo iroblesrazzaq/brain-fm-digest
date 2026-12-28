@@ -27,8 +27,78 @@
         "eeg"
       ],
       "published_date": "2025-07-01",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2507.01196",
+        "categories": [
+          "cs.LG",
+          "cs.AI",
+          "cs.ET",
+          "cs.HC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper evaluates state-of-the-art EEG foundation models, specifically LaBraM and NeuroGPT, across BCI benchmark tasks including memory and sleep stage classification. The authors find that these models achieve only marginal improvements (0.9%-1.2%) over traditional deep architectures despite requiring millions more parameters. Additionally, the study pioneers the use of Low-Rank Adaptation (LoRA) for LBMs, showing that trainable parameters can be significantly reduced without performance degradation, highlighting current architectural inefficiencies.",
+        "evaluation": {
+          "benchmarks": [
+            "BCI benchmark tasks"
+          ],
+          "headline_results": [
+            "Marginal improvements (0.9%-1.2%) over traditional deep learning architectures"
+          ],
+          "tasks": [
+            "Memory tasks",
+            "Sleep stage classification"
+          ]
+        },
+        "key_points": [
+          "Benchmark for EEG foundation models: Evaluates LaBraM and NeuroGPT across BCI tasks, finding only marginal improvements (0.9%-1.2%) over traditional deep learning models.",
+          "Parameter efficiency: Demonstrates that LoRA can significantly reduce trainable parameters without performance loss, highlighting inefficiencies in current LBM architectures."
+        ],
+        "limitations": [
+          "Marginal performance improvements over traditional deep learning architectures.",
+          "Significant parameter inefficiency (millions of parameters for minimal gain).",
+          "Current LBM architectures may require redesign to fully leverage foundation model potential.",
+          "Need for more domain-specific development strategies for brainwave analysis."
+        ],
+        "method": {
+          "architecture": "Evaluation of LaBraM (VQ-GAN inspired neural codebook) and NeuroGPT",
+          "finetuning": "Full model fine-tuning and Low-Rank Adaptation (LoRA)",
+          "objective": "Masked reconstruction (for LaBraM)",
+          "pretraining": "Self-supervised pretraining on unlabeled EEG data"
+        },
+        "notes": "{\"chars\": 42504, \"error\": null, \"pages\": 11, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8187;max_tokens=8000",
+        "one_liner": "A systematic evaluation of EEG foundation models showing marginal gains over traditional deep learning and exploring parameter-efficient fine-tuning via LoRA.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2025-07-01",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": []
+        },
+        "title": "Are Large Brainwave Foundation Models Capable Yet? Insights from Fine-tuning",
+        "unique_contribution": "A comprehensive analysis revealing that current EEG foundation models offer minimal performance gains over traditional deep learning and a pioneering application of LoRA to reduce their parameter overhead.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Are Large Brainwave Foundation Models Capable Yet? Insights from Fine-tuning",
       "triage": {
         "confidence": 1.0,
@@ -833,7 +903,7 @@
   "stats": {
     "accepted": 8,
     "candidates": 98,
-    "summarized": 7
+    "summarized": 8
   },
   "top_picks": [
     "2507.22378",

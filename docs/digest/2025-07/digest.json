@@ -4,6 +4,7 @@
   "sections": [
     {
       "paper_ids": [
+        "2507.01196",
         "2507.09882"
       ],
       "title": "benchmark"
@@ -33,7 +34,7 @@
   "stats": {
     "accepted": 8,
     "candidates": 98,
-    "summarized": 7
+    "summarized": 8
   },
   "top_picks": [
     "2507.22378",
