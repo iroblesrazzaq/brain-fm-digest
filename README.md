@@ -1,4 +1,4 @@
-# [Brain FM Digest](https://iroblesrazzaq.github.io/EEG-FM-Digest/)
+# [Brain FM Digest](https://iroblesrazzaq.github.io/brain-fm-digest/)
 
 Tracks foundation models for brain recordings: EEG, MEG, iEEG/ECoG, spiking/calcium population recordings, fMRI, and fNIRS. Each modality is its own digest view: the header pills (All · EEG · MEG · iEEG · Spikes · fMRI · fNIRS) switch the home page, month pages and Search, and the URL carries the choice (`?modality=eeg`), with short links like `/eeg/` and `/fmri/`. (It started as an EEG-only digest.)
 

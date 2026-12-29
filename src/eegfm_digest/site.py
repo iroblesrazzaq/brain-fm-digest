@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from .arch_catalog import apply_exported_architectures
 from .site_payload import month_manifest_item, month_payload
 from .site_templates import (
     render_explore_page,
@@ -43,6 +44,7 @@ def write_month_site(
         render_month_page(month, summaries, metadata, digest), encoding="utf-8"
     )
     payload = month_payload(month, summaries, metadata, digest, backend_rows)
+    apply_exported_architectures(payload["papers"], docs_dir)
     (month_dir / "papers.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",

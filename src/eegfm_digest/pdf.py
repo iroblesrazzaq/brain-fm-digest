@@ -8,7 +8,7 @@ from typing import Any
 import httpx
 
 ARXIV_USER_AGENT = (
-    "eegfm-digest/0.1 (https://github.com/iroblesrazzaq/EEG-FM-Digest; "
+    "eegfm-digest/0.1 (https://github.com/iroblesrazzaq/brain-fm-digest; "
     "mailto:ismaelroblesrazzaq@gmail.com)"
 )
 _ARXIV_PDF_ID_RE = re.compile(

@@ -1979,11 +1979,23 @@
     },
     {
       "architecture": {
-        "fact_sheet": null,
-        "hf_repo": null,
-        "hfviewer_url": null,
-        "skip_reason": "not_a_model_repo",
-        "status": "skipped"
+        "fact_sheet": {
+          "architectures": null,
+          "context_length": null,
+          "hidden_act": null,
+          "hidden_size": 1024,
+          "intermediate_size": null,
+          "model_type": null,
+          "num_attention_heads": null,
+          "num_key_value_heads": null,
+          "num_layers": 16,
+          "num_params": 382106752,
+          "vocab_size": null
+        },
+        "graph_path": "data/arch/2607.27308.json",
+        "hf_repo": "Zyphra/ZUNA1.1",
+        "skip_reason": null,
+        "status": "ok"
       },
       "arxiv_id": "2607.27308v1",
       "arxiv_id_base": "2607.27308",

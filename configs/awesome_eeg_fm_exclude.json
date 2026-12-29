@@ -1,0 +1,8 @@
+{
+  "_comment": "arXiv ids the awesome-eeg-fm sync must never add (accepted by the Brain-FM digest as EEG new_model, but not EEG foundation models). Add an id here before deleting its README entry by hand, or the next sync re-adds it.",
+  "exclude": {
+    "2206.08496": "TF-C: generic time-series pretraining; EEG is one of several evaluation domains",
+    "2311.16081": "ViT-Lens: omni-modal vision representation framework; EEG is one input among many",
+    "2602.17868": "MantisV2: general time-series classification model evaluated on EEG"
+  }
+}

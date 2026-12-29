@@ -37,7 +37,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           # Site lives in docs/. Uploading the repo root made
-          # https://iroblesrazzaq.github.io/EEG-FM-Digest/ 404 while
+          # https://iroblesrazzaq.github.io/brain-fm-digest/ 404 while
           # /docs/ served the real homepage.
           path: 'docs'
       - name: Deploy to GitHub Pages
