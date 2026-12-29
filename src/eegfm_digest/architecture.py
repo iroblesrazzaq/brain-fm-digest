@@ -13,7 +13,7 @@ from urllib.parse import urlparse
 import httpx
 
 HF_USER_AGENT = (
-    "eegfm-digest/0.1 (https://github.com/iroblesrazzaq/EEG-FM-Digest; "
+    "eegfm-digest/0.1 (https://github.com/iroblesrazzaq/brain-fm-digest; "
     "mailto:ismaelroblesrazzaq@gmail.com)"
 )
 HF_HOSTS = frozenset({"huggingface.co", "www.huggingface.co", "hf.co", "www.hf.co"})

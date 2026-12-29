@@ -61,7 +61,7 @@ PROCESS_LIMITATIONS = [
 
 AUTHOR_NAME = "Ismael Robles-Razzaq"
 GITHUB_PROFILE_URL = "https://github.com/iroblesrazzaq"
-PROJECT_REPO_URL = "https://github.com/iroblesrazzaq/EEG-FM-Digest"
+PROJECT_REPO_URL = "https://github.com/iroblesrazzaq/brain-fm-digest"
 PERSONAL_WEBSITE_URL = "https://iroblesrazzaq.github.io/"
 LINKEDIN_URL = "https://www.linkedin.com/in/ismaelroblesrazzaq"
 EMAIL_ADDRESS = "ismaelroblesrazzaq@gmail.com"

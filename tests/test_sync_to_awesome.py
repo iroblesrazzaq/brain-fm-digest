@@ -559,3 +559,84 @@ def test_main_gives_up_after_max_push_attempts(tmp_path, monkeypatch, capsys):
     assert push_calls == module.PUSH_MAX_ATTEMPTS
     captured = capsys.readouterr()
     assert "non-fast-forward" in captured.err
+
+
+def test_awesome_sync_token_uses_current_repo_name():
+    """A hardcoded "EEG-FM-Digest" 404'd once the repo was renamed."""
+    import yaml
+
+    workflow = yaml.safe_load(Path(".github/workflows/awesome-sync.yml").read_text(encoding="utf-8"))
+    token_steps = [
+        step for step in workflow["jobs"]["sync"]["steps"] if "create-github-app-token" in str(step.get("uses", ""))
+    ]
+    assert token_steps
+    for step in token_steps:
+        repos = [r.strip() for r in step["with"]["repositories"].split(",")]
+        assert repos == ["${{ github.event.repository.name }}", "awesome-eeg-fm"]
+
+
+def test_updated_readme_repairs_stale_digest_link_without_new_papers():
+    module = _load_sync_module()
+    readme = (
+        "# Awesome EEG Foundation Models\n\n"
+        "This repository contains a subset of papers from my "
+        "[EEG FM digest](https://iroblesrazzaq.github.io/EEG-FM-Digest/), which I recommend.\n\n"
+        "## EEG Foundation Models\n\n### 2026\n\n"
+        "- **Old FM**  \n  [paper](https://arxiv.org/abs/2601.00001)\n"
+    )
+    existing = module.PaperEntry("2601.00001", "Old FM", "x", "2026", ("A",), None)
+    new_readme, new_papers = module.updated_readme(readme, [existing])
+    assert new_papers == []
+    assert "EEG-FM-Digest" not in new_readme
+    assert "[Brain FM digest (EEG view)](https://iroblesrazzaq.github.io/brain-fm-digest/eeg/)" in new_readme
+    assert module.commit_message_for(new_papers, "all months").startswith("Point the digest link")
+    # Already-fixed README is left alone, so reruns are no-ops.
+    again, _ = module.updated_readme(new_readme, [existing])
+    assert again == new_readme
+
+
+def test_updated_readme_adds_papers_and_keeps_add_commit_message():
+    module = _load_sync_module()
+    readme = "# Awesome\n\n## EEG Foundation Models\n\n### 2026\n\n"
+    fresh = module.PaperEntry("2612.00001", "Fresh FM", "x", "2026", ("A",), None)
+    new_readme, new_papers = module.updated_readme(readme, [fresh])
+    assert [p.arxiv_id for p in new_papers] == ["2612.00001"]
+    assert "2612.00001" in new_readme
+    assert module.commit_message_for(new_papers, "2026-12") == "Add EEG foundation models from digest (2026-12)"
+
+
+def test_insert_routes_eeg_plus_other_modalities_to_multimodal_section():
+    module = _load_sync_module()
+    readme = (
+        "# Awesome EEG Foundation Models\n\n"
+        "## EEG Foundation Models\n\n### 2026\n\n---\n\n"
+        "## Multimodal brainwave Foundation Models (EEG + other modalities)\n\n### 2025\n"
+        "- **BrainOmni**  \n  [paper](https://arxiv.org/abs/2505.18185)\n\n---\n"
+    )
+    eeg_only = module.PaperEntry("2612.00001", "Scalp FM", "x", "2026", ("A",), None, ("eeg",))
+    eeg_meg = module.PaperEntry("2612.00002", "EEG MEG FM", "x", "2026", ("A",), None, ("eeg", "meg"))
+    out = module.insert_fm_entries(readme, [eeg_only, eeg_meg])
+    eeg_section, multimodal_section = out.split("## Multimodal brainwave", 1)
+    assert "2612.00001" in eeg_section and "2612.00002" not in eeg_section
+    assert "2612.00002" in multimodal_section
+    # New year block lands above the existing 2025 one.
+    assert multimodal_section.index("### 2026") < multimodal_section.index("### 2025")
+
+
+def test_build_entry_carries_modalities_and_legacy_rows_are_eeg():
+    module = _load_sync_module()
+    row = _paper(arxiv_id="2612.00002", title="EEG MEG FM", paper_type="new_model")
+    assert module.build_entry(row, source="t").modalities == ("eeg",)
+    row["modalities"] = ["eeg", "meg"]
+    entry = module.build_entry(row, source="t")
+    assert entry.modalities == ("eeg", "meg") and entry.is_multimodal
+
+
+def test_exclude_file_ids_are_never_added(tmp_path):
+    module = _load_sync_module()
+    path = tmp_path / "exclude.json"
+    path.write_text(json.dumps({"exclude": {"2206.08496": "generic time series"}}), encoding="utf-8")
+    assert module.load_excluded_ids(path) == {"2206.08496"}
+    assert module.load_excluded_ids(tmp_path / "missing.json") == set()
+    repo_ids = module.load_excluded_ids(module.DEFAULT_EXCLUDE_FILE)
+    assert {"2206.08496", "2311.16081", "2602.17868"} <= repo_ids

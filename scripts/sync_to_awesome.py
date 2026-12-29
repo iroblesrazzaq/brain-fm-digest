@@ -24,9 +24,24 @@ NEW_MODEL_TYPE = "new_model"
 # expansion have no modalities and were EEG-only by construction.
 REQUIRED_MODALITY = "eeg"
 FM_SECTION_HEADER = "## EEG Foundation Models"
+# EEG + another brain modality (MEG, iEEG, fMRI, ...) goes in this section.
+MULTIMODAL_SECTION_HEADER = "## Multimodal brainwave Foundation Models (EEG + other modalities)"
+# The digest repo was renamed EEG-FM-Digest -> brain-fm-digest, which moved its
+# GitHub Pages site; the old URL now 404s.  awesome-eeg-fm links to the
+# digest's EEG view, and every sync repairs links still pointing at old URLs.
+DIGEST_EEG_URL = "https://iroblesrazzaq.github.io/brain-fm-digest/eeg/"
+DIGEST_LINK_TEXT = "Brain FM digest (EEG view)"
+STALE_DIGEST_LINKS = (
+    ("[EEG FM digest](https://iroblesrazzaq.github.io/EEG-FM-Digest/)", f"[{DIGEST_LINK_TEXT}]({DIGEST_EEG_URL})"),
+    ("https://iroblesrazzaq.github.io/EEG-FM-Digest/", DIGEST_EEG_URL),
+)
 YEAR_SPLIT_RE = re.compile(r"(?=^### )", re.MULTILINE)
 MONTH_RE = re.compile(r"^\d{4}-\d{2}$")
 PUSH_MAX_ATTEMPTS = 3
+# Papers the digest accepts as EEG new_model but that don't belong in an EEG-FM
+# list (generic time-series or omni-modal models).  The README is only ever
+# appended to, so a hand-deleted entry would be re-added without this list.
+DEFAULT_EXCLUDE_FILE = Path(__file__).resolve().parents[1] / "configs" / "awesome_eeg_fm_exclude.json"
 
 
 class SyncError(RuntimeError):
@@ -45,6 +60,11 @@ class PaperEntry:
     year: str
     authors: tuple[str, ...]
     code_url: str | None
+    modalities: tuple[str, ...] = (REQUIRED_MODALITY,)
+
+    @property
+    def is_multimodal(self) -> bool:
+        return any(code != REQUIRED_MODALITY for code in self.modalities)
 
     @property
     def arxiv_url(self) -> str:
@@ -65,6 +85,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--all-months",
         action="store_true",
         help="Sync every month under docs/digest that has papers.json.",
+    )
+    parser.add_argument(
+        "--exclude-file",
+        default=str(DEFAULT_EXCLUDE_FILE),
+        help="JSON {\"exclude\": {arxiv_id: reason}} of papers never to add.",
     )
     parser.add_argument(
         "--docs-dir",
@@ -185,6 +210,17 @@ def load_digest_papers(month: str, *, docs_dir: Path) -> list[PaperEntry]:
     return accepted
 
 
+def load_excluded_ids(path: Path) -> set[str]:
+    if not path.exists():
+        return set()
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SyncError(f"Unreadable exclude file {path}: {exc}") from exc
+    exclude = raw.get("exclude", {}) if isinstance(raw, dict) else {}
+    return {str(key).strip() for key in exclude}
+
+
 def collect_new_model_papers(
     months: list[str],
     *,
@@ -263,6 +299,7 @@ def build_entry(row: dict, *, source: str) -> PaperEntry | None:
         year=year,
         authors=authors,
         code_url=code_url,
+        modalities=tuple(dict.fromkeys(_row_modalities(row))),
     )
 
 
@@ -311,12 +348,22 @@ def extract_arxiv_ids(readme_text: str) -> set[str]:
 
 
 def insert_fm_entries(readme: str, entries: list[PaperEntry]) -> str:
+    """EEG-only papers go under the EEG section; EEG + another brain modality
+    under the multimodal section (falling back to EEG if the README lacks it)."""
+    if MULTIMODAL_SECTION_HEADER in readme:
+        multimodal = [entry for entry in entries if entry.is_multimodal]
+        entries = [entry for entry in entries if not entry.is_multimodal]
+        readme = _insert_into_section(readme, MULTIMODAL_SECTION_HEADER, multimodal)
+    return _insert_into_section(readme, FM_SECTION_HEADER, entries)
+
+
+def _insert_into_section(readme: str, header: str, entries: list[PaperEntry]) -> str:
     if not entries:
         return readme
-    start = readme.find(FM_SECTION_HEADER)
+    start = readme.find(header)
     if start < 0:
-        raise SyncError(f"README.md is missing {FM_SECTION_HEADER!r}")
-    after_header = start + len(FM_SECTION_HEADER)
+        raise SyncError(f"README.md is missing {header!r}")
+    after_header = start + len(header)
     next_h2 = re.search(r"\n## ", readme[after_header:])
     end = after_header + next_h2.start() if next_h2 else len(readme)
     section = readme[start:end]
@@ -362,6 +409,24 @@ def insert_into_fm_section(section: str, entries: list[PaperEntry]) -> str:
         year_blocks[existing_idx] = (year_int, heading + "\n" + block + body.lstrip("\n"))
 
     return preamble + "".join(chunk for _, chunk in year_blocks)
+
+
+def refresh_digest_links(readme: str) -> str:
+    for old, new in STALE_DIGEST_LINKS:
+        readme = readme.replace(old, new)
+    return readme
+
+
+def updated_readme(readme_text: str, papers: list[PaperEntry]) -> tuple[str, list[PaperEntry]]:
+    """README with any not-yet-listed papers inserted and stale digest links fixed."""
+    new_papers = _new_papers_against_readme(papers, readme_text)
+    return refresh_digest_links(insert_fm_entries(readme_text, new_papers)), new_papers
+
+
+def commit_message_for(new_papers: list[PaperEntry], label: str) -> str:
+    if new_papers:
+        return f"Add EEG foundation models from digest ({label})"
+    return "Point the digest link at the Brain FM digest's EEG view"
 
 
 def fetch_remote_readme() -> str:
@@ -490,14 +555,14 @@ def prepare_month_branch(repo_dir: Path, *, default_branch: str, branch_name: st
     )
 
 
-def commit_and_push(repo_dir: Path, *, label: str, branch_name: str) -> str:
+def commit_and_push(repo_dir: Path, *, label: str, branch_name: str, message: str | None = None) -> str:
     """Commit README changes and push them to ``branch_name`` (usually main).
 
     Raises :class:`PushRejectedError` when the push is rejected as
     non-fast-forward so callers can refresh and retry.
     """
     configure_git_identity(repo_dir)
-    commit_message = f"Add EEG foundation models from digest ({label})"
+    commit_message = message or f"Add EEG foundation models from digest ({label})"
     run_command(["git", "add", "README.md"], cwd=repo_dir)
     run_command(["git", "commit", "-m", commit_message], cwd=repo_dir)
     try:
@@ -528,9 +593,11 @@ def main(argv: list[str] | None = None) -> int:
         docs_dir = Path(args.docs_dir)
         months, missing_ok = resolve_months(args, docs_dir)
         papers = collect_new_model_papers(months, docs_dir=docs_dir, missing_ok=missing_ok)
+        excluded = load_excluded_ids(Path(args.exclude_file))
+        papers = [paper for paper in papers if paper.arxiv_id not in excluded]
         if not papers:
+            # Still run: the README may carry a stale digest link to repair.
             print("No new EEG foundation models found in the selected digest months.")
-            return 0
 
         if args.all_months:
             label = "all months"
@@ -541,13 +608,15 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.dry_run:
             readme_text = fetch_remote_readme()
-            new_papers = _new_papers_against_readme(papers, readme_text)
-            if not new_papers:
+            new_readme, new_papers = updated_readme(readme_text, papers)
+            if new_readme == readme_text:
                 print(
                     f"No new papers to add for {label}; "
                     "all new_model arXiv IDs already appear in README.md."
                 )
                 return 0
+            if refresh_digest_links(readme_text) != readme_text:
+                print(f"Would repoint the digest link to {DIGEST_EEG_URL}")
             print(f"Would add {len(new_papers)} new_model entries to {AWESOME_REPO}/README.md:")
             for paper in new_papers:
                 print(format_markdown_entry(paper).rstrip())
@@ -565,20 +634,21 @@ def main(argv: list[str] | None = None) -> int:
         for attempt in range(1, PUSH_MAX_ATTEMPTS + 1):
             readme_path = repo_dir / "README.md"
             readme_text = readme_path.read_text(encoding="utf-8")
-            new_papers = _new_papers_against_readme(papers, readme_text)
-            if not new_papers:
+            new_readme, new_papers = updated_readme(readme_text, papers)
+            if new_readme == readme_text:
                 print(
                     f"No new papers to add for {label}; "
                     "all new_model arXiv IDs already appear in README.md."
                 )
                 return 0
 
-            readme_path.write_text(insert_fm_entries(readme_text, new_papers), encoding="utf-8")
+            readme_path.write_text(new_readme, encoding="utf-8")
             try:
                 commit_url = commit_and_push(
                     repo_dir,
                     label=label,
                     branch_name=base_branch,
+                    message=commit_message_for(new_papers, label),
                 )
             except PushRejectedError:
                 if attempt == PUSH_MAX_ATTEMPTS:
