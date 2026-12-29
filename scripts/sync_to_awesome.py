@@ -217,8 +217,11 @@ def load_excluded_ids(path: Path) -> set[str]:
         raw = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise SyncError(f"Unreadable exclude file {path}: {exc}") from exc
-    exclude = raw.get("exclude", {}) if isinstance(raw, dict) else {}
-    return {str(key).strip() for key in exclude}
+    # A misspelled key or null would silently drop every exclusion and let the
+    # sync re-add hand-deleted papers, so a malformed file is an error.
+    if not isinstance(raw, dict) or not isinstance(raw.get("exclude"), dict):
+        raise SyncError(f"Invalid exclude file {path}: expected an object with an 'exclude' object")
+    return {str(key).strip() for key in raw["exclude"]}
 
 
 def collect_new_model_papers(
