@@ -1194,8 +1194,73 @@
         "eeg"
       ],
       "published_date": "2025-05-31",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2506.00730",
+        "categories": [
+          "q-bio.QM",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 2.0,
+          "datasets": [
+            "National Sleep Research Resource",
+            "MESA"
+          ],
+          "eeg_hours": null,
+          "subjects": 10572.0
+        },
+        "detailed_summary": "The paper proposes a transfer learning framework where a transformer-based neural network is pretrained on a large-scale EEG dataset to learn general representations of sleep architecture. This pretrained model is then fine-tuned on noisier peripheral signals, specifically PPG and respiration, to decode sleep stages. Using data from the National Sleep Research Resource and the MESA study, the authors demonstrate an increase in overall classification accuracy from 67.6% to 76.6%, with notable improvements in REM and N1 stages.",
+        "evaluation": {
+          "benchmarks": [
+            "MESA dataset"
+          ],
+          "headline_results": [
+            "Overall accuracy increased from 67.6% (baseline) to 76.6% (transfer learning)."
+          ],
+          "tasks": [
+            "Sleep stage classification (Wake, N1, N2, N3, REM)"
+          ]
+        },
+        "key_points": [
+          "New EEG-based transfer learning method: leverages a transformer pretrained on large-scale EEG data to enhance sleep stage decoding from peripheral wearable signals (PPG and respiration).",
+          "Improved classification accuracy from 67.6% to 76.6% compared to a baseline model trained only on peripheral data, particularly for REM and N1 stages."
+        ],
+        "limitations": [
+          "Reliance on supervised learning requires large amounts of manually labeled data.",
+          "Performance on N3 sleep stage remained relatively low (36.6%).",
+          "The study uses a specific set of peripheral signals (PPG and respiration) which may vary across different wearable devices."
+        ],
+        "method": {
+          "architecture": "Transformer-based architecture consisting of 7 1D-CNN layers for feature extraction, followed by 4 transformer encoder layers.",
+          "finetuning": "Fine-tuning on peripheral signals (PPG and respiration) from the MESA dataset (1,559 subjects).",
+          "objective": "Supervised categorical cross-entropy for sleep stage classification.",
+          "pretraining": "Supervised pretraining on a large-scale EEG/EOG dataset (9,013 individuals)."
+        },
+        "notes": "{\"chars\": 22702, \"error\": null, \"pages\": 5, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7263",
+        "one_liner": "Transfer learning from a pretrained EEG transformer model significantly improves sleep stage classification accuracy when using peripheral wearable signals.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2025-05-31",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Getting More from Less: Transfer Learning Improves Sleep Stage Decoding Accuracy in Peripheral Wearable Devices",
+        "unique_contribution": "Demonstrates that pretraining on high-fidelity EEG signals can improve the accuracy of sleep stage decoding from low-fidelity peripheral wearable sensors via transfer learning.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Getting More from Less: Transfer Learning Improves Sleep Stage Decoding Accuracy in Peripheral Wearable Devices",
       "triage": {
         "confidence": 0.9,
@@ -1214,7 +1279,7 @@
   "stats": {
     "accepted": 11,
     "candidates": 89,
-    "summarized": 10
+    "summarized": 11
   },
   "top_picks": [
     "2506.02044",

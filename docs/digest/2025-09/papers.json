@@ -788,8 +788,77 @@
         "ieeg"
       ],
       "published_date": "2025-09-25",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2509.21671",
+        "categories": [
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 120.0,
+          "datasets": [
+            "BrainTreebank"
+          ],
+          "eeg_hours": 43.0,
+          "subjects": 10.0
+        },
+        "detailed_summary": "The paper introduces Neuroprobe, a suite of 15 decoding tasks across audio, vision, and language domains derived from the BrainTreebank iEEG dataset. It establishes standardized evaluation splits—within-session, cross-session, and cross-subject—and metrics to rigorously compare iEEG foundation models. The authors demonstrate the benchmark's utility by visualizing the spatial and temporal flow of information in the brain, showing that audio-linguistic features are processed in the superior temporal gyrus before moving to the prefrontal cortex.",
+        "evaluation": {
+          "benchmarks": [
+            "Neuroprobe"
+          ],
+          "headline_results": [
+            "Laplacian+spectrogram linear decoders perform strongly",
+            "Cross-session splits provide a more rigorous evaluation than within-session"
+          ],
+          "tasks": [
+            "Audio decoding",
+            "Visual decoding",
+            "Language decoding"
+          ]
+        },
+        "key_points": [
+          "Benchmark for iEEG foundation models: Introduces Neuroprobe, a suite of 15 standardized decoding tasks for audio, vision, and language processing.",
+          "Rigorous evaluation framework: Implements standardized data splits (within-session, cross-session, and cross-subject) and a public leaderboard to compare neural decoding architectures.",
+          "Neuroscience utility: Demonstrates the ability to map the spatial distribution and temporal evolution of multimodal processing in the human brain."
+        ],
+        "limitations": [
+          "Small subject count (10 subjects)",
+          "Electrode placements are determined by clinical needs rather than experimental design",
+          "Temporal localization is coarse due to the window size used",
+          "Benchmark version caps electrodes at 120 per subject"
+        ],
+        "method": {
+          "architecture": "Linear decoders and foundation models",
+          "finetuning": "Linear probing",
+          "objective": "Multitask binary and multiclass decoding",
+          "pretraining": "N/A"
+        },
+        "notes": "{\"chars\": 104809, \"error\": null, \"pages\": 38, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8231;max_tokens=8000",
+        "one_liner": "A standardized multitask decoding benchmark for human intracranial EEG (iEEG) designed to evaluate foundation models and probe multimodal language processing.",
+        "open_source": {
+          "code_url": "https://github.com/neuroprobe",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2025-09-25",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Neuroprobe: Evaluating Intracranial Brain Responses to Naturalistic Stimuli",
+        "unique_contribution": "Provides the first standardized evaluation framework and multitask decoding benchmark specifically for intracranial EEG (iEEG) foundation models.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Neuroprobe: Evaluating Intracranial Brain Responses to Naturalistic Stimuli",
       "triage": {
         "confidence": 1.0,
@@ -1688,7 +1757,7 @@
   "stats": {
     "accepted": 15,
     "candidates": 98,
-    "summarized": 14
+    "summarized": 15
   },
   "top_picks": [
     "2510.00032",
