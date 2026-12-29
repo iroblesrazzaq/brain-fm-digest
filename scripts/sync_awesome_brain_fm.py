@@ -5,7 +5,8 @@ Unlike awesome-eeg-fm (hand-curated, append-only), this list is fully
 generated: every accepted ``new_model`` paper in docs/digest, one section per
 recording modality, papers spanning 2+ modalities under "Multimodal". The
 README is rendered deterministically (no timestamps), so a sync commits only
-when the list actually changes. Curate with configs/awesome_brain_fm_exclude.json.
+when the list actually changes. Curate with configs/awesome_brain_fm.json
+(``exclude`` and ``modality_overrides``).
 """
 from __future__ import annotations
 
@@ -39,7 +40,7 @@ AWESOME_REPO = "iroblesrazzaq/awesome-brain-fm"
 AWESOME_EEG_REPO_URL = "https://github.com/iroblesrazzaq/awesome-eeg-fm"
 CLONE_DIR = Path("/tmp/awesome-brain-fm")
 DIGEST_URL = "https://iroblesrazzaq.github.io/brain-fm-digest/"
-DEFAULT_EXCLUDE_FILE = Path(__file__).resolve().parents[1] / "configs" / "awesome_brain_fm_exclude.json"
+DEFAULT_CONFIG_FILE = Path(__file__).resolve().parents[1] / "configs" / "awesome_brain_fm.json"
 PUSH_MAX_ATTEMPTS = 3
 MULTIMODAL = "multimodal"
 
@@ -79,6 +80,25 @@ class BrainEntry:
         return MULTIMODAL if len(self.modalities) > 1 else self.modalities[0]
 
 
+def load_modality_overrides(path: Path) -> dict[str, tuple[str, ...]]:
+    """Optional ``modality_overrides`` {arxiv_id: [codes]} from the brain config."""
+    if not path.exists():
+        return {}
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SyncError(f"Unreadable config {path}: {exc}") from exc
+    overrides = raw.get("modality_overrides", {}) if isinstance(raw, dict) else None
+    if not isinstance(overrides, dict):
+        raise SyncError(f"Invalid config {path}: 'modality_overrides' must be an object")
+    out: dict[str, tuple[str, ...]] = {}
+    for arxiv_id, codes in overrides.items():
+        if not isinstance(codes, list) or not codes or any(code not in MODALITY_TAGS for code in codes):
+            raise SyncError(f"Invalid modality override for {arxiv_id} in {path}: {codes!r}")
+        out[str(arxiv_id).strip()] = tuple(dict.fromkeys(codes))
+    return out
+
+
 def _row_modalities(row: dict) -> tuple[str, ...]:
     raw = row.get("modalities")
     if raw is None and isinstance(row.get("triage"), dict):
@@ -91,7 +111,12 @@ def _row_modalities(row: dict) -> tuple[str, ...]:
     return tuple(dict.fromkeys(code for code in codes if code in MODALITY_TAGS))
 
 
-def entry_from_row(row: dict) -> BrainEntry | None:
+def entry_from_row(row: dict, overrides: dict[str, tuple[str, ...]] | None = None) -> BrainEntry | None:
+    """Entry for an accepted new_model row; None if it isn't one.
+
+    An accepted model whose modalities are empty gets ``modalities=()``; the
+    caller reports it instead of silently dropping it.
+    """
     triage = row.get("triage")
     if isinstance(triage, dict) and str(triage.get("decision", "accept")).strip() not in {"", "accept"}:
         return None
@@ -104,8 +129,8 @@ def entry_from_row(row: dict) -> BrainEntry | None:
     arxiv_id = str(row.get("arxiv_id_base") or "").strip()
     title = normalize_whitespace(str(row.get("title") or ""))
     published = str(summary.get("published_date") or row.get("published_date") or "").strip()[:10]
-    modalities = _row_modalities(row)
-    if not (one_liner and arxiv_id and title and len(published) >= 4 and published[:4].isdigit() and modalities):
+    modalities = (overrides or {}).get(arxiv_id) or _row_modalities(row)
+    if not (one_liner and arxiv_id and title and len(published) >= 4 and published[:4].isdigit()):
         return None
     if one_liner.startswith("Summary unavailable"):
         return None
@@ -117,22 +142,41 @@ def entry_from_row(row: dict) -> BrainEntry | None:
     return BrainEntry(arxiv_id, title, one_liner, published, authors, code_url, modalities)
 
 
-def collect_entries(docs_dir: Path, excluded: set[str]) -> list[BrainEntry]:
+def collect_entries(
+    docs_dir: Path,
+    excluded: set[str],
+    overrides: dict[str, tuple[str, ...]] | None = None,
+) -> tuple[list[BrainEntry], list[BrainEntry]]:
+    """(publishable entries, accepted models with no modality to section them by).
+
+    A missing or empty digest folder, or a malformed payload, is an error: it
+    must never render as an empty list and overwrite the published README.
+    """
+    months = list_digest_months(docs_dir)
+    if not months:
+        raise SyncError(f"No digest months under {docs_dir / 'digest'}; refusing to generate an empty list")
     entries: dict[str, BrainEntry] = {}
-    for month in list_digest_months(docs_dir):
+    unclassified: dict[str, BrainEntry] = {}
+    for month in months:
         path = docs_dir / "digest" / month / "papers.json"
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError as exc:
             raise SyncError(f"Invalid JSON in {path}: {exc}") from exc
-        rows = payload.get("papers", []) if isinstance(payload, dict) else payload
-        for row in rows if isinstance(rows, list) else []:
+        rows = payload.get("papers") if isinstance(payload, dict) else payload
+        if not isinstance(rows, list):
+            raise SyncError(f"Unexpected papers payload in {path}")
+        for row in rows:
             if not isinstance(row, dict):
                 continue
-            entry = entry_from_row(row)
-            if entry and entry.arxiv_id not in excluded and entry.arxiv_id not in entries:
+            entry = entry_from_row(row, overrides)
+            if entry is None or entry.arxiv_id in excluded or entry.arxiv_id in entries:
+                continue
+            if entry.modalities:
                 entries[entry.arxiv_id] = entry
-    return list(entries.values())
+            else:
+                unclassified[entry.arxiv_id] = entry
+    return list(entries.values()), list(unclassified.values())
 
 
 def _anchor(heading: str) -> str:
@@ -238,12 +282,23 @@ def push_readme(readme: str, count: int) -> str | None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--docs-dir", default="docs")
-    parser.add_argument("--exclude-file", default=str(DEFAULT_EXCLUDE_FILE))
+    parser.add_argument("--config", default=str(DEFAULT_CONFIG_FILE), help="exclude + modality_overrides JSON")
     parser.add_argument("--output", help="Write the README here instead of pushing.")
     parser.add_argument("--dry-run", action="store_true", help="Print section counts; push nothing.")
     args = parser.parse_args(argv)
     try:
-        entries = collect_entries(Path(args.docs_dir), load_excluded_ids(Path(args.exclude_file)))
+        config = Path(args.config)
+        entries, unclassified = collect_entries(
+            Path(args.docs_dir), load_excluded_ids(config), load_modality_overrides(config)
+        )
+        for entry in unclassified:
+            # GitHub annotation: shows on the run summary so it gets fixed.
+            print(
+                f"::warning title=awesome-brain-fm::{entry.arxiv_id} ({entry.title}) is an accepted model with no "
+                f"modalities; add it to modality_overrides in {config.name} to list it."
+            )
+        if not entries:
+            raise SyncError("No models to publish; refusing to overwrite the list with an empty one")
         readme = render_readme(entries)
         counts = defaultdict(int)
         for entry in entries:

@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
 import yaml
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
@@ -61,7 +62,8 @@ def test_collect_keeps_new_models_of_any_modality_and_applies_excludes(tmp_path)
             "2026-07": [_row("2607.00001", "EEG+MEG FM", ["meg", "eeg"])],
         },
     )
-    entries = module.collect_entries(docs, excluded={"2606.00005"})
+    entries, unclassified = module.collect_entries(docs, excluded={"2606.00005"})
+    assert unclassified == []
     by_id = {e.arxiv_id: e for e in entries}
     assert set(by_id) == {"2606.00001", "2606.00002", "2607.00001"}
     assert by_id["2606.00001"].section == "eeg"  # no modalities key -> EEG
@@ -83,7 +85,7 @@ def test_render_readme_sections_toc_order_and_tags(tmp_path):
             ]
         },
     )
-    readme = module.render_readme(module.collect_entries(docs, excluded=set()))
+    readme = module.render_readme(module.collect_entries(docs, excluded=set())[0])
     assert "**5 models.**" in readme
     assert "- [EEG](#eeg) (3)" in readme
     assert "- [Spiking & Calcium Imaging](#spiking--calcium-imaging) (1)" in readme
@@ -97,13 +99,14 @@ def test_render_readme_sections_toc_order_and_tags(tmp_path):
     assert "https://iroblesrazzaq.github.io/brain-fm-digest/spikes/" in readme
     assert not readme.rstrip().endswith("---")
     # Deterministic: same input renders byte-identical output (no timestamps).
-    assert readme == module.render_readme(module.collect_entries(docs, excluded=set()))
+    assert readme == module.render_readme(module.collect_entries(docs, excluded=set())[0])
 
 
-def test_repo_exclude_file_is_valid():
+def test_repo_config_is_valid():
     module = _load()
-    ids = module.load_excluded_ids(module.DEFAULT_EXCLUDE_FILE)
+    ids = module.load_excluded_ids(module.DEFAULT_CONFIG_FILE)
     assert {"2206.08496", "2311.16081", "2602.17868", "2505.01571"} <= ids
+    assert module.load_modality_overrides(module.DEFAULT_CONFIG_FILE)["2611.09082"] == ("eeg", "ieeg")
 
 
 def test_brain_sync_runs_as_its_own_job_with_its_own_token():
@@ -120,3 +123,60 @@ def test_brain_sync_runs_as_its_own_job_with_its_own_token():
     ]
     assert brain_repos and all(r == "awesome-brain-fm" for r in brain_repos)
     assert any("sync_awesome_brain_fm.py" in str(s.get("run", "")) for s in brain["steps"])
+
+
+def test_empty_modalities_are_reported_and_overrides_assign_a_section(tmp_path):
+    module = _load()
+    docs = _docs(tmp_path, {"2026-11": [_row("2611.09082", "BrainCoT", []), _row("2611.00002", "fMRI FM", ["fmri"])]})
+    entries, unclassified = module.collect_entries(docs, excluded=set())
+    assert [e.arxiv_id for e in entries] == ["2611.00002"]
+    assert [e.arxiv_id for e in unclassified] == ["2611.09082"]
+    entries, unclassified = module.collect_entries(docs, excluded=set(), overrides={"2611.09082": ("eeg", "ieeg")})
+    assert unclassified == []
+    assert {e.arxiv_id: e.section for e in entries} == {"2611.09082": "multimodal", "2611.00002": "fmri"}
+
+
+def test_main_warns_about_unclassified_models(tmp_path, capsys):
+    module = _load()
+    docs = _docs(tmp_path / "docs", {"2026-11": [_row("2611.09082", "BrainCoT", []), _row("2611.00002", "fMRI FM", ["fmri"])]})
+    config = tmp_path / "config.json"
+    config.write_text(json.dumps({"exclude": {}}), encoding="utf-8")
+    out_path = tmp_path / "README.md"
+    assert module.main(["--docs-dir", str(docs), "--config", str(config), "--output", str(out_path)]) == 0
+    assert "::warning title=awesome-brain-fm::2611.09082" in capsys.readouterr().out
+    assert "BrainCoT" not in out_path.read_text()
+
+
+@pytest.mark.parametrize("payload", [None, {"papers": {"not": "a list"}}, "missing-dir", {"papers": []}])
+def test_bad_or_empty_inputs_never_reach_push(tmp_path, monkeypatch, payload):
+    module = _load()
+    docs = tmp_path / "docs"
+    if payload == "missing-dir":
+        docs = tmp_path / "typo"
+    elif payload is None:
+        (docs / "digest").mkdir(parents=True)  # no months at all
+    else:
+        path = docs / "digest" / "2026-11" / "papers.json"
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps(payload), encoding="utf-8")
+    config = tmp_path / "config.json"
+    config.write_text(json.dumps({"exclude": {}}), encoding="utf-8")
+    pushed = []
+    monkeypatch.setattr(module, "push_readme", lambda readme, count: pushed.append(count))
+    monkeypatch.setattr(module, "require_gh_auth", lambda: None)
+    assert module.main(["--docs-dir", str(docs), "--config", str(config)]) == 1
+    assert pushed == []
+
+
+@pytest.mark.parametrize("overrides", [{"x": "eeg"}, {"x": []}, {"x": ["ecg"]}, ["x"]])
+def test_malformed_modality_overrides_are_errors(tmp_path, overrides):
+    module = _load()
+    config = tmp_path / "config.json"
+    config.write_text(json.dumps({"exclude": {}, "modality_overrides": overrides}), encoding="utf-8")
+    with pytest.raises(module.SyncError):
+        module.load_modality_overrides(config)
+
+
+def test_awesome_sync_runs_are_serialized():
+    workflow = yaml.safe_load(Path(".github/workflows/awesome-sync.yml").read_text(encoding="utf-8"))
+    assert workflow["concurrency"] == {"group": "awesome-sync", "cancel-in-progress": False}

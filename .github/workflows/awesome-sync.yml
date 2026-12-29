@@ -30,6 +30,12 @@ on:
         required: false
         default: 'false'
 
+# Serialize syncs: overlapping runs (daily + manual) could otherwise push an
+# older docs/ snapshot over a newer list. Queued runs wait; none are cancelled.
+concurrency:
+  group: awesome-sync
+  cancel-in-progress: false
+
 jobs:
   sync:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
