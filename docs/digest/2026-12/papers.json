@@ -1041,7 +1041,7 @@
       ],
       "published_date": "2026-12-10",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "How much EEG is in an EEG foundation model? A first-principles measure of what pretraining learns",
       "triage": {
         "confidence": 1.0,
@@ -1166,7 +1166,7 @@
       }
     },
     {
-      "arxiv_id": "2612.20103v4",
+      "arxiv_id": "2612.20103v5",
       "arxiv_id_base": "2612.20103",
       "authors": [
         "Dingkun Liu",
@@ -1183,8 +1183,8 @@
         "cs.HC"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2612.20103v4",
-        "pdf": "https://arxiv.org/pdf/2612.20103v4"
+        "abs": "http://arxiv.org/abs/2612.20103v5",
+        "pdf": "https://arxiv.org/pdf/2612.20103v5"
       },
       "modalities": [
         "eeg"
@@ -1259,7 +1259,7 @@
         "used_fulltext": true
       },
       "summary_failed_reason": null,
-      "title": "Evaluating Large-Scale EEG Foundation Models: UBM, MIND-EEG, and OmniEEG on the EEG-FM-Compass Benchmark",
+      "title": "Evaluating Large-Scale EEG Foundation Models: UBM, MIND-EEG, OmniEEG, and DenoLEM on the EEG-FM-Compass Benchmark",
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
@@ -1643,7 +1643,7 @@
       }
     },
     {
-      "arxiv_id": "2612.24909v1",
+      "arxiv_id": "2612.24909v2",
       "arxiv_id_base": "2612.24909",
       "authors": [
         "Dongyang Li",
@@ -1656,8 +1656,8 @@
         "q-bio.NC"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2612.24909v1",
-        "pdf": "https://arxiv.org/pdf/2612.24909v1"
+        "abs": "http://arxiv.org/abs/2612.24909v2",
+        "pdf": "https://arxiv.org/pdf/2612.24909v2"
       },
       "modalities": [
         "eeg",
@@ -1796,7 +1796,7 @@
       }
     },
     {
-      "arxiv_id": "2612.29697v1",
+      "arxiv_id": "2612.29697v2",
       "arxiv_id_base": "2612.29697",
       "authors": [
         "Ricardo Santana",
@@ -1808,8 +1808,8 @@
         "cs.AI"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2612.29697v1",
-        "pdf": "https://arxiv.org/pdf/2612.29697v1"
+        "abs": "http://arxiv.org/abs/2612.29697v2",
+        "pdf": "https://arxiv.org/pdf/2612.29697v2"
       },
       "modalities": [
         "fmri"
@@ -2143,6 +2143,45 @@
           "Explicitly proposes OpView, a modular multi-view EEG foundation model",
           "Uses self-supervised pretraining to learn general-purpose latent representations from raw EEG",
           "Evaluates the model across multiple EEG paradigms to demonstrate generalizability"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.43585v1",
+      "arxiv_id_base": "2612.43585",
+      "authors": [
+        "Yingfan Wu",
+        "Zijie Yuan",
+        "Zhihong Jiang",
+        "Jiaxin Qi",
+        "Fuli Feng",
+        "Xinting Hu"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CV"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.43585v1",
+        "pdf": "https://arxiv.org/pdf/2612.43585v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-12-18",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "EMBER: Benchmarking EEG-to-Multimodal Retrieval and Reconstruction",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Introduces EMBER, a unified benchmark specifically designed to evaluate EEG representations.",
+          "Explicitly evaluates and compares three EEG foundation models against task-specific architectures.",
+          "Focuses on the transferability of pretrained EEG representations across multiple multimodal retrieval and reconstruction tasks."
         ]
       }
     },
@@ -2848,7 +2887,7 @@
       ],
       "published_date": "2026-12-22",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "BioSerenity-H1: Pretraining EEG Foundation Models with Entropy-Based Deep Clustering",
       "triage": {
         "confidence": 1.0,
@@ -2986,8 +3025,8 @@
     }
   ],
   "stats": {
-    "accepted": 32,
-    "candidates": 153,
+    "accepted": 33,
+    "candidates": 170,
     "summarized": 23
   },
   "top_picks": [
