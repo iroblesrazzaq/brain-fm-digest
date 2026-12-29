@@ -640,3 +640,15 @@ def test_exclude_file_ids_are_never_added(tmp_path):
     assert module.load_excluded_ids(tmp_path / "missing.json") == set()
     repo_ids = module.load_excluded_ids(module.DEFAULT_EXCLUDE_FILE)
     assert {"2206.08496", "2311.16081", "2602.17868"} <= repo_ids
+
+
+@pytest.mark.parametrize(
+    "content",
+    ['{"exclud": {"2206.08496": "typo"}}', '{"exclude": null}', '["2206.08496"]', '{"exclude": ["2206.08496"]}'],
+)
+def test_malformed_exclude_file_is_an_error(tmp_path, content):
+    module = _load_sync_module()
+    path = tmp_path / "exclude.json"
+    path.write_text(content, encoding="utf-8")
+    with pytest.raises(module.SyncError):
+        module.load_excluded_ids(path)
