@@ -1,0 +1,15 @@
+{
+  "_comment": "Curation for the generated awesome-brain-fm README (regenerated on every sync, so this file is the only way to change it). exclude: arXiv ids to leave out (accepted by the digest as new_model, but not brain foundation models). modality_overrides: section assignment for accepted models whose triage modalities are empty or wrong; codes are eeg, meg, ieeg, spikes, fmri, fnirs.",
+  "exclude": {
+    "2206.08496": "TF-C: generic time-series pretraining; EEG is one of several evaluation domains",
+    "2311.16081": "ViT-Lens: omni-modal vision representation framework; EEG is one input among many",
+    "2602.17868": "MantisV2: general time-series classification model evaluated on EEG",
+    "2505.01571": "PainFormer: vision foundation model for pain assessment; fNIRS is one input among many"
+  },
+  "modality_overrides": {
+    "2611.09082": [
+      "eeg",
+      "ieeg"
+    ]
+  }
+}
