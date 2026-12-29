@@ -11,6 +11,12 @@
     },
     {
       "paper_ids": [
+        "2509.21671"
+      ],
+      "title": "benchmark"
+    },
+    {
+      "paper_ids": [
         "2509.02746",
         "2509.16735",
         "2509.17313",
@@ -35,7 +41,7 @@
   "stats": {
     "accepted": 15,
     "candidates": 98,
-    "summarized": 14
+    "summarized": 15
   },
   "top_picks": [
     "2510.00032",
