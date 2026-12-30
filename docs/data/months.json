@@ -7,20 +7,20 @@
       "href": "digest/2026-12/index.html",
       "json_path": "digest/2026-12/papers.json",
       "modality_counts": {
-        "eeg": 26,
-        "fmri": 7,
+        "eeg": 30,
+        "fmri": 8,
         "fnirs": 0,
-        "ieeg": 3,
-        "meg": 4,
+        "ieeg": 4,
+        "meg": 5,
         "spikes": 4
       },
       "month": "2026-12",
       "month_label": "December 2026",
-      "month_rev": "885ab043aaeb883f",
+      "month_rev": "2c0515286797e73f",
       "stats": {
-        "accepted": 33,
-        "candidates": 170,
-        "summarized": 23
+        "accepted": 37,
+        "candidates": 176,
+        "summarized": 25
       }
     },
     {
@@ -409,11 +409,11 @@
       },
       "month": "2025-11",
       "month_label": "November 2025",
-      "month_rev": "39fa880d2e6eec76",
+      "month_rev": "abcf76f7c7df3212",
       "stats": {
         "accepted": 17,
         "candidates": 111,
-        "summarized": 15
+        "summarized": 16
       }
     },
     {
@@ -439,7 +439,7 @@
       },
       "month": "2025-10",
       "month_label": "October 2025",
-      "month_rev": "2f0d4f86283729a4",
+      "month_rev": "43696497181c17cd",
       "stats": {
         "accepted": 22,
         "candidates": 132,
@@ -559,11 +559,11 @@
       },
       "month": "2025-06",
       "month_label": "June 2025",
-      "month_rev": "1bd5ed368bdb9d6e",
+      "month_rev": "3058ed7996eed8ce",
       "stats": {
         "accepted": 22,
         "candidates": 102,
-        "summarized": 19
+        "summarized": 21
       }
     },
     {
@@ -680,7 +680,7 @@
       },
       "month": "2025-02",
       "month_label": "February 2025",
-      "month_rev": "0744a211e6b0a20d",
+      "month_rev": "888002ee65107a3a",
       "stats": {
         "accepted": 11,
         "candidates": 86,
@@ -1481,7 +1481,7 @@
       },
       "month": "2022-06",
       "month_label": "June 2022",
-      "month_rev": "486ef831229b308d",
+      "month_rev": "d61238e3d9185b05",
       "stats": {
         "accepted": 5,
         "candidates": 43,

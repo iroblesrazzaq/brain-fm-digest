@@ -1041,7 +1041,7 @@
       ],
       "published_date": "2026-12-10",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "How much EEG is in an EEG foundation model? A first-principles measure of what pretraining learns",
       "triage": {
         "confidence": 1.0,
@@ -1294,7 +1294,7 @@
       ],
       "published_date": "2026-12-14",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "The power of simplicity: band power outperforms frozen EEG embeddings in a controlled temporal test",
       "triage": {
         "confidence": 1.0,
@@ -1667,7 +1667,7 @@
       ],
       "published_date": "2026-12-15",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "A foundation model of visual brain activity across modalities and species",
       "triage": {
         "confidence": 1.0,
@@ -2616,7 +2616,7 @@
       ],
       "published_date": "2026-12-21",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Universal Brain Model: scaling a single architecture across recording devices",
       "triage": {
         "confidence": 1.0,
@@ -2886,8 +2886,81 @@
         "eeg"
       ],
       "published_date": "2026-12-22",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2612.37439",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "clinical EEG",
+            "sleep EEG"
+          ],
+          "eeg_hours": 36000.0,
+          "subjects": null
+        },
+        "detailed_summary": "BioSerenity-H1 proposes a family of EEG foundation models that combine masked log-spectrum reconstruction with a novel entropy-based deep clustering loss to prevent dimensional collapse in the embedding space. This approach organizes embeddings into tight groups while maintaining high effective rank, which is shown to improve linear probing performance as model size increases. The models were pretrained on up to 36k hours of clinical and sleep EEG and evaluated across 13 downstream tasks and the NeuralBench benchmark, demonstrating superior performance in sleep staging and overall ranking.",
+        "evaluation": {
+          "benchmarks": [
+            "NeuralBench"
+          ],
+          "headline_results": [
+            "Average rank of 4.8 on NeuralBench for the largest model",
+            "Ranked 1st on sleep staging"
+          ],
+          "tasks": [
+            "sleep staging",
+            "clinical EEG tasks",
+            "NeuralBench tasks"
+          ]
+        },
+        "key_points": [
+          "Introduces BioSerenity-H1, which uses masked log-spectrum reconstruction and an entropy-based clustering loss to optimize latent embeddings.",
+          "The largest model (109.2M parameters) achieved the best average rank (4.8) among 19 models on the NeuralBench benchmark.",
+          "Pretrained on a large-scale corpus of 36k hours of clinical and sleep EEG, outperforming existing foundation models on sleep staging."
+        ],
+        "limitations": [
+          "The benefit of the clustering loss is more pronounced in larger models than in smaller ones.",
+          "Performance on some clinical tasks is second to the BioSerenity-E1 model.",
+          "The study primarily focuses on frozen probing and fine-tuning without exploring other adaptation strategies."
+        ],
+        "method": {
+          "architecture": "Transformer-based encoder-decoder",
+          "finetuning": "Evaluated using frozen linear probing and end-to-end fine-tuning on downstream tasks.",
+          "objective": "Masked reconstruction of log-spectrum combined with an entropy-based deep clustering loss (minimizing sample entropy and maximizing batch entropy).",
+          "pretraining": "Pretrained on 36k hours of EEG data using masked reconstruction and clustering regularization."
+        },
+        "notes": "{\"chars\": 122934, \"error\": null, \"pages\": 27, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8142;max_tokens=8000",
+        "one_liner": "A family of EEG foundation models that enhances masked log-spectrum reconstruction with an entropy-based deep clustering regularizer to optimize the embedding space structure.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-12-22",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": []
+        },
+        "title": "BioSerenity-H1: Pretraining EEG Foundation Models with Entropy-Based Deep Clustering",
+        "unique_contribution": "Introduces an entropy-based deep clustering regularizer for EEG foundation models to explicitly structure the embedding space during masked reconstruction pretraining.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "BioSerenity-H1: Pretraining EEG Foundation Models with Entropy-Based Deep Clustering",
       "triage": {
         "confidence": 1.0,
@@ -2964,7 +3037,7 @@
       ],
       "published_date": "2026-12-23",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "An EEG foundation model trained on 250,000 hours of clinical recordings from a single epilepsy center",
       "triage": {
         "confidence": 1.0,
@@ -3022,18 +3095,267 @@
           "Compares performance against prior iEEG foundation models"
         ]
       }
+    },
+    {
+      "arxiv_id": "2612.39959v1",
+      "arxiv_id_base": "2612.39959",
+      "authors": [
+        "Sabrina Henry",
+        "Matthew J. Brookes",
+        "Jonathan Leach"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.39959v1",
+        "pdf": "https://arxiv.org/pdf/2612.39959v1"
+      },
+      "modalities": [
+        "eeg",
+        "meg",
+        "ieeg",
+        "fmri"
+      ],
+      "published_date": "2026-12-23",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "Interpreting a multi-device brain foundation model with the Jacobian lens",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg",
+          "meg",
+          "ieeg",
+          "fmri"
+        ],
+        "reasons": [
+          "Focuses on interpreting the Universal Brain Model (UBM), which is explicitly described as a multi-device brain foundation model",
+          "Investigates the internal representations and shared structure learned by a pretrained brain FM across different modalities",
+          "Applies the Jacobian lens to probe what the foundation model learns from brain recordings"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.42653v1",
+      "arxiv_id_base": "2612.42653",
+      "authors": [
+        "Jeet Bandhu Lahiri",
+        "Durga Sankari S",
+        "Sandeep Singh",
+        "Siddharth Panwar"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.42653v1",
+        "pdf": "https://arxiv.org/pdf/2612.42653v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-12-26",
+      "summary": {
+        "arxiv_id_base": "2612.42653",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": 19.0,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes Chiku, a family of compact EEG encoders developed through a systematic investigation of how pretraining targets, budget, stopping points, and readouts interact to preserve brain state, event timing, and spatial location. The authors demonstrate that the choice of architecture is interdependent with the pretraining target, finding that factorized attention is particularly effective for dual spectral and waveform objectives. Evidence shows that Chiku, with significantly fewer parameters than frontier models, achieves superior performance on clinical abnormality, sleep staging, and seizure detection tasks.",
+        "evaluation": {
+          "benchmarks": [
+            "TUAB",
+            "TUSZ",
+            "Siena",
+            "TUSL",
+            "Sleep-EDF",
+            "BCI-IV-2a",
+            "PhysioMI",
+            "P300",
+            "LRP",
+            "N2pc"
+          ],
+          "headline_results": [
+            "Outperforms AXON, PRATIBHA-2, and Meta's UBM on 5 clinical/sleep tasks.",
+            "Compact model (23.7M params) achieves state-of-the-art performance on abnormality detection."
+          ],
+          "tasks": [
+            "Clinical abnormality detection",
+            "Seizure detection",
+            "Sleep staging",
+            "Evoked response classification"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: Chiku, a family of compact encoders (up to 23.7M parameters) that outperforms larger models on clinical and sleep tasks.",
+          "Methodological insight: Demonstrates that pretraining targets (band power vs. waveform) and architectures (e.g., factorized attention) are interdependent.",
+          "Performance: Achieves superior results on abnormality and seizure detection while maintaining high efficiency via a distilled version."
+        ],
+        "limitations": [
+          "Larger models still maintain an advantage for movement decoding and evoked responses.",
+          "The study's conclusions are based on a specific set of 10 tasks.",
+          "Performance gains on some tasks depend heavily on the specific readout method used.",
+          "The EEG-ness metric is a development tool and may not capture all nuances of clinical utility."
+        ],
+        "method": {
+          "architecture": "Factorized attention (temporal then spatial) with scalp field projection to 19 virtual sites.",
+          "finetuning": "Frozen encoder with a class-balanced linear classifier.",
+          "objective": "Dual Gaussian negative log-likelihood (NLL) for 1-s spectral band power and patch-level waveform reconstruction.",
+          "pretraining": "Self-supervised learning using masked blocks/patches."
+        },
+        "notes": "{\"chars\": 97102, \"error\": null, \"pages\": 25, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8207;max_tokens=8000",
+        "one_liner": "A systematic study of EEG foundation model design choices that results in Chiku, a family of compact encoders outperforming larger models on clinical tasks.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-12-26",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "Beyond Scaling: How Architecture, Training Dynamics, and Readout Shape EEG Foundation Models",
+        "unique_contribution": "Systematically identifies how pretraining targets, architecture, and readout interact to preserve brain state, event timing, and spatial location in EEG representations.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Beyond Scaling: How Architecture, Training Dynamics, and Readout Shape EEG Foundation Models",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Explicitly focuses on the design, scaling, and evaluation of EEG foundation models.",
+          "Compares a new family of encoders (Chiku) against existing frontier EEG FMs including AXON, PRATIBHA-2, and Meta's Universal Brain Model.",
+          "Evaluates the models across a broad range of diverse tasks including sleep staging, seizure detection, and movement decoding."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.46051v1",
+      "arxiv_id_base": "2612.46051",
+      "authors": [
+        "Zihang Wang",
+        "Kaixin Deng",
+        "Jathurshan Pradeepkumar",
+        "Haohui Jia",
+        "Youhua Shi",
+        "Peng Chen",
+        "Takashi Matsubara",
+        "Mohamed Wahib",
+        "Yasuko Matsubara",
+        "Yasushi Sakurai",
+        "Xu Cao",
+        "Zheng Chen"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.46051v1",
+        "pdf": "https://arxiv.org/pdf/2612.46051v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-12-29",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "vNeuro: Foundation for EEG Vision Models",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Adapts a frozen, video-pretrained foundation model (V-JEPA 2.1) to EEG data via a trainable interface",
+          "Uses self-supervised learning (latent forecasting) on unlabeled EEG to learn representations",
+          "Evaluates the resulting model on multiple downstream EEG tasks, framing it as an alternative to EEG-specific foundation models"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.46309v1",
+      "arxiv_id_base": "2612.46309",
+      "authors": [
+        "Chenchao Yu",
+        "Yanbo Meng",
+        "Zhouyang Xu",
+        "Yulong Liu",
+        "Yonghao Song",
+        "Ge Rong",
+        "Xuan Wen",
+        "Haojie Xiao",
+        "Sirui Han",
+        "Yike Guo",
+        "Xiaorong Gao"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.HC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.46309v1",
+        "pdf": "https://arxiv.org/pdf/2612.46309v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-12-29",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "Task-Oriented Cross-Layer Adaptive Residual Enhancement for EEG Foundation Models",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Focuses on downstream adaptation of EEG foundation models",
+          "Evaluates on multiple existing EEG FMs including EEG-JEPA, CBraMod, LaBraM-Base, and REVE-Base",
+          "Proposes a method to improve the use of hierarchical representations from pretrained brain models"
+        ]
+      }
     }
   ],
   "stats": {
-    "accepted": 33,
-    "candidates": 170,
-    "summarized": 23
+    "accepted": 37,
+    "candidates": 176,
+    "summarized": 25
   },
   "top_picks": [
+    "2612.42653",
+    "2612.37439",
     "2612.37154",
     "2612.34320",
-    "2612.31108",
-    "2612.29697",
-    "2612.26484"
+    "2612.31108"
   ]
 }

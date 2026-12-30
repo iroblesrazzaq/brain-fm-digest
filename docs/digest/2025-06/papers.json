@@ -737,8 +737,88 @@
         "eeg"
       ],
       "published_date": "2025-06-12",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2506.10351",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "PTB-XL",
+            "EPN-612",
+            "DEAP"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "PhysioWave proposes a learnable wavelet decomposition pipeline and a Frequency-guided Masking (FgM) strategy to capture multi-scale time-frequency features in non-stationary physiological signals. The authors introduce the first large-scale pretrained models for EMG and ECG, which are then integrated with a pretrained EEG model into a unified multi-modal framework using learnable weighted fusion. The approach demonstrates state-of-the-art performance on arrhythmia detection (PTB-XL) and muscle activity classification (EPN-612), and improves multi-modal classification on the DEAP dataset by effectively handling the non-stationarity of physiological data.",
+        "evaluation": {
+          "benchmarks": [
+            "PTB-XL",
+            "EPN-612",
+            "DEAP"
+          ],
+          "headline_results": [
+            "66.7% F1 score on PTB-XL arrhythmia detection",
+            "94.5% accuracy on EPN-612 muscle activity classification",
+            "7.3% accuracy improvement on DEAP multi-modal classification"
+          ],
+          "tasks": [
+            "Arrhythmia detection",
+            "Muscle activity classification",
+            "Multi-modal emotion recognition"
+          ]
+        },
+        "key_points": [
+          "New physiological signal foundation model: PhysioWave uses a learnable wavelet decomposition pipeline and Transformer backbone to represent EEG, EMG, and ECG signals.",
+          "Novel self-supervised objective: Frequency-guided Masking (FgM) selectively occludes high-energy spectral patches to force the model to learn more discriminative features.",
+          "Multi-modal integration: Combines pretrained EMG, ECG, and EEG encoders via a reliability-aware weighted fusion layer, achieving a 7.3% accuracy gain on the DEAP dataset."
+        ],
+        "limitations": [
+          "Dependence on the availability of large-scale labeled data for specific downstream validation.",
+          "Potential sensitivity to the choice of initial wavelet basis candidates.",
+          "Computational overhead of the multi-scale wavelet decomposition compared to simple time-patching.",
+          "The multi-modal framework relies on frozen backbones, which may limit the ability to learn cross-modal interactions during finetuning."
+        ],
+        "method": {
+          "architecture": "Learnable wavelet decomposition with an Adaptive Wavelet Selector, Transformer encoder, and lightweight decoder.",
+          "finetuning": "Linear probing with frozen backbones and learnable weighted fusion for multi-modal tasks.",
+          "objective": "Masked reconstruction using Frequency-guided Masking (FgM).",
+          "pretraining": "Self-supervised pretraining on large-scale EMG (823 GB) and ECG (182 GB) datasets."
+        },
+        "notes": "{\"chars\": 125918, \"error\": null, \"pages\": 44, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8168;max_tokens=8000",
+        "one_liner": "A multi-scale wavelet-transformer framework for physiological signals that introduces large-scale pretrained models for EMG and ECG and a unified multi-modal fusion system.",
+        "open_source": {
+          "code_url": "https://github.com/ForeverBlue816/PhysioWave",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-06-12",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "PhysioWave: A Multi-Scale Wavelet-Transformer for Physiological Signal Representation",
+        "unique_contribution": "Introduces a learnable wavelet-based representation learning framework with frequency-guided masking to create the first large-scale pretrained models for EMG and ECG.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "PhysioWave: A Multi-Scale Wavelet-Transformer for Physiological Signal Representation",
       "triage": {
         "confidence": 0.9,
@@ -1576,7 +1656,7 @@
       ],
       "published_date": "2025-06-19",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "On using AI for EEG-based BCI applications: problems, current challenges and future trends",
       "triage": {
         "confidence": 0.9,
@@ -2101,8 +2181,76 @@
         "eeg"
       ],
       "published_date": "2025-06-23",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2506.19141",
+        "categories": [
+          "eess.SP",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 128.0,
+          "datasets": [
+            "EEG Foundation Challenge Dataset"
+          ],
+          "eeg_hours": null,
+          "subjects": 3000.0
+        },
+        "detailed_summary": "The paper proposes the EEG Foundation Challenge, which consists of a Transfer Challenge for zero-shot decoding of new tasks and subjects, and a Psychopathology factor prediction Challenge for inferring mental health measures. It departs from traditional single-task EEG models by providing a massive, multi-terabyte dataset of 128-channel recordings from over 3,000 participants engaged in six distinct cognitive tasks. The initiative aims to drive the development of generalizable EEG foundation models capable of identifying objective biomarkers for clinical diagnosis and personalized treatment.",
+        "evaluation": {
+          "benchmarks": [
+            "Transfer Challenge",
+            "Psychopathology Challenge"
+          ],
+          "headline_results": [
+            "Baselines established using simple networks and demographic-based regression"
+          ],
+          "tasks": [
+            "Zero-shot cross-task decoding",
+            "Zero-shot cross-subject decoding",
+            "Psychopathology factor prediction"
+          ]
+        },
+        "key_points": [
+          "Benchmark for EEG foundation models: Introduces a large-scale competition to move beyond the one-task-per-model paradigm in brain decoding.",
+          "Provides an unprecedented dataset of 128-channel EEG recordings from over 3,000 subjects across six distinct cognitive tasks.",
+          "Targets two primary goals: zero-shot generalization to new tasks/subjects and the prediction of mental health-relevant personality traits."
+        ],
+        "limitations": [
+          "The paper describes the challenge setup rather than presenting a final winning model's results.",
+          "Provided baselines are simple and may not fully capture the potential of foundation model architectures.",
+          "Dataset access is restricted to competition participants."
+        ],
+        "method": {
+          "architecture": "Competition framework providing tunable neural network baselines",
+          "finetuning": "Not specified (goal of the competition)",
+          "objective": "Zero-shot decoding and psychopathology factor prediction",
+          "pretraining": "Not specified (goal of the competition)"
+        },
+        "notes": "{\"chars\": 58588, \"error\": null, \"pages\": 16, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8064;max_tokens=8000",
+        "one_liner": "A large-scale EEG competition focusing on zero-shot cross-task/cross-subject decoding and psychopathology factor prediction using a dataset of over 3,000 subjects.",
+        "open_source": {
+          "code_url": null,
+          "license": "Competition-specific",
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2025-06-23",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "EEG Foundation Challenge: From Cross-Task to Cross-Subject EEG Decoding",
+        "unique_contribution": "Introduces a multi-terabyte, high-density EEG dataset from 3,000+ subjects across six cognitive tasks to catalyze the development of generalizable EEG foundation models.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "EEG Foundation Challenge: From Cross-Task to Cross-Subject EEG Decoding",
       "triage": {
         "confidence": 1.0,
@@ -2379,13 +2527,13 @@
   "stats": {
     "accepted": 22,
     "candidates": 102,
-    "summarized": 19
+    "summarized": 21
   },
   "top_picks": [
     "2507.14141",
     "2506.22476",
     "2506.20354",
-    "2506.18962",
-    "2506.18314"
+    "2506.19141",
+    "2506.18962"
   ]
 }
