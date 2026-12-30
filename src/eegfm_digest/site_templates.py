@@ -64,7 +64,6 @@ GITHUB_PROFILE_URL = "https://github.com/iroblesrazzaq"
 PROJECT_REPO_URL = "https://github.com/iroblesrazzaq/brain-fm-digest"
 PERSONAL_WEBSITE_URL = "https://iroblesrazzaq.github.io/"
 LINKEDIN_URL = "https://www.linkedin.com/in/ismaelroblesrazzaq"
-EMAIL_ADDRESS = "ismaelroblesrazzaq@gmail.com"
 ASSET_VERSION = "20261216-1"
 SITE_TAB_TITLE_BASE = "Brain-FM Digest"
 MODELS_TAB_LABEL = "Model Gallery"
@@ -118,16 +117,6 @@ ICON_SVGS = {
         " 5.54 0 0 1 .016-.025V6.169H6.251c.03.678 0 7.225 0 7.225h2.4z'/>"
         "</svg>"
     ),
-    "email": (
-        "<svg viewBox='0 0 16 16' aria-hidden='true'>"
-        "<path d='M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2"
-        " 2H2a2 2 0 0 1-2-2V4zm2-.5a.5.5 0 0 0-.5.5v.217l6.5 4.062"
-        " 6.5-4.062V4a.5.5 0 0 0-.5-.5H2zm12.5 1.549-4.71 2.944"
-        " 4.71 2.97V5.05zM14.247 12l-5.246-3.311-.734.458a.5.5 0 0"
-        " 1-.53 0l-.734-.458L1.753 12h12.494zM1.5 10.964l4.71-2.97"
-        "-4.71-2.944v5.914z'/>"
-        "</svg>"
-    ),
 }
 
 
@@ -163,7 +152,6 @@ def header_contact_links_html() -> str:
         ("github", "GitHub profile", GITHUB_PROFILE_URL),
         ("website", "Personal website", PERSONAL_WEBSITE_URL),
         ("linkedin", "LinkedIn profile", LINKEDIN_URL),
-        ("email", f"Email {EMAIL_ADDRESS}", f"mailto:{EMAIL_ADDRESS}"),
     ]
     links: list[str] = []
     for icon_name, aria_label, href in items:
