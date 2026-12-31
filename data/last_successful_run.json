@@ -6,12 +6,13 @@
     "2025-06",
     "2025-10",
     "2025-11",
+    "2025-12",
     "2026-12"
   ],
-  "last_query_end_utc": "2026-12-30T17:32:25Z",
-  "last_success_utc": "2026-12-30T17:32:25Z",
-  "papers_accepted": 37,
+  "last_query_end_utc": "2026-12-31T17:46:40Z",
+  "last_success_utc": "2026-12-31T17:46:40Z",
+  "papers_accepted": 41,
   "papers_fetched": 2,
-  "run_id": "2026-12-30T17:32:25Z",
+  "run_id": "2026-12-31T17:46:40Z",
   "version": 1
 }
