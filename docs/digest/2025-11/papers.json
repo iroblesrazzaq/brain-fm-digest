@@ -498,8 +498,81 @@
         "fmri"
       ],
       "published_date": "2025-11-07",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2511.05630",
+        "categories": [
+          "q-bio.NC",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": 7000.0
+        },
+        "detailed_summary": "BrainCSD is a hierarchical MoE foundation model designed to jointly synthesize functional connectivity (FC) and structural connectivity (SC) biomarkers while supporting downstream decoding tasks. It introduces three neuroanatomically grounded components: an ROI-specific MoE for network-atlas alignment, an Encoding-Activation MoE for temporal/gradient dependencies, and a network-aware refinement MoE for structural priors. Evaluated on over 7,000 subjects, the model demonstrates state-of-the-art performance in MCI classification and brain age prediction, specifically maintaining high accuracy even when one imaging modality is missing.",
+        "evaluation": {
+          "benchmarks": [
+            "Multi-site neuroimaging dataset (22 sites)"
+          ],
+          "headline_results": [
+            "MCI classification accuracy: 95.6% (without FC)",
+            "Brain age prediction MAE: 4.04 years",
+            "MMSE estimation MAE: 1.72 points",
+            "FC RMSE: 0.038, SC RMSE: 0.006"
+          ],
+          "tasks": [
+            "MCI vs. CN classification",
+            "Brain age prediction",
+            "MMSE score estimation",
+            "Connectome synthesis"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: BrainCSD utilizes a hierarchical MoE to synthesize FC/SC biomarkers and perform multitask brain trait prediction.",
+          "Method novelty: Aligns expert routing with biologically meaningful brain networks through contrastive consistency across ROI, encoding, and population levels.",
+          "Strong evidence: Achieves 95.6% accuracy for MCI vs. CN classification in missing-modality settings (without FC) and low synthesis errors (FC RMSE: 0.038)."
+        ],
+        "limitations": [
+          "Reliance on predefined canonical brain networks for routing may limit the discovery of novel network patterns.",
+          "Computational overhead associated with scaling hierarchical MoE architectures.",
+          "Dependency on the quality and consistency of raw fMRI/dMRI input data."
+        ],
+        "method": {
+          "architecture": "Hierarchical MoE featuring ROI-specific MoE, Encoding-Activation MoE, and Network-Aware refinement MoE.",
+          "finetuning": "Finetuned for downstream decoding tasks including MCI classification and brain age prediction.",
+          "objective": "Contrastive consistency for joint FC/SC synthesis and multitask trait prediction.",
+          "pretraining": "Pretrained for joint FC/SC synthesis from raw fMRI/dMRI data."
+        },
+        "notes": "{\"chars\": 51642, \"error\": null, \"pages\": 10, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8168;max_tokens=8000",
+        "one_liner": "A hierarchical Mixture-of-Experts (MoE) foundation model that synthesizes functional and structural connectomes from raw fMRI/dMRI to enable robust brain trait prediction under missing-modality settings.",
+        "open_source": {
+          "code_url": "https://github.com/SXR3015/BrainCSD",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-11-07",
+        "tags": {
+          "backbone": [
+            "moe"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "BrainCSD: A Hierarchical Consistency-Driven MoE Foundation Model for Unified Connectome Synthesis and Multitask Brain Trait Prediction",
+        "unique_contribution": "Introduces a hierarchical MoE architecture that explicitly aligns expert routing with canonical brain networks (e.g., DMN, FPN) via contrastive consistency to synthesize connectomes and predict traits.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "BrainCSD: A Hierarchical Consistency-Driven MoE Foundation Model for Unified Connectome Synthesis and Multitask Brain Trait Prediction",
       "triage": {
         "confidence": 0.9,
@@ -1479,8 +1552,81 @@
         "fmri"
       ],
       "published_date": "2025-11-24",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2511.21760",
+        "categories": [
+          "cs.CL",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Large-scale fMRI dataset"
+          ],
+          "eeg_hours": null,
+          "subjects": 50000.0
+        },
+        "detailed_summary": "The paper proposes fMRI-LM, a framework that bridges functional MRI and language through a neural tokenizer, LLM adaptation, and instruction tuning. To address the scarcity of natural fMRI-text pairs, the authors create a large-scale descriptive corpus that translates low-level imaging features (such as functional connectivity and ICA components) into structured text. The model demonstrates strong zero-shot and few-shot performance across multiple neuroscience and clinical benchmarks, outperforming existing supervised and neural-only foundation baselines.",
+        "evaluation": {
+          "benchmarks": [
+            "Neuroscience benchmarks",
+            "Clinical benchmarks"
+          ],
+          "headline_results": [
+            "Outperforms supervised and foundation baselines in zero-shot and few-shot settings."
+          ],
+          "tasks": [
+            "Zero-shot understanding",
+            "Few-shot understanding",
+            "Clinical benchmark prediction"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: fMRI-LM aligns brain activity with language using a three-stage framework involving a VQ-tokenizer and LLM adaptation.",
+          "Novel alignment strategy: Uses a synthetic corpus of imaging-based descriptors to bridge the gap between neural signals and semantic text.",
+          "Strong generalization: Achieves superior zero-shot and few-shot performance on diverse benchmarks compared to previous fMRI foundation models."
+        ],
+        "limitations": [
+          "Dependence on synthetic descriptors due to the lack of natural fMRI-text pairs.",
+          "Lack of transparent and mechanistic explanations for specific fMRI substrates supporting predictions.",
+          "Difficulty in validating the correctness of reasoning due to gaps in medical literature regarding imaging biomarkers."
+        ],
+        "method": {
+          "architecture": "Three-stage framework: Transformer-based VQ-tokenizer, LLM (e.g., GPT-2) adaptation, and LoRA-based instruction tuning.",
+          "finetuning": "Multi-task, multi-paradigm instruction tuning using LoRA.",
+          "objective": "Discrete token prediction and language modeling.",
+          "pretraining": "Pretrained on over 50,000 fMRI scans using a synthetic descriptive corpus for alignment."
+        },
+        "notes": "{\"chars\": 67183, \"error\": null, \"pages\": 17, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8138;max_tokens=8000",
+        "one_liner": "A three-stage foundation model that aligns fMRI brain activity with language using a neural tokenizer and a synthetic descriptive corpus for LLM adaptation.",
+        "open_source": {
+          "code_url": "https://github.com/yuxiangwei0808/fMRI-LM",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-11-24",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "discrete-code-prediction",
+            "autoregressive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "discrete-tokens"
+          ],
+          "topology": []
+        },
+        "title": "fMRI-LM: Towards a Universal Foundation Model for Language-Aligned fMRI Understanding",
+        "unique_contribution": "Introduces a large-scale synthetic descriptive corpus to align low-level fMRI structural features with language, enabling an LLM to understand brain activity without relying on task-evoked paired text.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "fMRI-LM: Towards a Universal Foundation Model for Language-Aligned fMRI Understanding",
       "triage": {
         "confidence": 1.0,
@@ -1845,13 +1991,13 @@
   "stats": {
     "accepted": 17,
     "candidates": 111,
-    "summarized": 16
+    "summarized": 18
   },
   "top_picks": [
     "2512.08959",
     "2512.07869",
+    "2511.21760",
     "2511.21740",
-    "2511.18571",
-    "2511.16828"
+    "2511.18571"
   ]
 }

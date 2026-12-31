@@ -1120,7 +1120,7 @@
       ],
       "published_date": "2025-10-18",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Large-Scale AI and Foundation Models for Neuroscience: A Comprehensive Review",
       "triage": {
         "confidence": 1.0,

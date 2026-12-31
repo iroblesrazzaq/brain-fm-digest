@@ -30,8 +30,85 @@
         "spikes"
       ],
       "published_date": "2025-04-11",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2504.08201",
+        "categories": [
+          "q-bio.NC",
+          "cs.AI",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "IBL repeated site dataset",
+            "MC-RTT primate motor task"
+          ],
+          "eeg_hours": null,
+          "subjects": 83.0
+        },
+        "detailed_summary": "The paper proposes NEDS, a transformer-based model designed for simultaneous neural encoding and decoding. Unlike previous models that focus on only one direction, NEDS uses a novel multi-task-masking strategy to learn bidirectional relationships between neural spikes and behavioral data. The model was pretrained on the IBL repeated site dataset (83 mice) and demonstrated state-of-the-art performance on downstream tasks and the ability to predict brain regions from learned embeddings.",
+        "evaluation": {
+          "benchmarks": [
+            "IBL repeated site dataset",
+            "MC-RTT primate dataset"
+          ],
+          "headline_results": [
+            "Outperformed POYO+ and NDT2 on IBL encoding/decoding tasks",
+            "Successfully predicted brain regions from embeddings without explicit labels",
+            "Outperformed MLP baseline on primate finger velocity decoding"
+          ],
+          "tasks": [
+            "Neural encoding of behavior",
+            "Neural decoding of behavior",
+            "Brain region prediction",
+            "Cross-species transfer"
+          ]
+        },
+        "key_points": [
+          "New spiking population foundation model: NEDS unifies neural encoding and decoding into a single multimodal transformer framework.",
+          "Employs a multi-task-masking strategy that alternates between within-modality and cross-modality masking to capture bidirectional neuro-behavioral relationships.",
+          "Demonstrates strong transferability across species and hardware, outperforming baselines on both mouse (Neuropixels) and monkey (Utah array) datasets."
+        ],
+        "limitations": [
+          "Pretraining was primarily focused on a single task (visual decision-making) in the IBL dataset.",
+          "Evaluation on the primate dataset was limited to a single recording session.",
+          "The model's performance on unaligned data was only tested in a single-session variant."
+        ],
+        "method": {
+          "architecture": "Transformer",
+          "finetuning": "Fine-tuned on 10 held-out animals for specific encoding and decoding tasks",
+          "objective": "Multi-task-masking (neural, behavioral, within-modality, and cross-modality masking)",
+          "pretraining": "Self-supervised pretraining on 73 animals from the IBL repeated site dataset"
+        },
+        "notes": "{\"chars\": 76059, \"error\": null, \"pages\": 18, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8097;max_tokens=8000",
+        "one_liner": "A multimodal transformer model that simultaneously performs neural encoding and decoding using a multi-task masking strategy.",
+        "open_source": {
+          "code_url": "https://ibl-neds.github.io/",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-04-11",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Neural Encoding and Decoding at Scale",
+        "unique_contribution": "Introduces a unified multi-task-masking framework that enables bidirectional translation between neural activity and behavior at scale.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Neural Encoding and Decoding at Scale",
       "triage": {
         "confidence": 1.0,
@@ -409,11 +486,12 @@
   "stats": {
     "accepted": 4,
     "candidates": 52,
-    "summarized": 3
+    "summarized": 4
   },
   "top_picks": [
     "2504.21214",
     "2504.20069",
-    "2504.19596"
+    "2504.19596",
+    "2504.08201"
   ]
 }

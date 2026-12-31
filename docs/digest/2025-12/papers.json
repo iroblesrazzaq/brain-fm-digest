@@ -253,8 +253,86 @@
         "fmri"
       ],
       "published_date": "2025-12-12",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2512.11582",
+        "categories": [
+          "cs.LG",
+          "cs.CV",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "UK Biobank (UKB)",
+            "Healthy Brain Network (HBN)",
+            "Private resting-state fMRI dataset"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "Brain-Semantoks proposes a shift from signal reconstruction to abstraction by aggregating regional fMRI signals into functional network tokens via a semantic tokenizer. It employs a self-distillation objective with a student-teacher architecture to ensure representational stability across temporal views, stabilized by a Teacher-guided Temporal Regularizer (TTR) curriculum. The model demonstrates state-of-the-art performance on diverse downstream tasks using linear probing and shows consistent out-of-distribution gains as unlabeled data scales.",
+        "evaluation": {
+          "benchmarks": [
+            "LEMON",
+            "ABIDE",
+            "SRPBS"
+          ],
+          "headline_results": [
+            "Outperforms BrainLM, Brain-JEPA, and BrainMass on linear probing for multiple clinical and cognitive tasks."
+          ],
+          "tasks": [
+            "Cognitive trait prediction",
+            "Clinical diagnosis"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: Brain-Semantoks learns abstract brain dynamics representations using a semantic tokenizer and self-distillation.",
+          "Novel training stability: Employs a Teacher-guided Temporal Regularizer (TTR) to guide the model toward time-averaged signatures before complex temporal variations.",
+          "Strong transferability: Achieves state-of-the-art results on multiple downstream tasks (e.g., ABIDE, SRPBS) using only linear probing."
+        ],
+        "limitations": [
+          "Dependence on predefined functional network definitions for the semantic tokenizer.",
+          "Potential sensitivity to the specific TTR curriculum hyperparameters.",
+          "Lack of explicit details on the private dataset used for development."
+        ],
+        "method": {
+          "architecture": "Transformer encoder with a semantic tokenizer",
+          "finetuning": "Linear probing and full fine-tuning",
+          "objective": "Self-distillation (cross-view alignment) and masked token prediction",
+          "pretraining": "Self-supervised pretraining on unlabeled fMRI data using a TTR curriculum"
+        },
+        "notes": "{\"chars\": 85376, \"error\": null, \"pages\": 23, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8069;max_tokens=8000",
+        "one_liner": "A self-supervised fMRI foundation model that uses a semantic tokenizer and self-distillation to learn abstract, stable representations of brain dynamics.",
+        "open_source": {
+          "code_url": "https://github.com/SamGijsen/Brain-Semantoks",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-12-12",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive",
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Brain-Semantoks: Learning Semantic Tokens of Brain Dynamics with a Self-Distilled Foundation Model",
+        "unique_contribution": "Introduces a semantic tokenizer and a self-distillation framework with a temporal regularization curriculum to learn abstract, stable fMRI representations instead of low-level signal reconstructions.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Brain-Semantoks: Learning Semantic Tokens of Brain Dynamics with a Self-Distilled Foundation Model",
       "triage": {
         "confidence": 1.0,
@@ -1056,13 +1134,13 @@
   "stats": {
     "accepted": 11,
     "candidates": 86,
-    "summarized": 8
+    "summarized": 9
   },
   "top_picks": [
     "2512.21881",
     "2512.19097",
     "2512.12461",
     "2512.12210",
-    "2512.01199"
+    "2512.11582"
   ]
 }
