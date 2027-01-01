@@ -1365,8 +1365,82 @@
         "eeg"
       ],
       "published_date": "2026-12-14",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2612.25770",
+        "categories": [
+          "q-bio.QM",
+          "cs.LG",
+          "cs.NE"
+        ],
+        "data_scale": {
+          "channels": 19.0,
+          "datasets": [
+            "Synthetic Alpha-Persistence Dataset",
+            "ds004504",
+            "CAUEEG"
+          ],
+          "eeg_hours": null,
+          "subjects": 56.0
+        },
+        "detailed_summary": "The paper evaluates the ability of frozen embeddings from three EEG foundation models (REVE, LaBraM, and CBraMod) to capture the temporal clustering of alpha activity. Using a synthetic dataset where window order is manipulated via a Hurst parameter and real EEG data, the authors compare model-derived lag statistics against measured band power. Results demonstrate that while foundation models can recover temporal persistence, they are consistently outperformed by simple band power measurements in predicting the Hurst parameter and DFA exponent.",
+        "evaluation": {
+          "benchmarks": [
+            "Hurst parameter R^2",
+            "DFA exponent correlation"
+          ],
+          "headline_results": [
+            "Band power R^2 = 0.650",
+            "REVE R^2 = 0.561",
+            "CBraMod R^2 = 0.514",
+            "LaBraM R^2 = 0.391"
+          ],
+          "tasks": [
+            "Synthetic temporal persistence prediction",
+            "Real-EEG DFA exponent prediction"
+          ]
+        },
+        "key_points": [
+          "Benchmark for EEG foundation models: Evaluates the utility of frozen embeddings from REVE, LaBraM, and CBraMod for detecting temporal persistence of alpha activity.",
+          "Found that measured band power consistently outperforms frozen FM embeddings in predicting the Hurst parameter (R^2 0.650 vs 0.391-0.561).",
+          "Demonstrated that in real EEG, adding temporal lag features to FM embeddings did not improve the prediction of the alpha envelope's DFA exponent."
+        ],
+        "limitations": [
+          "Synthetic data uses piecewise constant envelopes, which may not fully represent continuous EEG.",
+          "Real-EEG arm was exploratory and did not reach prespecified sample sizes for confirmatory analysis.",
+          "The use of PCA to reduce embeddings to 8 dimensions might have discarded useful information.",
+          "Results are limited to the specific generators and readouts used."
+        ],
+        "method": {
+          "architecture": "Frozen encoders (REVE, LaBraM, CBraMod) with a lag-statistic based regression readout",
+          "finetuning": "None (frozen embeddings)",
+          "objective": "Prediction of Hurst parameter (H) and DFA exponent (alpha)",
+          "pretraining": "Utilizes existing pre-trained weights from REVE, LaBraM, and CBraMod"
+        },
+        "notes": "{\"chars\": 80165, \"error\": null, \"pages\": 30, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8172;max_tokens=8000",
+        "one_liner": "A benchmark demonstrating that simple band power outperforms frozen embeddings from REVE, LaBraM, and CBraMod in detecting alpha-amplitude persistence.",
+        "open_source": {
+          "code_url": null,
+          "license": "unknown",
+          "weights_url": "Hugging Face (via original model repositories)"
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-12-14",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "The power of simplicity: band power outperforms frozen EEG embeddings in a controlled temporal test",
+        "unique_contribution": "Proposes a controlled evaluation method using window reordering to test whether frozen EEG foundation model embeddings retain temporal persistence information compared to direct band power measurements.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "The power of simplicity: band power outperforms frozen EEG embeddings in a controlled temporal test",
       "triage": {
         "confidence": 1.0,
@@ -2876,6 +2950,13 @@
       }
     },
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_a_model_repo",
+        "status": "skipped"
+      },
       "arxiv_id": "2612.34411v1",
       "arxiv_id_base": "2612.34411",
       "authors": [
@@ -2927,8 +3008,84 @@
         "fmri"
       ],
       "published_date": "2026-12-21",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2612.34411",
+        "categories": [
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "NeuralBench"
+          ],
+          "eeg_hours": 113100.0,
+          "subjects": 38100.0
+        },
+        "detailed_summary": "The paper introduces the Universal Brain Model, a masked autoencoder designed to unify five distinct brain recording modalities into a single architecture. It is pretrained on over 113,000 hours of data from 38,100 individuals, utilizing device-specific tokenizers and a shared transformer encoder to predict masked brain patches and stimulus features. Evaluation on the extended NeuralBench benchmark, covering 74 tasks across 132 task-device pairs, demonstrates that the model outperforms 60 specialized and foundation baselines and exhibits consistent scaling laws with model size and compute.",
+        "evaluation": {
+          "benchmarks": [
+            "NeuralBench"
+          ],
+          "headline_results": [
+            "Outperforms 60 baseline models on the extended NeuralBench benchmark",
+            "Achieves the highest overall score on every recording device"
+          ],
+          "tasks": [
+            "Seizure detection",
+            "Text decoding",
+            "Cognitive state classification"
+          ]
+        },
+        "key_points": [
+          "New multi-modal brain foundation model: Unifies EEG, MEG, iEEG, fMRI, and fNIRS using a shared transformer encoder and device-specific tokenizers.",
+          "Pretrained on 113.1k hours of recordings from 38.1k subjects, showing that performance scales predictably with model size and compute across all modalities.",
+          "Achieves the highest overall score on every device in the extended NeuralBench benchmark, outperforming highly specialized architectures on tasks like seizure detection and text decoding."
+        ],
+        "limitations": [
+          "Clinical diagnosis from fMRI remains difficult and sensitive to read-out protocols.",
+          "Pretraining corpus overlaps with some benchmark datasets, though test data is held out.",
+          "Linear probes significantly underestimate model performance compared to full finetuning.",
+          "Some tasks may provide upper bounds rather than true decoding of neural processes."
+        ],
+        "method": {
+          "architecture": "Masked Autoencoder (MAE) with a shared transformer encoder and a 4-layer transformer decoder.",
+          "finetuning": "Linear probing, attentive probing, LoRA, and full finetuning.",
+          "objective": "Predicting masked brain patches (via RVQ or MSE) and stimulus features from frozen Llama-3.2, w2v-BERT, and DINOv2.",
+          "pretraining": "Joint pretraining on 113.1k hours of data across five modalities using device-specific tokenizers."
+        },
+        "notes": "{\"chars\": 243471, \"error\": null, \"pages\": 59, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8226;max_tokens=8000",
+        "one_liner": "A unified foundation model trained across five major brain recording modalities (EEG, MEG, iEEG, fMRI, fNIRS) using a shared transformer architecture.",
+        "open_source": {
+          "code_url": "https://github.com/brain-fm/universal-brain-model",
+          "license": "Apache 2.0",
+          "weights_url": "https://huggingface.co/brain-fm"
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-12-21",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model",
+            "benchmark"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Universal Brain Model: scaling a single architecture across recording devices",
+        "unique_contribution": "The first foundation model to unify EEG, MEG, iEEG, fMRI, and fNIRS within a single architecture, demonstrating that cross-modality pretraining improves performance across all five devices.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Universal Brain Model: scaling a single architecture across recording devices",
       "triage": {
         "confidence": 1.0,
@@ -3400,6 +3557,13 @@
       }
     },
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
       "arxiv_id": "2612.38557v1",
       "arxiv_id_base": "2612.38557",
       "authors": [
@@ -3424,8 +3588,83 @@
         "eeg"
       ],
       "published_date": "2026-12-23",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2612.38557",
+        "categories": [
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 6.0,
+          "datasets": [
+            "Single-site clinical EEG corpus"
+          ],
+          "eeg_hours": 301947.0,
+          "subjects": 8352.0
+        },
+        "detailed_summary": "The authors introduce EPI-250K and EPI-300K, EEG foundation models based on a hierarchical vision transformer (Hiera) pretrained on a massive clinical corpus from a single epilepsy center. Unlike prior work, these models avoid EEG-specific tokenizers and use joint-embedding prediction (JEPA) combined with scalp-coordinate position embeddings to maintain montage flexibility. Evaluation on 21 unseen public tasks demonstrates that the models outperform existing foundation models, with the addition of synthetic paroxysmal data (EPI-300K) specifically improving seizure discrimination.",
+        "evaluation": {
+          "benchmarks": [
+            "NeuralBench-EEG v1.0",
+            "TUH"
+          ],
+          "headline_results": [
+            "Outperformed REVE in mean balanced accuracy (0.531/0.533 vs 0.528)",
+            "Achieved 0.802 AUROC for Parkinson's disease classification"
+          ],
+          "tasks": [
+            "Seizure detection",
+            "Parkinson's disease classification",
+            "Sleep stage classification"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: EPI-250K/300K uses a hierarchical vision transformer pretrained on ~250k-300k hours of clinical recordings.",
+          "Employs a joint-embedding predictive architecture (JEPA) and scalp-coordinate encoding to achieve montage-agnostic representations.",
+          "Demonstrates superior performance on 21 public tasks, particularly in Parkinson's disease classification and seizure discrimination."
+        ],
+        "limitations": [
+          "Pretraining data comes from a single center, potentially limiting diversity.",
+          "Pretraining used regional averages (6 channels) rather than full high-density montages.",
+          "Synthetic data generation may introduce artifacts into the representation."
+        ],
+        "method": {
+          "architecture": "Hierarchical Vision Transformer (Hiera)",
+          "finetuning": "Frozen embeddings with logistic regression for downstream task evaluation",
+          "objective": "Joint-Embedding Predictive Architecture (JEPA) with contrastive and SIGReg terms",
+          "pretraining": "Pretrained on 250k-300k hours of clinical EEG using 125-sample patches and scalp-coordinate embeddings"
+        },
+        "notes": "{\"chars\": 109313, \"error\": null, \"pages\": 41, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8156;max_tokens=8000",
+        "one_liner": "A generic hierarchical transformer pretrained on 250,000 hours of single-site clinical EEG using a joint-embedding predictive architecture.",
+        "open_source": {
+          "code_url": "unknown",
+          "license": "unknown",
+          "weights_url": "unknown"
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-12-23",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "An EEG foundation model trained on 250,000 hours of clinical recordings from a single epilepsy center",
+        "unique_contribution": "Pretrains a generic hierarchical transformer on the largest known single-site clinical EEG corpus and utilizes synthetic paroxysmal data to improve the encoding of rare pathological events.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "An EEG foundation model trained on 250,000 hours of clinical recordings from a single epilepsy center",
       "triage": {
         "confidence": 1.0,
@@ -3469,7 +3708,7 @@
       ],
       "published_date": "2026-12-23",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Compact Spatiotemporal Representations via Summary Tokens for Human Intracranial Recordings",
       "triage": {
         "confidence": 1.0,
@@ -3506,8 +3745,85 @@
         "fmri"
       ],
       "published_date": "2026-12-23",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2612.39959",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "UBM Pretraining Dataset"
+          ],
+          "eeg_hours": 61000.0,
+          "subjects": 35000.0
+        },
+        "detailed_summary": "The paper proposes an adaptation of the Jacobian lens to interpret the Universal Brain Model (UBM), a multi-device foundation model. By replacing the LLM-style unembedding matrix with device-specific linear decoders, the authors identify directions in the model's residual stream that drive the output signal. Using simultaneous recordings of EEG, MEG, iEEG, and fNIRS, they demonstrate that the model learns shared representations for electrical modalities (EEG, MEG, iEEG) based on frequency bands, but not for fNIRS.",
+        "evaluation": {
+          "benchmarks": [
+            "Simultaneous EEG/fNIRS",
+            "Simultaneous iEEG/EEG",
+            "Simultaneous MEG/EEG"
+          ],
+          "headline_results": [
+            "J-lens correlation with final layer output: 0.93-0.99",
+            "Shared representation directions found between EEG, MEG, and iEEG",
+            "No shared representation directions found for fNIRS"
+          ],
+          "tasks": [
+            "Cross-modality representation alignment",
+            "Frequency band identification",
+            "Internal state decoding"
+          ]
+        },
+        "key_points": [
+          "Method for interpreting multi-device brain foundation models: Adapts the Jacobian lens to read internal states of the Universal Brain Model (UBM) in terms of recorded brain signals.",
+          "Evidence of cross-modality sharing: Finds that EEG, MEG, and iEEG share representation directions corresponding to the same frequency bands, while fNIRS remains distinct.",
+          "Learned structure: Demonstrates that this sharing is learned during pretraining and generalizes to unseen datasets, rather than being an artifact of the architecture or decoder."
+        ],
+        "limitations": [
+          "fNIRS did not show shared representations with electrical modalities",
+          "The Jacobian lens is a linear approximation of the model's behavior",
+          "Evaluation on simultaneous recordings used relatively small subject counts",
+          "The study focuses on the base UBM checkpoint rather than the full model"
+        ],
+        "method": {
+          "architecture": "Transformer encoder (12 layers, 85M parameters)",
+          "finetuning": "Not applicable; study focuses on interpreting the base pretrained model",
+          "objective": "Masked autoencoder",
+          "pretraining": "Pretrained on multi-device brain signals using a masked reconstruction objective"
+        },
+        "notes": "{\"chars\": 47764, \"error\": null, \"pages\": 13, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8158;max_tokens=8000",
+        "one_liner": "Adapts the Jacobian lens to interpret the Universal Brain Model, revealing shared representations between EEG, MEG, and iEEG.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": "UBM base checkpoint"
+        },
+        "paper_type": "method",
+        "published_date": "2026-12-23",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Interpreting a multi-device brain foundation model with the Jacobian lens",
+        "unique_contribution": "Adapts the Jacobian lens to brain foundation models by replacing the output vocabulary with linear signal decoders to probe cross-modality representation sharing.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Interpreting a multi-device brain foundation model with the Jacobian lens",
       "triage": {
         "confidence": 1.0,
@@ -4209,8 +4525,88 @@
         "spikes"
       ],
       "published_date": "2026-12-30",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2612.49156",
+        "categories": [
+          "q-bio.NC",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Macaque motor-execution recordings",
+            "Simulated trajectories",
+            "BrainGate human BCI data"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "PANEA proposes a two-stage decoding framework that replaces parameter optimization with in-context inference to adapt to new neural populations. It first uses a shared in-context estimator to infer functional descriptors for each neural unit from a few labeled calibration trials, then employs a temporal decoder to perform population functional inversion for continuous movement prediction. Pretrained on macaque recordings and simulated trajectories, the model demonstrates zero-shot transfer to unseen macaques and clinical human motor imagery, outperforming fine-tuned baselines on nine velocity benchmarks.",
+        "evaluation": {
+          "benchmarks": [
+            "Velocity R^2",
+            "RMSE"
+          ],
+          "headline_results": [
+            "Outperforms Wiener, POYO-1, POSSM-GRU, NDT2, and NDT3 on 9 velocity benchmarks",
+            "Maintains high performance with only 10 calibration trials",
+            "Robust to 75% channel loss"
+          ],
+          "tasks": [
+            "Center-out reaching",
+            "Random-target reaching",
+            "Maze navigation",
+            "Grid navigation",
+            "Stationary",
+            "Planar",
+            "Finger movement",
+            "Elbow movement",
+            "BCI cursor control"
+          ]
+        },
+        "key_points": [
+          "New spiking foundation model: PANEA enables universal motor decoding across individuals and species without fine-tuning by using in-context calibration.",
+          "Utilizes a two-stage architecture consisting of a per-unit functional estimator and a population functional inversion decoder to handle neural drift and population mismatch.",
+          "Outperforms fine-tuned baselines on 9 velocity benchmarks, including cross-species transfer from macaques to humans, with calibration taking under 2 seconds."
+        ],
+        "limitations": [
+          "Requires a small set of labeled calibration trials to function",
+          "Performance is dependent on the directional coverage of the calibration trials",
+          "Evaluation is primarily offline; real-time closed-loop performance is not detailed"
+        ],
+        "method": {
+          "architecture": "Transformer-based in-context learner",
+          "finetuning": "None (zero-shot in-context calibration)",
+          "objective": "Velocity prediction via population functional inversion",
+          "pretraining": "Pretrained on macaque motor-execution recordings and simulated trajectories"
+        },
+        "notes": "{\"chars\": 107811, \"error\": null, \"pages\": 40, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8311;max_tokens=8000",
+        "one_liner": "PANEA is a fine-tuning-free motor decoder that uses in-context calibration to generalize across individuals, tasks, and species.",
+        "open_source": {
+          "code_url": "https://ezacngm.github.io/PANEA/",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-12-30",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "In-context calibration enables universal motor decoding across individuals, tasks and species",
+        "unique_contribution": "Introduces a framework combining in-context estimation of unit functional descriptors with population functional inversion to enable universal motor decoding across species without weight updates.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "In-context calibration enables universal motor decoding across individuals, tasks and species",
       "triage": {
         "confidence": 1.0,
@@ -4228,14 +4624,14 @@
   ],
   "stats": {
     "accepted": 41,
-    "candidates": 180,
-    "summarized": 35
+    "candidates": 187,
+    "summarized": 40
   },
   "top_picks": [
+    "2612.49156",
     "2612.47243",
     "2612.46309",
     "2612.46051",
-    "2612.43585",
-    "2612.43278"
+    "2612.43585"
   ]
 }

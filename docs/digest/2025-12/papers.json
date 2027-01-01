@@ -368,8 +368,83 @@
         "ieeg"
       ],
       "published_date": "2025-12-13",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2512.12135",
+        "categories": [
+          "cs.LG",
+          "cs.AI",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Brain Treebank"
+          ],
+          "eeg_hours": null,
+          "subjects": 10.0
+        },
+        "detailed_summary": "The paper proposes BaRISTA, a spatiotemporal transformer model for multiregional iEEG recordings that introduces a flexible spatial encoding and masking scheme. Unlike prior models that rely primarily on channel-level encoding, BaRISTA allows for larger spatial scales, such as atlas parcels or brain lobes, to be used during tokenization and self-supervised pretraining via a masked latent reconstruction task. Using the Brain Treebank dataset, the authors demonstrate that encoding at larger spatial scales improves downstream decoding performance for language-related tasks while maintaining the ability to reconstruct individual channel activity.",
+        "evaluation": {
+          "benchmarks": [
+            "Brain Treebank"
+          ],
+          "headline_results": [
+            "Larger spatial encoding scales improved decoding performance over channel-level baselines (e.g., PopT, Brant)."
+          ],
+          "tasks": [
+            "Speech vs. non-speech classification",
+            "Sentence onset identification",
+            "Masked channel reconstruction"
+          ]
+        },
+        "key_points": [
+          "New iEEG foundation model: BaRISTA uses a spatiotemporal transformer with a flexible spatial encoding scheme to learn representations across multiple brain scales.",
+          "Method novelty: Employs a self-supervised masked latent reconstruction task that can be applied at the channel, atlas parcel, or lobe level using an EMA-updated target tokenizer.",
+          "Strongest evidence: Demonstrates that larger-scale spatial encoding (e.g., parcels) outperforms channel-level encoding on speech and sentence onset decoding tasks."
+        ],
+        "limitations": [
+          "Evaluated on a single public dataset (Brain Treebank).",
+          "Limited number of subjects (10 patients).",
+          "Focuses primarily on language-related downstream tasks.",
+          "Does not explore the interaction between different temporal patch lengths and spatial scales."
+        ],
+        "method": {
+          "architecture": "Dilated CNN temporal tokenizer followed by a transformer encoder with Rotary Positional Embeddings (RoPE).",
+          "finetuning": "Linear heads for classification and reconstruction tasks.",
+          "objective": "Self-supervised masked latent reconstruction using an EMA-updated target tokenizer and MSE loss.",
+          "pretraining": "Masking targets are selected based on spatial categories (channels, parcels, or lobes)."
+        },
+        "notes": "{\"chars\": 101651, \"error\": null, \"pages\": 27, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8189;max_tokens=8000",
+        "one_liner": "A spatiotemporal transformer for iEEG that optimizes downstream decoding by flexibly encoding and masking neural activity at various spatial scales, from single channels to brain lobes.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-12-13",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "BaRISTA: Brain Scale Informed Spatiotemporal Representation of Human Intracranial Neural Activity",
+        "unique_contribution": "Introduces a framework to dissociate and optimize the spatial scales used for token encoding and masked reconstruction in iEEG foundation models.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "BaRISTA: Brain Scale Informed Spatiotemporal Representation of Human Intracranial Neural Activity",
       "triage": {
         "confidence": 1.0,
@@ -988,8 +1063,74 @@
         "ieeg"
       ],
       "published_date": "2025-12-22",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2512.19123",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Short-term iEEG dataset",
+            "Long-term iEEG dataset"
+          ],
+          "eeg_hours": 2500.0,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes a Composable Channel-Adaptive (CA) architecture that processes iEEG signals by applying existing models to individual channels independently and fusing them via a vector-symbolic algorithm. This approach allows the model to be pre-trained on large, heterogeneous iEEG datasets with varying channel counts and then personalized to new subjects through efficient fine-tuning. Evaluation on seizure detection tasks using short-term (~20h) and long-term (~2500h) datasets shows that the CA-enhanced versions of EEGWaveNet and EEGNet outperform their baselines, even with significantly less subject-specific training data.",
+        "evaluation": {
+          "benchmarks": [
+            "Short-term dataset (~20 hours)",
+            "Long-term dataset (~2500 hours)"
+          ],
+          "headline_results": [
+            "CA-EEGWaveNet: Median F1 0.78 vs baseline 0.76",
+            "CA-EEGNet: Median F1 0.79 vs baseline 0.74"
+          ],
+          "tasks": [
+            "Seizure detection"
+          ]
+        },
+        "key_points": [
+          "Proposes a channel-adaptive architecture that enables pre-training on heterogeneous subjects by fusing arbitrary channel counts via vector-symbolic algorithms.",
+          "Extends the temporal context window to 2 minutes, significantly exceeding the few-second windows typical of prior deep learning models for seizure detection.",
+          "Demonstrates superior performance over baselines, with CA-EEGNet achieving a median F1 of 0.79 compared to 0.74 for the baseline."
+        ],
+        "limitations": [
+          "Performance is dependent on the quality of the underlying per-channel models used as components.",
+          "The vector-symbolic fusion's ability to capture complex spatial interactions is limited to trainable scalars per channel."
+        ],
+        "method": {
+          "architecture": "Independent per-channel processing (e.g., EEGWaveNet, EEGNet) followed by vector-symbolic fusion with trainable scalars and a long-term memory buffer.",
+          "finetuning": "Personalized to each subject via a quick fine-tuning routine.",
+          "objective": "Seizure classification",
+          "pretraining": "Pre-trained on a large corpus of iEEG from multiple heterogeneous subjects."
+        },
+        "notes": "{\"chars\": 50672, \"error\": null, \"pages\": 11, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8212;max_tokens=8000",
+        "one_liner": "A channel-adaptive architecture for iEEG seizure classification using vector-symbolic fusion and long-term memory to handle heterogeneous recording setups.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-12-22",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "A Composable Channel-Adaptive Architecture for Seizure Classification",
+        "unique_contribution": "Introduces a channel-adaptive fusion mechanism using vector-symbolic algorithms that enables pre-training across heterogeneous iEEG recording setups and extends the temporal context window to 2 minutes.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "A Composable Channel-Adaptive Architecture for Seizure Classification",
       "triage": {
         "confidence": 0.9,
@@ -1134,13 +1275,13 @@
   "stats": {
     "accepted": 11,
     "candidates": 86,
-    "summarized": 9
+    "summarized": 11
   },
   "top_picks": [
     "2512.21881",
     "2512.19097",
     "2512.12461",
     "2512.12210",
-    "2512.11582"
+    "2512.12135"
   ]
 }

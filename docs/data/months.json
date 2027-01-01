@@ -16,11 +16,11 @@
       },
       "month": "2026-12",
       "month_label": "December 2026",
-      "month_rev": "b6830ff7fd3e9523",
+      "month_rev": "d437b6f4f7417c46",
       "stats": {
         "accepted": 41,
-        "candidates": 180,
-        "summarized": 35
+        "candidates": 187,
+        "summarized": 40
       }
     },
     {
@@ -379,11 +379,11 @@
       },
       "month": "2025-12",
       "month_label": "December 2025",
-      "month_rev": "9490b7c511880c5c",
+      "month_rev": "e4baec44945a0708",
       "stats": {
         "accepted": 11,
         "candidates": 86,
-        "summarized": 9
+        "summarized": 11
       }
     },
     {
