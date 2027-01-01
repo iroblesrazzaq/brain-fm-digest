@@ -2,17 +2,17 @@
   "affected_months": [
     "2022-06",
     "2025-02",
-    "2025-04",
     "2025-06",
     "2025-10",
-    "2025-11",
     "2025-12",
+    "2026-02",
+    "2026-03",
     "2026-12"
   ],
-  "last_query_end_utc": "2026-12-31T17:46:40Z",
-  "last_success_utc": "2026-12-31T17:46:40Z",
+  "last_query_end_utc": "2027-01-01T18:01:13Z",
+  "last_success_utc": "2027-01-01T18:01:13Z",
   "papers_accepted": 41,
-  "papers_fetched": 2,
-  "run_id": "2026-12-31T17:46:40Z",
+  "papers_fetched": 1,
+  "run_id": "2027-01-01T18:01:13Z",
   "version": 1
 }
