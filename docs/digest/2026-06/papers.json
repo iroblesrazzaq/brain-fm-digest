@@ -727,8 +727,73 @@
         "spikes"
       ],
       "published_date": "2026-06-09",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2606.10530",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes a unified generative framework and taxonomy to categorize machine learning methods for decoding latent neural activity. It organizes the literature into three pillars—single-region dynamics, multi-region communication, and behavior-aligned modeling—while identifying the emergence of neural foundation models using Transformers and diffusion. The survey discusses the trajectory of these models and outlines open challenges in causality and modality robustness.",
+        "evaluation": {
+          "benchmarks": [],
+          "headline_results": [],
+          "tasks": []
+        },
+        "key_points": [
+          "Survey of latent variable models for neural population dynamics: outlines the evolution from state-space models to deep generative and foundation models.",
+          "Introduces a three-pillar taxonomy (single-region, multi-region, and behavior-aligned) and a unified generative framework for comparing LVMs.",
+          "Highlights the emergence of neural foundation models that treat spikes as tokens to learn universal neural grammars across subjects."
+        ],
+        "limitations": [
+          "Difficulty in identifying causal links in neural dynamics",
+          "Challenges in determining the directionality of inter-regional communication",
+          "Limited modality robustness for non-Gaussian signals like LFP",
+          "Gap between interpretable brain dynamics and reliable neural decoding"
+        ],
+        "method": {
+          "architecture": "Survey of LVMs including RNNs, Neural ODEs, Transformers, and Diffusion models",
+          "finetuning": null,
+          "objective": "Taxonomy development and generative framework unification",
+          "pretraining": null
+        },
+        "notes": "{\"chars\": 63392, \"error\": null, \"pages\": 11, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8115;max_tokens=8000",
+        "one_liner": "A comprehensive survey of latent variable models for neural population dynamics, ranging from state-space models to neural foundation models.",
+        "open_source": {
+          "code_url": "https://github.com/sk2299/neuro-ai-survey",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "survey",
+        "published_date": "2026-06-09",
+        "tags": {
+          "backbone": [
+            "transformer",
+            "diffusion"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "survey"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Machine Learning Methods for Studying Latent Neural Activity Dynamics",
+        "unique_contribution": "Provides a unified generative framework and a three-pillar taxonomy to systematize the evolution of latent variable models for neural population analysis.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Machine Learning Methods for Studying Latent Neural Activity Dynamics",
       "triage": {
         "confidence": 1.0,
@@ -2570,7 +2635,7 @@
   "stats": {
     "accepted": 23,
     "candidates": 119,
-    "summarized": 22
+    "summarized": 23
   },
   "top_picks": [
     "2606.30319",

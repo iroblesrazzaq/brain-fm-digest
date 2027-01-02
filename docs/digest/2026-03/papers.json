@@ -725,8 +725,74 @@
         "spikes"
       ],
       "published_date": "2026-03-19",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2603.18688",
+        "categories": [
+          "cs.LG",
+          "cs.CL"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes STEP, a pretraining framework designed to build a unified encoder for highly heterogeneous and sparse scientific time series. It introduces adaptive patching to handle extreme sequence lengths and a statistics compensation scheme to accommodate diverse numerical scales across different scientific domains. The framework employs cross-domain distillation to integrate complementary knowledge from multiple existing foundation models (audio, general time series, and brain signals) into a single encoder, with effectiveness demonstrated across seven scientific time series tasks.",
+        "evaluation": {
+          "benchmarks": [
+            "Seven scientific time series tasks across astronomy, geophysics, neuroscience, and bioacoustics"
+          ],
+          "headline_results": [
+            "Demonstrated effectiveness across seven diverse scientific time series tasks"
+          ],
+          "tasks": [
+            "Scientific time series classification/regression"
+          ]
+        },
+        "key_points": [
+          "New scientific time-series foundation model: STEP leverages cross-domain distillation from audio, general time series, and brain signal models to handle heterogeneous scientific data.",
+          "Introduces adaptive patching and statistics compensation to accommodate extreme sequence lengths and diverse numerical scales across scientific domains.",
+          "Demonstrated effectiveness across seven diverse scientific time series tasks, showing the complementarity of different time-series foundation models."
+        ],
+        "limitations": [
+          "Dependence on the availability and quality of teacher foundation models from other domains.",
+          "Potential challenges in scaling to even more diverse or higher-dimensional scientific modalities not covered by the source FMs."
+        ],
+        "method": {
+          "architecture": "Encoder architecture featuring adaptive patching and a statistics compensation scheme.",
+          "finetuning": "Evaluated on seven scientific time series tasks.",
+          "objective": "Cross-domain distillation from multiple foundation models (audio, general time series, and brain signals).",
+          "pretraining": "Cross-domain distillation from existing foundation models."
+        },
+        "notes": "{\"chars\": 46459, \"error\": null, \"pages\": 10, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8186;max_tokens=8000",
+        "one_liner": "A cross-domain distillation framework that leverages foundation models from audio, general time series, and brain signals to create a unified encoder for scientific time series.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-03-19",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "STEP: Scientific Time-Series Encoder Pretraining via Cross-Domain Distillation",
+        "unique_contribution": "Proposes a cross-domain distillation framework that integrates knowledge from audio, general time series, and brain signal foundation models into a unified encoder for scientific time series.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "STEP: Scientific Time-Series Encoder Pretraining via Cross-Domain Distillation",
       "triage": {
         "confidence": 0.9,
@@ -1216,7 +1282,7 @@
   "stats": {
     "accepted": 11,
     "candidates": 94,
-    "summarized": 10
+    "summarized": 11
   },
   "top_picks": [
     "2603.29176",

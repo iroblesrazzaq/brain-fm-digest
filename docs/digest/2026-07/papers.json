@@ -1613,8 +1613,86 @@
         "spikes"
       ],
       "published_date": "2026-07-25",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2607.23258",
+        "categories": [
+          "cs.AI",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "mouse calcium imaging",
+            "larval zebrafish",
+            "C. elegans"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes CAPT, a transformer that models continuous calcium traces using a continuous patch tokenization strategy and an MSE-based autoregressive objective. Unlike prior models designed for single datasets, CAPT is pretrained on mouse data and then adapted to diverse species and paradigms by freezing the backbone and updating only neuron/session embeddings. Evidence from forecasting and decoding tasks across eight independent datasets, as well as cell-identity analysis in C. elegans, demonstrates that CAPT learns a shared, biologically meaningful functional space.",
+        "evaluation": {
+          "benchmarks": [
+            "POYO+",
+            "POCO",
+            "CalM"
+          ],
+          "headline_results": [
+            "Outperforms baselines across 8 independent datasets",
+            "Successful cross-species transfer from mouse to zebrafish and C. elegans",
+            "Embeddings capture anatomical cell-identity structure"
+          ],
+          "tasks": [
+            "neural population forecasting",
+            "behavior decoding"
+          ]
+        },
+        "key_points": [
+          "New spiking foundation model: CAPT uses continuous autoregressive modeling to learn reusable representations from calcium imaging population dynamics.",
+          "Demonstrates successful cross-species transfer from mouse to larval zebrafish and C. elegans by freezing the pretrained backbone and updating only adaptation modules.",
+          "Shows that learned embeddings capture anatomical cell-identity structure and form a shared functional space across diverse datasets."
+        ],
+        "limitations": [
+          "Pretraining was performed on a single species (mouse), which may limit the initial representation breadth.",
+          "The provided text does not specify the exact scale of the pretraining dataset in terms of hours or neuron counts.",
+          "The extent of performance degradation on extremely high-dimensional populations is not detailed."
+        ],
+        "method": {
+          "architecture": "Transformer with continuous patch tokenization and neuro-aware QKV modulation",
+          "finetuning": "Frozen backbone with updated neuron/session embeddings and task-specific heads",
+          "objective": "MSE-based autoregressive prediction",
+          "pretraining": "Pretrained on large-scale mouse calcium imaging data"
+        },
+        "notes": "{\"chars\": 73355, \"error\": null, \"pages\": 22, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8308;max_tokens=8000",
+        "one_liner": "A continuous autoregressive transformer for calcium imaging that enables cross-dataset and cross-species transfer of neural population representations.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-07-25",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "autoregressive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "CAPT: A Multi-task Continuous Autoregressive Transformer enabling Cross-dataset and Cross-species Transfer for Calcium Population Dynamics",
+        "unique_contribution": "Introduces a continuous patch tokenization and autoregressive framework that allows a frozen pretrained backbone to transfer across different species, including mouse, zebrafish, and C. elegans.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "CAPT: A Multi-task Continuous Autoregressive Transformer enabling Cross-dataset and Cross-species Transfer for Calcium Population Dynamics",
       "triage": {
         "confidence": 1.0,
@@ -2602,7 +2680,7 @@
   "stats": {
     "accepted": 24,
     "candidates": 128,
-    "summarized": 22
+    "summarized": 23
   },
   "top_picks": [
     "2608.00114",

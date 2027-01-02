@@ -43,12 +43,18 @@
         "2606.30319"
       ],
       "title": "new_model"
+    },
+    {
+      "paper_ids": [
+        "2606.10530"
+      ],
+      "title": "survey"
     }
   ],
   "stats": {
     "accepted": 23,
     "candidates": 119,
-    "summarized": 22
+    "summarized": 23
   },
   "top_picks": [
     "2606.30319",
