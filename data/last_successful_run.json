@@ -4,15 +4,15 @@
     "2025-02",
     "2025-06",
     "2025-10",
-    "2025-12",
     "2026-02",
     "2026-03",
-    "2026-12"
+    "2026-06",
+    "2026-07"
   ],
-  "last_query_end_utc": "2027-01-01T18:01:13Z",
-  "last_success_utc": "2027-01-01T18:01:13Z",
-  "papers_accepted": 41,
-  "papers_fetched": 1,
-  "run_id": "2027-01-01T18:01:13Z",
+  "last_query_end_utc": "2027-01-02T16:50:35Z",
+  "last_success_utc": "2027-01-02T16:50:35Z",
+  "papers_accepted": 0,
+  "papers_fetched": 0,
+  "run_id": "2027-01-02T16:50:35Z",
   "version": 1
 }
